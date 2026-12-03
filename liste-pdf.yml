@@ -1,0 +1,64 @@
+# Met à jour automatiquement pdfs.json chaque fois qu'un PDF est ajouté,
+# renommé ou supprimé dans le dépôt. Le site lit ce fichier pour afficher
+# la liste des documents (sans limite d'utilisation de l'API GitHub).
+name: Liste des PDF
+
+on:
+  push:
+    paths:
+      - "**.pdf"
+      - "**.PDF"
+      - ".github/workflows/liste-pdf.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  liste:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Créer pdfs.json à côté de index.html
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          idx = sorted(
+              (os.path.join(r, f) for r, _, fs in os.walk(".") if ".git" not in r for f in fs if f.lower() == "index.html"),
+              key=len,
+          )
+          base = os.path.dirname(idx[0]) if idx else "."
+          out = []
+          for r, _, fs in os.walk(base):
+              if "/.git" in r or "/.github" in r:
+                  continue
+              for f in fs:
+                  if f.lower().endswith(".pdf"):
+                      p = os.path.join(r, f)
+                      date = subprocess.run(["git", "log", "-1", "--format=%cI", "--", p],
+                                            capture_output=True, text=True).stdout.strip()
+                      out.append({
+                          "chemin": os.path.relpath(p, base).replace(os.sep, "/"),
+                          "taille": os.path.getsize(p),
+                          "date": date,
+                      })
+          out.sort(key=lambda x: x["chemin"].lower())
+          with open(os.path.join(base, "pdfs.json"), "w", encoding="utf-8") as fh:
+              json.dump(out, fh, ensure_ascii=False, indent=2)
+          print(f"{len(out)} PDF trouvés dans {base}")
+          PY
+
+      - name: Enregistrer pdfs.json s'il a changé
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add -A -- '*pdfs.json'
+          if git diff --cached --quiet; then
+            echo "Aucun changement."
+          else
+            git commit -m "Mise à jour de la liste des PDF"
+            git push
+          fi
