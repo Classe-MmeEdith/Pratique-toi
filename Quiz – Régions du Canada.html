@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz – Régions du Canada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: joyeux, clair, pour des élèves de 4e année ; gros boutons, peu de texte à la fois.
+   IDEA: un voyage en train à travers le Canada — chaque bonne réponse fait avancer le train de Halifax à Edmonton.
+   PICTURE: la voie ferrée avec les 4 gares (Halifax, Québec, Toronto, Edmonton) et le train qui avance.
+   COLOUR and TYPE: rouge érable dominant, blanc neige, bleu lac en accent ; Baloo 2 pour les titres, Nunito pour le texte.
+   LAYOUT: bandeau rouge avec la voie en haut, carte de question au centre, 4 boutons de réponse façon Kahoot. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff8f5,#1b0f0e);--ink:light-dark(#261412,#fbeeea);--muted:light-dark(#6b4c47,#c9aba5);
+--red:#c8241b;--red2:light-dark(#a81b14,#e0463c);--card:light-dark(#ffffff,#2a1817);--line:light-dark(#f0d9d4,#4a2b28);
+--blue:#1f6fb5;--ok:#1e8a4c;--bad:#c8241b;
+--a1:#e21b3c;--a2:#1368ce;--a3:#d89e00;--a4:#26890c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+.top{background:var(--red);color:#fff;padding:clamp(18px,3vw,32px) max(5vw,16px) 8px}
+.top h1{font-size:clamp(28px,4.5vw,44px)}
+.top p{margin:6px 0 0;opacity:.92;font-size:16px}
+.fig{position:relative;height:120px;max-width:1100px;margin:6px auto 0}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+main{max-width:860px;margin:0 auto;padding:24px max(4vw,16px) 48px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,30px);box-shadow:0 6px 0 var(--line)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;color:var(--muted);font-weight:700;font-size:15px;margin-bottom:10px}
+.pill{background:light-dark(#fde8e5,#3a2120);color:var(--red2);border-radius:99px;padding:2px 12px}
+.q{font-size:clamp(24px,3.4vw,32px);margin:4px 0 20px}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ans{display:flex;align-items:center;gap:12px;min-height:72px;border:0;border-radius:14px;padding:12px 16px;color:#fff;font:700 18px/1.25 Nunito,sans-serif;text-align:left;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.25);transition:transform .12s}
+.ans:hover:not(:disabled){transform:translateY(-2px)}
+.ans:focus-visible,.btn:focus-visible,input:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.ans svg{flex:none;width:28px;height:28px}
+.ans:disabled{cursor:default}
+.ans.dim{opacity:.35}
+.ans.good{outline:5px solid var(--ok);outline-offset:3px}
+.fb{margin-top:18px;border-radius:14px;padding:14px 18px;font-size:17px;display:none}
+.fb.show{display:block}
+.fb.ok{background:light-dark(#e3f5ea,#123222);border:2px solid var(--ok)}
+.fb.no{background:light-dark(#fde8e5,#3a1714);border:2px solid var(--bad)}
+.fb b{font-family:"Baloo 2",sans-serif;font-size:21px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+.btn{min-height:48px;border-radius:12px;border:0;padding:10px 22px;font:800 18px "Baloo 2",sans-serif;cursor:pointer;background:var(--red);color:#fff;box-shadow:0 4px 0 #7d140f}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+label{font-weight:700}
+input[type=text]{font:16px Nunito,sans-serif;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:min(320px,100%)}
+.opts{display:flex;flex-wrap:wrap;gap:10px 22px;margin:14px 0 4px}
+.opts label{display:flex;gap:8px;align-items:center;font-weight:400;min-height:44px}
+.opts input{width:22px;height:22px;accent-color:var(--red)}
+.timer{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin-bottom:14px}
+.timer i{display:block;height:100%;background:var(--blue);width:100%}
+.big{font-size:clamp(48px,9vw,84px);color:var(--red2)}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:16px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td.n{text-align:right;white-space:nowrap;font-weight:700}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--ok)}
+.miss li{margin-bottom:10px}
+.small{font-size:14px;color:var(--muted)}
+@keyframes chug{0%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.train{transition:transform .8s ease}
+@media(prefers-reduced-motion:reduce){.train,.ans{transition:none}}
+@media(max-width:600px){.answers{grid-template-columns:minmax(0,1fr)}.ans{min-height:58px;font-size:17px}.fig{height:96px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Le grand voyage à travers le Canada</h1>
+  <p>Quiz de révision – Ontario, Québec, Alberta et Nouvelle-Écosse</p>
+  <div class="fig"><svg id="track" aria-label="Progression du train de Halifax à Edmonton" role="img"></svg></div>
+</header>
+<main><div class="card" id="app" aria-live="polite"></div>
+<p class="small" style="margin-top:14px">Révision de l’attente B3 – Caractéristiques des régions (études sociales, 4e année). Astuce : tu peux répondre avec les touches 1, 2, 3 ou 4.</p></main>
+<script>
+{
+const Q=[["Quelle est la capitale de l'Ontario ?", ["Ottawa", "Toronto", "Kingston", "Sudbury"], 1, "Toronto est la capitale de l'Ontario. Ottawa est en Ontario, mais c'est la capitale du Canada.", "B3.5"], ["Quelle est la capitale du Québec ?", ["Montréal", "Gatineau", "Sherbrooke", "Québec"], 3, "La ville de Québec est la capitale. Montréal est la plus grande ville de la province.", "B3.5"], ["Quelle est la capitale de l'Alberta ?", ["Edmonton", "Calgary", "Banff", "Red Deer"], 0, "Edmonton est la capitale. Calgary est la plus grande ville de l'Alberta.", "B3.5"], ["Quelle est la capitale de la Nouvelle-Écosse ?", ["Moncton", "Charlottetown", "Halifax", "Sydney"], 2, "Halifax est la capitale et un grand port sur l'océan Atlantique.", "B3.5"], ["Laquelle de ces provinces a le plus d'habitants ?", ["Québec", "Ontario", "Alberta", "Nouvelle-Écosse"], 1, "L'Ontario a environ 16,3 millions d'habitants : 4 Canadiens sur 10 y vivent.", "B3.5"], ["Quelle province a des prairies au sud et les montagnes Rocheuses à l'ouest ?", ["Nouvelle-Écosse", "Québec", "Alberta", "Ontario"], 2, "L'Alberta a les Plaines intérieures (Prairies) et les Rocheuses (Banff, Jasper).", "B3.1"], ["Quelle province est une péninsule presque entourée par la mer ?", ["Nouvelle-Écosse", "Alberta", "Ontario", "Québec"], 0, "En Nouvelle-Écosse, aucun endroit n'est à plus de 67 km de la mer.", "B3.1"], ["Quelle est la plus grande province du Canada ?", ["Ontario", "Alberta", "Nouvelle-Écosse", "Québec"], 3, "Le Québec est la plus grande province. Il est traversé par le fleuve Saint-Laurent.", "B3.1"], ["Quelle région de roche ancienne et de lacs couvre le nord de l'Ontario et du Québec ?", ["Les Prairies", "Le Bouclier canadien", "Les Appalaches", "La Cordillère"], 1, "Le Bouclier canadien est la plus grande région physique du Canada.", "B3.1"], ["Pourquoi l'hiver est-il moins froid en Nouvelle-Écosse qu'en Alberta ?", ["Elle est plus au nord", "Elle a de hautes montagnes", "La mer adoucit les températures", "Il n'y neige jamais"], 2, "Climat maritime : la mer garde la chaleur. L'Alberta, loin de la mer, a un climat continental.", "B3.1"], ["Comment s'appellent les vents chauds qui réchauffent l'Alberta en hiver ?", ["Les ouragans", "Les blizzards", "Les tornades", "Les chinooks"], 3, "Les chinooks descendent des Rocheuses et réchauffent l'air en quelques heures.", "B3.1"], ["Quelle activité économique est très importante en Alberta ?", ["Le pétrole et le gaz naturel", "La pêche au homard", "Le sirop d'érable", "La construction de navires"], 0, "L'Alberta exploite le pétrole et le gaz, dont les sables bitumineux de Fort McMurray.", "B3.2"], ["Quelle activité économique est très importante en Nouvelle-Écosse ?", ["Les sables bitumineux", "La pêche au homard", "La culture du blé", "La fabrication de voitures"], 1, "La Nouvelle-Écosse est un grand exportateur de homards.", "B3.2"], ["Quelles activités sont très importantes au Québec ?", ["Pétrole et bovins", "Pêche et icebergs", "Hydroélectricité et sirop d'érable", "Diamants et fourrures"], 2, "Le Québec produit beaucoup d'hydroélectricité et environ 70 % du sirop d'érable du monde.", "B3.2"], ["Quelle activité économique est très importante dans le sud de l'Ontario ?", ["La pêche à la morue", "Les mines de diamants", "Les sables bitumineux", "La fabrication de voitures"], 3, "Le sud de l'Ontario a beaucoup d'usines, dont des usines d'automobiles.", "B3.2"], ["Pêcher des homards : dans quel secteur de l'économie ?", ["Primaire", "Secondaire", "Tertiaire", "Quaternaire"], 0, "Primaire : on prend une ressource directement dans la nature.", "B3.3"], ["Fabriquer des voitures : dans quel secteur de l'économie ?", ["Primaire", "Secondaire", "Tertiaire", "Quaternaire"], 1, "Secondaire : on transforme des matières premières en produits finis.", "B3.3"], ["Travailler dans une banque à Toronto : dans quel secteur ?", ["Primaire", "Secondaire", "Tertiaire", "Quaternaire"], 2, "Tertiaire : on offre un service aux gens (commerce, transport, banques).", "B3.3"], ["Faire de la recherche dans une université : dans quel secteur ?", ["Primaire", "Secondaire", "Tertiaire", "Quaternaire"], 3, "Quaternaire : services spécialisés de savoir et d'information (éducation, recherche).", "B3.3"], ["Qui s'occupe du ramassage des ordures à Halifax ?", ["La province", "Le gouvernement fédéral", "La municipalité", "Le conseil de bande"], 2, "La municipalité gère les services locaux : ordures, routes locales, parcs.", "B3.4"], ["Qui s'occupe des écoles et des hôpitaux au Québec ?", ["La municipalité", "La province", "Le conseil de bande", "Le Yukon"], 1, "L'éducation et la santé sont des responsabilités des provinces.", "B3.4"], ["Quel est un atout pour la qualité de vie en Alberta ?", ["Des emplois bien payés dans le pétrole", "La pollution de l'air", "Les hivers très longs", "L'étalement urbain"], 0, "L'industrie du pétrole et du gaz crée beaucoup d'emplois. Son défi : la pollution.", "B3.6"], ["Quel est un défi pour la qualité de vie dans la région de Toronto ?", ["Trop peu d'universités", "Les ouragans", "L'étalement urbain et la circulation", "Pas assez d'emplois"], 2, "La ville s'étend beaucoup : circulation, logements chers. Son atout : un grand centre d'affaires.", "B3.6"], ["Dans quelle direction voyages-tu de Toronto à Québec ?", ["Sud-ouest", "Nord-est", "Nord-ouest", "Sud-est"], 1, "Québec est plus au nord et plus à l'est que Toronto : nord-est (N.-E.).", "B3.7"], ["Dans quelle direction voyages-tu d'Edmonton à Toronto ?", ["Sud-est", "Nord-ouest", "Nord-est", "Sud-ouest"], 0, "Toronto est plus au sud et plus à l'est qu'Edmonton : sud-est (S.-E.).", "B3.7"], ["Dans quelle direction voyages-tu de Halifax à Edmonton ?", ["Sud-est", "Nord-est", "Sud-ouest", "Nord-ouest"], 3, "Edmonton est plus au nord et beaucoup plus à l'ouest : nord-ouest (N.-O.).", "B3.7"], ["Quelle capitale se trouve à environ 45° N et 64° O ?", ["Edmonton", "Toronto", "Halifax", "Québec"], 2, "Halifax est à environ 45° de latitude nord et 64° de longitude ouest.", "B3.7"], ["Que nous indique la latitude d'un lieu ?", ["Sa distance au nord ou au sud de l'équateur", "Son altitude", "Sa population", "Sa distance de la capitale"], 0, "La latitude mesure en degrés la distance au nord ou au sud de l'équateur.", "B3.7"]];
+const NAMES={"B3.1":"Paysage et climat","B3.2":"Activités économiques","B3.3":"Les 4 secteurs","B3.4":"Entités politiques","B3.5":"Capitales et population","B3.6":"Qualité de vie","B3.7":"Lire une carte"};
+const COL=["var(--a1)","var(--a2)","var(--a3)","var(--a4)"];
+const SH=['<polygon points="14,3 26,25 2,25" fill="#fff"/>','<polygon points="14,2 26,14 14,26 2,14" fill="#fff"/>','<circle cx="14" cy="14" r="12" fill="#fff"/>','<rect x="3" y="3" width="22" height="22" rx="2" fill="#fff"/>'];
+const app=document.getElementById('app'),svg=document.getElementById('track');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let st={name:'',order:[],i:0,score:0,res:[],shuffle:false,chrono:false,locked:false,t:null};
+try{st.name=localStorage.getItem('quizNom')||''}catch(e){}
+
+function drawTrack(){
+  const W=svg.clientWidth,H=svg.clientHeight; if(!W)return;
+  const y=H*0.62,x0=28,x1=W-28,small=W<520;
+  const stops=[["Halifax","N.-É."],["Québec","QC"],["Toronto","ON"],["Edmonton","AB"]];
+  const p=st.order.length?st.i/st.order.length:0, done=app.dataset.v==='end'?1:p;
+  let s=`<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="rgba(255,255,255,.35)" stroke-width="8" stroke-linecap="round"/>`;
+  s+=`<line x1="${x0}" y1="${y}" x2="${x0+(x1-x0)*done}" y2="${y}" stroke="#fff" stroke-width="8" stroke-linecap="round"/>`;
+  for(let k=0;k<=30;k++){const x=x0+(x1-x0)*k/30;s+=`<line x1="${x}" y1="${y-7}" x2="${x}" y2="${y+7}" stroke="rgba(255,255,255,.35)" stroke-width="2"/>`}
+  stops.forEach((n,k)=>{const x=x0+(x1-x0)*k/3,reached=done>=k/3-0.001;
+    s+=`<circle cx="${x}" cy="${y}" r="11" fill="${reached?'#fff':'#c8241b'}" stroke="#fff" stroke-width="3"/>`;
+    s+=`<text x="${k==0?x-12:k==3?x+12:x}" y="${y+32}" fill="#fff" font-family="Nunito,sans-serif" font-weight="700" font-size="${small?12:14}" text-anchor="${k==0?'start':k==3?'end':'middle'}">${small?n[1]:n[0]+' ('+n[1]+')'}</text>`});
+  const tx=x0+(x1-x0)*done;
+  s+=`<g class="train" transform="translate(${tx-26},${y-44})"><rect x="0" y="8" width="44" height="24" rx="5" fill="#fff"/><rect x="30" y="0" width="14" height="14" rx="2" fill="#fff"/><rect x="6" y="13" width="10" height="9" rx="2" fill="#c8241b"/><rect x="20" y="13" width="8" height="9" rx="2" fill="#c8241b"/><path d="M-6 32 L0 22 L0 32Z" fill="#fff"/><circle cx="10" cy="34" r="5" fill="#261412" stroke="#fff" stroke-width="2"/><circle cx="34" cy="34" r="5" fill="#261412" stroke="#fff" stroke-width="2"/><path d="M34 -2 q6 -6 12 -2" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/></g>`;
+  svg.innerHTML=s;
+}
+const ro=new ResizeObserver(drawTrack);ro.observe(svg);
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function start(view){
+  app.dataset.v='start';
+  app.innerHTML=`<h2 style="font-size:32px">Prêt pour le départ ?</h2>
+  <p>${Q.length} questions sur les capitales, le paysage, le climat, l’économie, la qualité de vie et la lecture de carte. Chaque bonne réponse fait avancer ton train !</p>
+  <label for="nom">Ton prénom</label><br><input type="text" id="nom" value="${esc(st.name)}" autocomplete="off" placeholder="Ex. : Amina">
+  <div class="opts"><label><input type="checkbox" id="mel" ${st.shuffle?'checked':''}> Mélanger les questions</label>
+  <label><input type="checkbox" id="chr" ${st.chrono?'checked':''}> Mode chrono (30 secondes par question)</label></div>
+  <div class="row"><button class="btn" id="go">Monter dans le train</button></div>`;
+  document.getElementById('go').onclick=()=>{
+    st.name=document.getElementById('nom').value.trim();try{localStorage.setItem('quizNom',st.name)}catch(e){}
+    st.shuffle=document.getElementById('mel').checked;st.chrono=document.getElementById('chr').checked;
+    begin([...Q.keys()]);
+  };
+  drawTrack();
+}
+function begin(ids){st.order=st.shuffle?shuffle(ids):ids;st.i=0;st.score=0;st.res=[];show()}
+
+function show(){
+  clearInterval(st.t);st.locked=false;app.dataset.v='q';
+  const n=st.order[st.i],q=Q[n];
+  app.innerHTML=`<div class="meta"><span>Question ${st.i+1} sur ${st.order.length}</span><span class="pill">${esc(NAMES[q[4]])}</span><span>Points : ${st.score}</span></div>
+  ${st.chrono?'<div class="timer"><i id="tb"></i></div>':''}
+  <h2 class="q">${esc(q[0])}</h2>
+  <div class="answers">${q[1].map((a,k)=>`<button class="ans" data-k="${k}" style="background:${COL[k]}"><svg viewBox="0 0 28 28" aria-hidden="true">${SH[k]}</svg><span>${esc(a)}</span></button>`).join('')}</div>
+  <div class="fb" id="fb"></div>`;
+  app.querySelectorAll('.ans').forEach(b=>b.onclick=()=>answer(+b.dataset.k));
+  app.querySelector('.ans').focus({preventScroll:true});
+  if(st.chrono){let left=300;const tb=document.getElementById('tb');st.t=setInterval(()=>{left--;tb.style.width=(left/3)+'%';if(left<=0){clearInterval(st.t);answer(-1)}},100)}
+  drawTrack();
+}
+
+function answer(k){
+  if(st.locked)return;st.locked=true;clearInterval(st.t);
+  const n=st.order[st.i],q=Q[n],ok=k===q[2];
+  if(ok)st.score++;
+  st.res.push({n,ok,k});
+  app.querySelectorAll('.ans').forEach(b=>{const j=+b.dataset.k;b.disabled=true;if(j===q[2])b.classList.add('good');else b.classList.add('dim')});
+  const fb=document.getElementById('fb');
+  const last=st.i===st.order.length-1;
+  fb.className='fb show '+(ok?'ok':'no');
+  fb.innerHTML=`<b>${ok?'Bravo, bonne réponse !':(k<0?'Temps écoulé !':'Pas tout à fait…')}</b><br>${ok?'':'La bonne réponse : <strong>'+esc(q[1][q[2]])+'</strong>. '}${esc(q[3])}
+  <div class="row"><button class="btn" id="nx">${last?'Voir mon résultat':'Question suivante'}</button></div>`;
+  const nx=document.getElementById('nx');nx.onclick=()=>{st.i++;last?end():show()};nx.focus({preventScroll:true});
+  app.querySelector('.meta span:last-child').textContent='Points : '+st.score;
+}
+
+function end(){
+  app.dataset.v='end';
+  const tot=st.order.length,pct=Math.round(st.score/tot*100);
+  const msg=pct>=80?'Excellent voyage ! Tu connais très bien ces régions.':pct>=70?'Très bon voyage ! Revois les questions manquées.':pct>=50?'Bon effort ! Relis ta brochure et réessaie.':'Le voyage continue : relis ta brochure, puis refais le quiz.';
+  const by={};st.res.forEach(r=>{const s=Q[r.n][4];by[s]=by[s]||[0,0];by[s][1]++;if(r.ok)by[s][0]++});
+  const miss=st.res.filter(r=>!r.ok);
+  app.innerHTML=`<h2 style="font-size:30px">${st.name?esc(st.name)+', tu':'Tu'} es arrivé·e à Edmonton !</h2>
+  <p class="big">${st.score} / ${tot}</p><p style="margin-top:0"><strong>${pct} %</strong> – ${msg}</p>
+  <table><thead><tr><th>Contenu</th><th style="text-align:right">Réussi</th></tr></thead><tbody>
+  ${Object.keys(by).sort().map(s=>`<tr><td>${esc(s)} – ${esc(NAMES[s])}<div class="bar"><i style="width:${by[s][0]/by[s][1]*100}%"></i></div></td><td class="n">${by[s][0]} / ${by[s][1]}</td></tr>`).join('')}
+  </tbody></table>
+  ${miss.length?`<h2 style="font-size:24px;margin-top:22px">À revoir</h2><ul class="miss">${miss.map(r=>`<li>${esc(Q[r.n][0])}<br><strong>${esc(Q[r.n][1][Q[r.n][2]])}</strong></li>`).join('')}</ul>`:'<p>Aucune erreur. Wow !</p>'}
+  <div class="row">${miss.length?'<button class="btn" id="err">Refaire seulement mes erreurs</button>':''}<button class="btn alt" id="again">Recommencer tout le quiz</button></div>`;
+  const e=document.getElementById('err');if(e)e.onclick=()=>begin(miss.map(r=>r.n));
+  document.getElementById('again').onclick=()=>start();
+  drawTrack();
+}
+
+document.addEventListener('keydown',ev=>{if(app.dataset.v!=='q'||st.locked)return;if(ev.target.tagName==='INPUT')return;const k='1234'.indexOf(ev.key);if(k>=0)answer(k)});
+start();
+}
+</script>
+</body>
+</html>
