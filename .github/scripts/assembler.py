@@ -36,10 +36,6 @@ def main():
     shutil.rmtree(SITE, ignore_errors=True)
     shutil.copytree('.', SITE, ignore=shutil.ignore_patterns('.git', '.github', SITE))
 
-    # Fichiers déjà présents dans la branche principale : une branche créée à partir
-    # de main les contient aussi ; on ne les répète pas dans les matières.
-    principaux = {chemin: sha for chemin, sha, _ in arbre('HEAD')}
-
     contenu = {
         'classe': cfg.get('classe', ''),
         'description': cfg.get('description', ''),
@@ -59,7 +55,7 @@ def main():
             continue
         entree['present'] = True
         for chemin, sha, taille in fichiers:
-            if chemin.startswith('.github/') or principaux.get(chemin) == sha:
+            if chemin.startswith('.github/'):
                 continue
             if '/' not in chemin and chemin.lower() in IGNORES_RACINE:
                 continue

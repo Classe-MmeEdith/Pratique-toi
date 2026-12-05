@@ -36,6 +36,11 @@ Pour créer un nouveau dossier : **Add file › Create new file**, tapez `Nom du
 
 Une nouvelle branche doit être créée à partir de `main` : elle reçoit ainsi l’action qui prévient le site d’un nouveau fichier.
 
+## À ne pas faire
+
+- **Ne fusionnez pas (merge) les branches de matières dans `main`.** GitHub propose parfois « Compare & pull request » après un téléversement : ignorez-le. Les fichiers doivent rester dans leur branche ; le site va les chercher tout seul.
+- **Ne supprimez pas les branches de matières**, même si GitHub le propose après une fusion : la matière deviendrait vide sur le site. Seule une branche de travail ponctuelle (comme `site-par-matieres`) peut être supprimée après sa fusion.
+
 ## Réglage à faire une seule fois
 
 Dans **Settings › Pages**, sous *Build and deployment*, choisissez **Source : GitHub Actions**.
