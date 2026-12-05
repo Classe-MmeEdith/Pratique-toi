@@ -1,0 +1,57 @@
+# Site de la classe : reconstruit le site à chaque push.
+# - Push dans la branche principale (main) : construit et publie le site.
+# - Push dans une branche de matière (francais, math, …) : relance la construction
+#   sur la branche principale, qui va chercher les fichiers de toutes les matières.
+name: Site de la classe
+
+on:
+  push:
+    branches: ['**']
+  workflow_dispatch:
+
+concurrency:
+  group: site-de-la-classe
+  cancel-in-progress: true
+
+jobs:
+  relais:
+    if: github.event_name == 'push' && github.ref_name != github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Relancer la construction sur la branche principale
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run site.yml --repo "${{ github.repository }}" --ref "${{ github.event.repository.default_branch }}" || echo "La branche principale n’a pas encore l’action du site : rien à relancer."
+
+  construire:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Récupérer le dépôt et toutes ses branches
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Rassembler les fichiers des matières
+        run: python3 .github/scripts/assembler.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  publier:
+    needs: construire
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - id: deploiement
+        uses: actions/deploy-pages@v4

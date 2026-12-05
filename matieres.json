@@ -1,0 +1,41 @@
+{
+ "classe": "La classe de 4e année",
+ "description": "Diaporamas, fiches, corrigés et quiz de la classe.",
+ "matieres": [
+  {
+   "branche": "Français",
+   "id": "francais",
+   "nom": "Français",
+   "couleur": "#1F5FBF",
+   "icone": "livre"
+  },
+  {
+   "branche": "Math",
+   "id": "math",
+   "nom": "Math",
+   "couleur": "#C62828",
+   "icone": "math"
+  },
+  {
+   "branche": "Études-sociales",
+   "id": "etudes-sociales",
+   "nom": "Études sociales",
+   "couleur": "#2E7D32",
+   "icone": "globe"
+  },
+  {
+   "branche": "Enseignement-religieux",
+   "id": "enseignement-religieux",
+   "nom": "Enseignement religieux",
+   "couleur": "#6A1B9A",
+   "icone": "bougie"
+  },
+  {
+   "branche": "Anglais",
+   "id": "anglais",
+   "nom": "Anglais",
+   "couleur": "#B35500",
+   "icone": "bulle"
+  }
+ ]
+}
