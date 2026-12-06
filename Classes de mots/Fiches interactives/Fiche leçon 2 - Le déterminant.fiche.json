@@ -1,0 +1,165 @@
+{
+ "titre": "Fiche leçon 2 — Le porteur de dossard",
+ "consigne": "Lis bien chaque consigne. Ta carte de joueur peut t’aider. Prouve tes choix avec un test !",
+ "sections": [
+  {
+   "titre": "A. Trouve les déterminants",
+   "questions": [
+    {
+     "t": "clic",
+     "q": "Clique sur les 3 déterminants.",
+     "w": [
+      "Notre",
+      "gardienne",
+      "attrape",
+      "les",
+      "ballons",
+      "de",
+      "cette",
+      "équipe."
+     ],
+     "ok": [
+      0,
+      3,
+      6
+     ],
+     "e": "Notre, les, cette sont devant un nom ; je peux les remplacer : ma gardienne, ces ballons, une équipe.",
+     "notion": "Reconnaître le déterminant"
+    },
+    {
+     "t": "clic",
+     "q": "Clique sur les déterminants.",
+     "w": [
+      "Mon",
+      "frère",
+      "mange",
+      "deux",
+      "pizzas",
+      "et",
+      "des",
+      "frites."
+     ],
+     "ok": [
+      0,
+      3,
+      6
+     ],
+     "e": "Mon (possessif), deux (numéral), des (article).",
+     "notion": "Reconnaître le déterminant"
+    },
+    {
+     "t": "qcm",
+     "q": "Quel test m’aide à reconnaître un déterminant ?",
+     "o": [
+      "Je peux le remplacer par un autre déterminant.",
+      "Je peux dire très devant.",
+      "Il change avec hier et demain."
+     ],
+     "a": 0,
+     "e": "le ballon → mon ballon → ce ballon : c’est toujours un déterminant.",
+     "notion": "Reconnaître le déterminant"
+    }
+   ]
+  },
+  {
+   "titre": "B. Genre et nombre",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Quel est le genre et le nombre du nom ?",
+     "paires": [
+      [
+       "piscine",
+       "féminin singulier"
+      ],
+      [
+       "gymnastes",
+       "pluriel"
+      ],
+      [
+       "maillot",
+       "masculin singulier"
+      ],
+      [
+       "nageuses",
+       "féminin pluriel"
+      ]
+     ],
+     "notion": "Genre et nombre"
+    },
+    {
+     "t": "qcm",
+     "q": "Quel déterminant convient ? « ___ sifflet »",
+     "o": [
+      "la",
+      "ce",
+      "cette",
+      "des"
+     ],
+     "a": 1,
+     "e": "Sifflet est masculin singulier : le, un, ce, mon.",
+     "notion": "Choisir le déterminant"
+    },
+    {
+     "t": "qcm",
+     "q": "Quel déterminant convient ? « ___ frites »",
+     "o": [
+      "une",
+      "cette",
+      "ces",
+      "mon"
+     ],
+     "a": 2,
+     "e": "Frites est au pluriel : les, des, ces, mes.",
+     "notion": "Choisir le déterminant"
+    },
+    {
+     "t": "qcm",
+     "q": "Quel déterminant convient ? « ___ arbitre » (une femme)",
+     "o": [
+      "cette",
+      "ce",
+      "mes"
+     ],
+     "a": 0,
+     "e": "Arbitre peut être masculin ou féminin : un arbitre, une arbitre.",
+     "notion": "Choisir le déterminant"
+    },
+    {
+     "t": "trous",
+     "q": "Écris un déterminant qui convient (article, possessif ou démonstratif).",
+     "texte": "[[la|une|cette|ma|ta|sa|notre|votre|leur]] piscine\n[[le|un|ce|mon|ton|son|notre|votre|leur]] hamburger\n[[les|des|ces|mes|tes|ses|nos|vos|leurs|deux|trois]] nageuses",
+     "e": "Le déterminant prend le genre et le nombre du nom.",
+     "notion": "Choisir le déterminant"
+    }
+   ]
+  },
+  {
+   "titre": "C. Les GN au pluriel",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Écris le GN au pluriel.",
+     "texte": "le ballon → [[les ballons]]\nune frite → [[des frites]]\nmon maillot → [[mes maillots]]\ncette médaille → [[ces médailles]]",
+     "notion": "GN au pluriel"
+    }
+   ]
+  },
+  {
+   "titre": "★ Prolongation : le test de remplacement",
+   "questions": [
+    {
+     "t": "ordre",
+     "q": "Remets dans l’ordre pour former un GN.",
+     "items": [
+      "ces",
+      "belles",
+      "médailles"
+     ],
+     "e": "Le déterminant est devant ; parfois un adjectif se glisse entre lui et le nom.",
+     "notion": "Prolongation"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,146 @@
+{
+ "titre": "Fiche leçon 4 — Le moteur de l’action",
+ "consigne": "Lis bien chaque consigne. Ta carte de joueur peut t’aider. Prouve tes choix avec un test !",
+ "sections": [
+  {
+   "titre": "A. Trouve le verbe",
+   "questions": [
+    {
+     "t": "clic",
+     "q": "Clique sur le verbe.",
+     "w": [
+      "Le",
+      "gardien",
+      "attrape",
+      "le",
+      "ballon."
+     ],
+     "ok": [
+      2
+     ],
+     "e": "Le gardien n’attrape pas le ballon ✓",
+     "notion": "Trouver le verbe"
+    },
+    {
+     "t": "clic",
+     "q": "Clique sur le verbe.",
+     "w": [
+      "Nous",
+      "mangeons",
+      "des",
+      "pâtes."
+     ],
+     "ok": [
+      1
+     ],
+     "notion": "Trouver le verbe"
+    },
+    {
+     "t": "clic",
+     "q": "Clique sur le verbe.",
+     "w": [
+      "Mia",
+      "saute",
+      "sur",
+      "le",
+      "trampoline."
+     ],
+     "ok": [
+      1
+     ],
+     "notion": "Trouver le verbe"
+    },
+    {
+     "t": "clic",
+     "q": "Clique sur le verbe.",
+     "w": [
+      "Les",
+      "amis",
+      "finissent",
+      "leur",
+      "pizza."
+     ],
+     "ok": [
+      2
+     ],
+     "notion": "Trouver le verbe"
+    },
+    {
+     "t": "trous",
+     "q": "Prouve-le avec ne… pas.",
+     "texte": "Tu nages vite. → Tu [[ne nages pas]] vite.\nMia aime le soccer. → Mia [[n’aime pas|n'aime pas]] le soccer.",
+     "e": "Devant une voyelle, ne devient n’.",
+     "notion": "Trouver le verbe"
+    }
+   ]
+  },
+  {
+   "titre": "B. Le trampoline du temps",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Complète avec hier, aujourd’hui ou demain.",
+     "texte": "Hier, Léo a plongé. [[Aujourd’hui|Aujourd'hui]], Léo plonge. [[Demain]], Léo plongera.",
+     "e": "Le mot qui change avec le temps, c’est le verbe.",
+     "notion": "Le temps"
+    }
+   ]
+  },
+  {
+   "titre": "C. Conjugue sauter au présent",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Complète.",
+     "texte": "je [[saute]]\ntu [[sautes]]\nil / elle / on [[saute]]\nnous [[sautons]]\nvous [[sautez]]\nils / elles [[sautent]]",
+     "e": "Terminaisons : -e, -es, -e, -ons, -ez, -ent.",
+     "notion": "Le présent"
+    }
+   ]
+  },
+  {
+   "titre": "D. Trouve l’infinitif",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Associe chaque verbe conjugué à son infinitif.",
+     "paires": [
+      [
+       "il nage",
+       "nager"
+      ],
+      [
+       "nous finissons",
+       "finir"
+      ],
+      [
+       "elles courent",
+       "courir"
+      ],
+      [
+       "tu prends",
+       "prendre"
+      ],
+      [
+       "vous attrapez",
+       "attraper"
+      ]
+     ],
+     "notion": "L’infinitif"
+    }
+   ]
+  },
+  {
+   "titre": "★ Conjugue manger",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Complète au présent.",
+     "texte": "je [[mange]]\nnous [[mangeons]]\nils [[mangent]]",
+     "e": "Nous mangeons : on garde le e.",
+     "notion": "Le présent"
+    }
+   ]
+  }
+ ]
+}

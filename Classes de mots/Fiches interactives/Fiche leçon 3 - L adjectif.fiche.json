@@ -1,0 +1,123 @@
+{
+ "titre": "Fiche leçon 3 — La pizzeria des adjectifs",
+ "consigne": "Lis bien chaque consigne. Ta carte de joueur peut t’aider. Prouve tes choix avec un test !",
+ "sections": [
+  {
+   "titre": "A. Trouve les adjectifs",
+   "questions": [
+    {
+     "t": "clic",
+     "q": "Clique sur les 2 adjectifs.",
+     "w": [
+      "Les",
+      "nageuses",
+      "rapides",
+      "mangent",
+      "des",
+      "pâtes",
+      "délicieuses."
+     ],
+     "ok": [
+      2,
+      6
+     ],
+     "e": "Rapides décrit nageuses ; délicieuses décrit pâtes.",
+     "notion": "Reconnaître l’adjectif"
+    },
+    {
+     "t": "clic",
+     "q": "Clique sur l’adjectif.",
+     "w": [
+      "Léo",
+      "mange",
+      "un",
+      "énorme",
+      "hamburger."
+     ],
+     "ok": [
+      3
+     ],
+     "e": "L’adjectif peut aussi se placer avant le nom.",
+     "notion": "Reconnaître l’adjectif"
+    },
+    {
+     "t": "qcm",
+     "q": "Quel test m’aide à reconnaître un adjectif ?",
+     "o": [
+      "Je peux souvent dire très devant.",
+      "Je peux dire ne… pas autour.",
+      "Je peux dire un ou une devant."
+     ],
+     "a": 0,
+     "e": "Une pizza très chaude ✓. Je peux aussi l’effacer.",
+     "notion": "Reconnaître l’adjectif"
+    }
+   ]
+  },
+  {
+   "titre": "B. Accorde l’adjectif",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Écris l’adjectif accordé.",
+     "texte": "une frite (croustillant) → une frite [[croustillante]]\ndes hamburgers (juteux) → des hamburgers [[juteux]]\nune sauce (piquant) → une sauce [[piquante]]\ndes gymnastes filles (fort) → des gymnastes [[fortes]]\nun gâteau (délicieux) → un gâteau [[délicieux]]\ndes nouilles (chaud) → des nouilles [[chaudes]]",
+     "e": "Le nom donne, l’adjectif reçoit : + e au féminin, + s au pluriel. Un adjectif en -x ne change pas au masculin pluriel.",
+     "notion": "Accord de l’adjectif"
+    },
+    {
+     "t": "qcm",
+     "q": "« une course ___ »",
+     "o": [
+      "rapide",
+      "rapidee",
+      "rapides"
+     ],
+     "a": 0,
+     "e": "Un adjectif qui finit déjà par -e ne change pas au féminin.",
+     "notion": "Accord de l’adjectif"
+    },
+    {
+     "t": "qcm",
+     "q": "« des ballons ___ »",
+     "o": [
+      "petit",
+      "petits",
+      "petites"
+     ],
+     "a": 1,
+     "e": "Ballons : masculin pluriel → petits.",
+     "notion": "Accord de l’adjectif"
+    }
+   ]
+  },
+  {
+   "titre": "C. Mon menu de champion",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Complète avec un adjectif bien accordé de ton choix… ou utilise ceux-ci : chaude, délicieuses.",
+     "texte": "une pizza [[chaude|brulante|brûlante|délicieuse|croustillante|énorme|petite|grande|bonne]]\ndes pâtes [[délicieuses|chaudes|froides|bonnes|petites|grandes|énormes]]",
+     "e": "Pizza est féminin singulier ; pâtes est féminin pluriel.",
+     "notion": "Accord de l’adjectif"
+    }
+   ]
+  },
+  {
+   "titre": "★ D. Transforme le GN",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Mets le GN au féminin.",
+     "texte": "un nageur rapide → une nageuse [[rapide]]\nun gâteau délicieux → une tarte [[délicieuse]]",
+     "notion": "Transformer le GN"
+    },
+    {
+     "t": "trous",
+     "q": "Mets le GN au pluriel.",
+     "texte": "une sauce piquante → des sauces [[piquantes]]\nun repas chaud → des repas [[chauds]]",
+     "notion": "Transformer le GN"
+    }
+   ]
+  }
+ ]
+}

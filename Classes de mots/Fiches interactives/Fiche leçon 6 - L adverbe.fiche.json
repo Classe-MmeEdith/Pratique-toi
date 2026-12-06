@@ -1,0 +1,193 @@
+{
+ "titre": "Fiche leçon 6 — Le juge de la compétition",
+ "consigne": "Lis bien chaque consigne. Ta carte de joueur peut t’aider. Prouve tes choix avec un test !",
+ "sections": [
+  {
+   "titre": "A. Trouve les adverbes",
+   "questions": [
+    {
+     "t": "clic",
+     "q": "Clique sur l’adverbe.",
+     "w": [
+      "Le",
+      "nageur",
+      "avance",
+      "rapidement."
+     ],
+     "ok": [
+      3
+     ],
+     "e": "Rapidement dit comment.",
+     "notion": "Reconnaître l’adverbe"
+    },
+    {
+     "t": "clic",
+     "q": "Clique sur l’adverbe.",
+     "w": [
+      "Demain,",
+      "nous",
+      "jouons",
+      "au",
+      "soccer."
+     ],
+     "ok": [
+      0
+     ],
+     "e": "Demain dit quand.",
+     "notion": "Reconnaître l’adverbe"
+    },
+    {
+     "t": "clic",
+     "q": "Clique sur l’adverbe.",
+     "w": [
+      "Cette",
+      "pizza",
+      "est",
+      "très",
+      "chaude."
+     ],
+     "ok": [
+      3
+     ],
+     "e": "Très dit combien ; il précise l’adjectif chaude.",
+     "notion": "Reconnaître l’adverbe"
+    },
+    {
+     "t": "clic",
+     "q": "Clique sur l’adverbe.",
+     "w": [
+      "Les",
+      "gymnastes",
+      "s’entraînent",
+      "souvent."
+     ],
+     "ok": [
+      3
+     ],
+     "e": "Souvent dit quand.",
+     "notion": "Reconnaître l’adverbe"
+    },
+    {
+     "t": "associer",
+     "q": "À quelle question répond l’adverbe ?",
+     "paires": [
+      [
+       "lentement",
+       "Comment ?"
+      ],
+      [
+       "hier",
+       "Quand ?"
+      ],
+      [
+       "dehors",
+       "Où ?"
+      ],
+      [
+       "beaucoup",
+       "Combien ?"
+      ]
+     ],
+     "notion": "Reconnaître l’adverbe"
+    }
+   ]
+  },
+  {
+   "titre": "B. Fabrique des adverbes en -ment",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Adjectif au féminin + ment.",
+     "texte": "calme → [[calmement]]\nheureuse → [[heureusement]]\nlégère → [[légèrement]]\nlente → [[lentement]]\ndouce → [[doucement]]",
+     "e": "lente → lentement, douce → doucement.",
+     "notion": "Adverbes en -ment"
+    }
+   ]
+  },
+  {
+   "titre": "C. Vite a-t-il changé ?",
+   "questions": [
+    {
+     "t": "vf",
+     "q": "« Il court vite. Elles courent vite. » L’adverbe vite a changé.",
+     "a": false,
+     "e": "Le verbe change, mais vite ne change pas : l’adverbe est invariable.",
+     "notion": "Invariable"
+    }
+   ]
+  },
+  {
+   "titre": "Révision des 6 classes de mots",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "« Demain, nous mangerons une énorme pizza. » Trouve la classe de chaque mot.",
+     "paires": [
+      [
+       "Demain",
+       "adverbe"
+      ],
+      [
+       "nous",
+       "pronom"
+      ],
+      [
+       "mangerons",
+       "verbe"
+      ],
+      [
+       "une",
+       "déterminant"
+      ],
+      [
+       "énorme",
+       "adjectif"
+      ],
+      [
+       "pizza",
+       "nom"
+      ]
+     ],
+     "notion": "Révision"
+    },
+    {
+     "t": "associer",
+     "q": "« Elle plonge rapidement dans la piscine froide. »",
+     "paires": [
+      [
+       "Elle",
+       "pronom"
+      ],
+      [
+       "plonge",
+       "verbe"
+      ],
+      [
+       "rapidement",
+       "adverbe"
+      ],
+      [
+       "la",
+       "déterminant"
+      ],
+      [
+       "piscine",
+       "nom"
+      ],
+      [
+       "froide",
+       "adjectif"
+      ]
+     ],
+     "notion": "Révision"
+    },
+    {
+     "t": "libre",
+     "q": "Joue le juge ! Écris une phrase avec un verbe et un adverbe de ton choix.",
+     "modele": "Sami tourne lentement.",
+     "notion": "Prolongation"
+    }
+   ]
+  }
+ ]
+}

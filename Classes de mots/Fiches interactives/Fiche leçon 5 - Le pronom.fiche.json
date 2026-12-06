@@ -1,0 +1,125 @@
+{
+ "titre": "Fiche leçon 5 — Le joueur remplaçant",
+ "consigne": "Lis bien chaque consigne. Ta carte de joueur peut t’aider. Prouve tes choix avec un test !",
+ "sections": [
+  {
+   "titre": "A. Remplace le GN par un pronom",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Choisis le pronom qui remplace le GN.",
+     "paires": [
+      [
+       "La gymnaste saute.",
+       "Elle"
+      ],
+      [
+       "Les arbitres sifflent.",
+       "Ils"
+      ],
+      [
+       "Mon équipe et moi gagnons.",
+       "Nous"
+      ],
+      [
+       "Toi et Zoé courez.",
+       "Vous"
+      ],
+      [
+       "Les nageuses plongent.",
+       "Elles"
+      ]
+     ],
+     "e": "Même genre, même nombre : le remplaçant porte le même maillot.",
+     "notion": "Choisir le pronom"
+    },
+    {
+     "t": "qcm",
+     "q": "Léo et Ana nagent. → ___ nagent.",
+     "o": [
+      "Elles",
+      "Ils",
+      "Nous"
+     ],
+     "a": 1,
+     "e": "Un groupe mixte (un garçon et une fille) → ils.",
+     "notion": "Choisir le pronom"
+    }
+   ]
+  },
+  {
+   "titre": "B. Qui est remplacé ?",
+   "questions": [
+    {
+     "t": "clic",
+     "q": "« Les nageurs plongent. Ils nagent le crawl. » Clique sur les mots que Ils remplace.",
+     "w": [
+      "Les",
+      "nageurs",
+      "plongent.",
+      "Ils",
+      "nagent",
+      "le",
+      "crawl."
+     ],
+     "ok": [
+      0,
+      1
+     ],
+     "e": "Ils remplace « les nageurs » (masculin pluriel).",
+     "notion": "Le GN remplacé"
+    }
+   ]
+  },
+  {
+   "titre": "C. Récris le texte du chef",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Remplace le mot en double par un pronom.",
+     "texte": "Le chef prépare une pizza. [[Il]] ajoute du fromage.\nSofia et Léa goûtent la pizza. [[Elles]] adorent la sauce.",
+     "notion": "Choisir le pronom"
+    }
+   ]
+  },
+  {
+   "titre": "D. Accorde le verbe",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Conjugue le verbe au présent.",
+     "texte": "nous (sauter) → nous [[sautons]]\nelles (plonger) → elles [[plongent]]\ntu (nager) → tu [[nages]]\nvous (gagner) → vous [[gagnez]]",
+     "e": "Le verbe s’accorde avec le pronom.",
+     "notion": "Accord du verbe"
+    }
+   ]
+  },
+  {
+   "titre": "★ Déterminant ou pronom ?",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "« Le gardien voit le ballon. » Ici, le mot « le » (devant ballon) est…",
+     "o": [
+      "un déterminant",
+      "un pronom"
+     ],
+     "a": 0,
+     "e": "Il est devant un nom : c’est un déterminant.",
+     "notion": "Déterminant ou pronom"
+    },
+    {
+     "t": "qcm",
+     "q": "« Il le bloque. » Ici, le mot « le » est…",
+     "o": [
+      "un déterminant",
+      "un pronom"
+     ],
+     "a": 1,
+     "e": "Il est devant un verbe et remplace « le ballon » : c’est un pronom.",
+     "notion": "Déterminant ou pronom"
+    }
+   ]
+  }
+ ]
+}

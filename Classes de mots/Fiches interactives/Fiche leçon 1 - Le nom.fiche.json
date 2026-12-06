@@ -1,0 +1,159 @@
+{
+ "titre": "Fiche leçon 1 — Le vestiaire des noms",
+ "consigne": "Lis bien chaque consigne. Ta carte de joueur peut t’aider. Prouve tes choix avec un test !",
+ "sections": [
+  {
+   "titre": "A. Est-ce un nom ?",
+   "questions": [
+    {
+     "t": "clic",
+     "q": "Clique sur tous les noms.",
+     "w": [
+      "piscine",
+      "plonger",
+      "Toronto",
+      "rapide",
+      "gymnaste",
+      "nouilles",
+      "médaille",
+      "sautent"
+     ],
+     "ok": [
+      0,
+      2,
+      4,
+      5,
+      6
+     ],
+     "e": "Je peux dire une piscine, une gymnaste, des nouilles, une médaille. Toronto a une majuscule. On ne dit pas « un plonger ».",
+     "notion": "Reconnaître le nom"
+    },
+    {
+     "t": "clic",
+     "q": "Clique sur les noms de la phrase.",
+     "w": [
+      "Mia",
+      "et",
+      "Noah",
+      "mangent",
+      "des",
+      "spaghettis",
+      "après",
+      "le",
+      "match",
+      "à",
+      "Ottawa."
+     ],
+     "ok": [
+      0,
+      2,
+      5,
+      8,
+      10
+     ],
+     "e": "Mia, Noah, Ottawa : noms propres. Spaghettis, match : noms communs.",
+     "notion": "Reconnaître le nom"
+    },
+    {
+     "t": "qcm",
+     "q": "Quel test m’aide à trouver un nom commun ?",
+     "o": [
+      "Je peux dire un, une, le ou la devant.",
+      "Je peux dire ne… pas autour.",
+      "Je peux dire très devant."
+     ],
+     "a": 0,
+     "e": "Un nom commun accepte un déterminant devant : une piscine.",
+     "notion": "Reconnaître le nom"
+    }
+   ]
+  },
+  {
+   "titre": "B. Commun ou propre ?",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Classe chaque nom.",
+     "paires": [
+      [
+       "Toronto",
+       "nom propre"
+      ],
+      [
+       "ballon",
+       "nom commun"
+      ],
+      [
+       "Mia",
+       "nom propre"
+      ],
+      [
+       "gymnaste",
+       "nom commun"
+      ],
+      [
+       "Canada",
+       "nom propre"
+      ],
+      [
+       "pizza",
+       "nom commun"
+      ]
+     ],
+     "e": "Un nom propre nomme une personne ou un lieu unique et prend une majuscule.",
+     "notion": "Commun ou propre"
+    },
+    {
+     "t": "vf",
+     "q": "« Samedi, nous allons à la piscine. » Samedi est un nom propre, car il a une majuscule.",
+     "a": false,
+     "e": "Le premier mot d’une phrase a toujours une majuscule : ce n’est pas un indice. Samedi est un nom commun.",
+     "notion": "Commun ou propre"
+    }
+   ]
+  },
+  {
+   "titre": "C. Genre et nombre",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Écris un ou une devant le nom.",
+     "texte": "[[un]] ballon    [[une]] piscine    [[une]] médaille    [[un]] gâteau",
+     "e": "Le déterminant me donne le genre : un = masculin, une = féminin.",
+     "notion": "Genre et nombre"
+    },
+    {
+     "t": "qcm",
+     "q": "« des médailles » est…",
+     "o": [
+      "masculin singulier",
+      "féminin singulier",
+      "féminin pluriel",
+      "masculin pluriel"
+     ],
+     "a": 2,
+     "e": "Une médaille (féminin) ; des (pluriel).",
+     "notion": "Genre et nombre"
+    },
+    {
+     "t": "trous",
+     "q": "Écris le nom au pluriel.",
+     "texte": "un gâteau → des [[gâteaux]]\nune pizza → des [[pizzas]]\nun cheval → des [[chevaux]]\nun jeu → des [[jeux]]\nun ballon → des [[ballons]]\nun nez → des [[nez]]",
+     "e": "En général + s ; -eau et -eu : + x ; -al : -aux ; s, x, z : ne change pas.",
+     "notion": "Le pluriel"
+    }
+   ]
+  },
+  {
+   "titre": "★ D. Prolongation",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Écris un nom commun et un nom propre liés à ton sport préféré. Prouve que ton nom commun est un nom.",
+     "modele": "Nom commun : un ballon (je peux dire « un ballon »). Nom propre : Toronto (une ville unique, avec une majuscule).",
+     "notion": "Prolongation"
+    }
+   ]
+  }
+ ]
+}
