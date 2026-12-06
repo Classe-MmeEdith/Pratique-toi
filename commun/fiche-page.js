@@ -1,0 +1,21 @@
+/* Page fiche.html : charge la fiche demandée (?f=chemin/vers/Nom.fiche.json) et l'affiche avec FicheMoteur. */
+(async()=>{
+const p=new URLSearchParams(location.search),f=(p.get('f')||'').replace(/^\/+/,''),main=document.getElementById('fiche');
+const ecrire=(id,t)=>{document.getElementById(id).textContent=t};
+const joli=n=>n.split('/').pop().replace(/\.fiche\.json$/i,'').replace(/[_-]+/g,' ').trim();
+try{
+  if(!/^matieres\/[^?#]+\.fiche\.json$/i.test(f)||f.split('/').includes('..'))throw new Error('Fiche introuvable.');
+  const r=await fetch(f.split('/').map(encodeURIComponent).join('/'),{cache:'no-store'});
+  if(!r.ok)throw new Error('Fiche introuvable.');
+  const fiche=await r.json();
+  /* couleur et nom de la matière, depuis contenu.json */
+  let mat=null;
+  try{const c=await (await fetch('contenu.json',{cache:'no-store'})).json();mat=(c.matieres||[]).find(m=>m.id===f.split('/')[1])}catch(e){}
+  const coul=fiche.couleur||(mat&&mat.couleur);if(coul)document.documentElement.style.setProperty('--c',coul);
+  if(mat)document.getElementById('retour').href='./#'+encodeURIComponent(mat.id);
+  const titre=fiche.titre||joli(f);
+  ecrire('titre',titre);ecrire('consigne',fiche.consigne||'');document.title=titre;
+  FicheMoteur.rendre(main,fiche,{activite:f,quandFini:res=>window.PratiqueSuivi&&PratiqueSuivi.envoyer({
+    activite:f,titre,type:'fiche',score:res.score,total:res.total,duree:res.duree,reponses:res.reponses})});
+}catch(e){main.innerHTML='<p class="fi-vide">'+(e.message||'Erreur')+' <a href="./">Retour au site</a></p>'}
+})();

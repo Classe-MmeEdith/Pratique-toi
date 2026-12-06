@@ -1,8 +1,14 @@
 """Rassemble le site : les fichiers de la branche principale + ceux des branches des matières.
 
 Lancé par l'action « Site de la classe ». Lit matieres.json, copie chaque fichier
-PDF, HTML ou image des branches des matières dans _site/matieres/<branche>/ et écrit
-_site/contenu.json, que la page d'accueil lit pour afficher les sections.
+PDF, HTML, image ou fiche interactive (.fiche.json) des branches des matières dans
+_site/matieres/<id>/ et écrit _site/contenu.json, que la page d'accueil lit pour afficher les sections.
+
+masques.json (branche principale) permet à l'enseignante de cacher des fichiers ou des dossiers
+et de programmer la date de publication d'un fichier :
+  {"masques": ["math/Dossier/", "francais/Lecture/texte.pdf"],
+   "programmes": [{"chemin": "math/Fractions/fiche.pdf", "des": "2026-12-15"}]}
+Les chemins commencent par l'id de la matière. Un chemin qui finit par / cache tout le dossier.
 """
 import json, os, shutil, subprocess, sys
 from datetime import datetime, timezone
@@ -10,7 +16,7 @@ from datetime import datetime, timezone
 SITE = '_site'
 TYPES = {'.pdf': 'pdf', '.html': 'html', '.htm': 'html',
          '.png': 'image', '.jpg': 'image', '.jpeg': 'image', '.gif': 'image', '.webp': 'image', '.svg': 'image'}
-IGNORES_RACINE = {'index.html', 'matieres.json', 'contenu.json'}
+IGNORES_RACINE = {'index.html', 'matieres.json', 'contenu.json', 'masques.json', 'fiche.html'}
 
 
 def git(*args, binary=False):
@@ -31,10 +37,35 @@ def arbre(ref):
     return out
 
 
+def type_de(chemin):
+    if chemin.lower().endswith('.fiche.json'):
+        return 'fiche'
+    return TYPES.get(os.path.splitext(chemin)[1].lower())
+
+
+def lire_masques():
+    try:
+        m = json.load(open('masques.json', encoding='utf-8'))
+    except (OSError, ValueError):
+        return [], {}
+    progs = {p['chemin']: p['des'] for p in m.get('programmes', []) if p.get('chemin') and p.get('des')}
+    return [x for x in m.get('masques', []) if x], progs
+
+
+def est_masque(cle, masques, progs, aujourdhui):
+    for x in masques:
+        if cle == x or (x.endswith('/') and cle.startswith(x)):
+            return True
+    des = progs.get(cle)
+    return bool(des and des > aujourdhui)
+
+
 def main():
     cfg = json.load(open('matieres.json', encoding='utf-8'))
+    masques, progs = lire_masques()
+    aujourdhui = datetime.now(timezone.utc).date().isoformat()
     shutil.rmtree(SITE, ignore_errors=True)
-    shutil.copytree('.', SITE, ignore=shutil.ignore_patterns('.git', '.github', SITE))
+    shutil.copytree('.', SITE, ignore=shutil.ignore_patterns('.git', '.github', SITE, 'api', 'masques.json', '.gitignore', '__pycache__'))
 
     contenu = {
         'classe': cfg.get('classe', ''),
@@ -43,9 +74,12 @@ def main():
         'matieres': [],
     }
     for m in cfg['matieres']:
+        if m.get('masquee'):
+            print(f"Matière masquée : {m['nom']}")
+            continue
         branche = m['branche']
         dossier_site = m.get('id') or branche
-        ref = 'origin/' + branche
+        ref = os.environ.get('PREFIXE_REF', 'origin/') + branche  # PREFIXE_REF vide : tester avec les branches locales
         entree = dict(m, present=False, fichiers=[])
         try:
             fichiers = arbre(ref)
@@ -54,28 +88,42 @@ def main():
             contenu['matieres'].append(entree)
             continue
         entree['present'] = True
+        masques_ici = 0
         for chemin, sha, taille in fichiers:
             if chemin.startswith('.github/'):
                 continue
             if '/' not in chemin and chemin.lower() in IGNORES_RACINE:
                 continue
-            ext = os.path.splitext(chemin)[1].lower()
-            if ext not in TYPES:
+            typ = type_de(chemin)
+            if not typ:
+                continue
+            if est_masque(f'{dossier_site}/{chemin}', masques, progs, aujourdhui):
+                masques_ici += 1
                 continue
             dest = os.path.join(SITE, 'matieres', dossier_site, chemin)
             os.makedirs(os.path.dirname(dest), exist_ok=True)
+            donnees = git('cat-file', 'blob', sha, binary=True)
             with open(dest, 'wb') as f:
-                f.write(git('cat-file', 'blob', sha, binary=True))
+                f.write(donnees)
             date = git('log', '-1', '--format=%cI', ref, '--', chemin).strip()
-            entree['fichiers'].append({
+            fichier = {
                 'chemin': f'matieres/{dossier_site}/{chemin}',
                 'dossier': os.path.dirname(chemin),
                 'nom': os.path.basename(chemin),
-                'type': TYPES[ext],
+                'type': typ,
                 'taille': taille,
                 'date': date,
-            })
-        print(f"{branche} : {len(entree['fichiers'])} fichier(s)")
+            }
+            if typ == 'fiche':
+                try:
+                    fiche = json.loads(donnees.decode('utf-8'))
+                    fichier['titre'] = fiche.get('titre', '')
+                    fichier['questions'] = sum(len(s.get('questions', [])) for s in fiche.get('sections', []))
+                except (ValueError, UnicodeDecodeError, AttributeError):
+                    print(f'Fiche illisible ignorée : {chemin}')
+                    continue
+            entree['fichiers'].append(fichier)
+        print(f"{branche} : {len(entree['fichiers'])} fichier(s), {masques_ici} masqué(s)")
         contenu['matieres'].append(entree)
 
     with open(os.path.join(SITE, 'contenu.json'), 'w', encoding='utf-8') as f:

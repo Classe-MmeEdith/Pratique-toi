@@ -16,10 +16,33 @@ Chaque matière a sa **branche** dans ce dépôt :
 
 Quand vous téléversez un fichier dans une de ces branches, l’action **« Site de la classe »** reconstruit le site en 1 à 2 minutes. Le fichier apparaît alors dans la bonne matière de la page d’accueil.
 
-- **Fichiers affichés** : PDF (bouton *Voir* et *Télécharger*), quiz et pages HTML (bouton *Jouer* ou *Ouvrir*), images PNG, JPG, GIF, WEBP et SVG.
+- **Fichiers affichés** : PDF (bouton *Voir* et *Télécharger*), quiz et pages HTML (bouton *Jouer* ou *Ouvrir*), **fiches interactives** `.fiche.json` (bouton *Faire la fiche*), images PNG, JPG, GIF, WEBP et SVG.
 - **Dossiers** : chaque dossier d’une branche devient une sous-section. Par exemple, `Classes de mots/Quiz/quiz-lecon1-le-nom.html` s’affiche dans *Français › Classes de mots › Quiz*.
 - **Nouveautés** : les fichiers ajoutés depuis moins de 7 jours portent l’étiquette *Nouveau*.
 - Les autres fichiers (Word, texte, etc.) sont ignorés par le site.
+
+## L’espace enseignant (`/admin/`)
+
+Connexion avec un jeton GitHub (autorisations *Contents* et *Actions* en lecture et écriture sur ce dépôt). Onglets :
+
+- **Tableau de bord** : taux de réussite et d’échec de chaque quiz et fiche, score moyen, questions et notions les plus ratées, résultats de chaque élève (tableau de couleurs), activité des 30 derniers jours, export CSV, impression. Filtres par matière et par période.
+- **Fichiers** : ajouter, renommer, supprimer des fichiers et des dossiers ; **masquer** un fichier ou un dossier (il reste dans GitHub mais disparaît du site) ; **programmer** la date de publication d’un fichier ; modifier une fiche interactive ; donner un quiz ou une fiche en devoir.
+- **Élèves** : liste de la classe (prénom + initiale), code de la classe, seuil de réussite, affiche à imprimer, remise à zéro de fin d’année.
+- **Devoirs et annonces** : un devoir s’affiche dans « À faire » sur l’accueil jusqu’à sa date limite, avec le nombre d’élèves qui l’ont fait ; une annonce s’affiche entre deux dates.
+- **Matières** : créer une matière (la branche est créée automatiquement), changer le nom, la couleur, l’icône, l’ordre, masquer ou retirer une matière.
+- **Éditeur de fiches** : créer ou modifier une fiche interactive sans coder, avec un aperçu en direct.
+
+## Les fiches interactives
+
+Une fiche est un fichier `Nom.fiche.json` dans la branche d’une matière (l’éditeur les crée pour vous). L’élève répond, clique sur **Vérifier mes réponses**, voit ses corrections et peut **refaire ses erreurs**. Ses réponses sont gardées sur l’appareil s’il revient plus tard. Types de questions : texte à trous, choix multiple, vrai ou faux, cliquer sur les mots, associer, remettre en ordre, disposition rectangulaire, réponse libre. Le format est décrit en tête de `commun/fiche.js`.
+
+## Les résultats des élèves
+
+Le premier quiz ou la première fiche demande à l’élève le **code de la classe**, puis son prénom dans la liste (rien d’autre). Le score de chaque quiz et fiche est ensuite envoyé au serveur de la classe et apparaît dans le tableau de bord. Sans connexion, le résultat est gardé et renvoyé plus tard.
+
+Le serveur de la classe est sur o2switch : `https://api.classemadameedith.net` (PHP + MySQL, base `rewo5703_pratique`). Son code est dans `api/`. Le fichier `api/config.php` (identifiants de la base) n’est **pas** dans GitHub : il existe seulement sur le serveur (modèle : `api/config.exemple.php`). Pour mettre l’API à jour, copiez les fichiers de `api/` dans le dossier `api.classemadameedith.net` du gestionnaire de fichiers cPanel ; les tables se créent ou se mettent à jour toutes seules à la connexion de l’enseignante (`installer.php`).
+
+Pour envoyer leurs résultats, les quiz HTML incluent `<script src="/commun/suivi.js"></script>` et appellent `PratiqueSuivi.envoyer({...})` à la fin.
 
 ## Ajouter un document
 
@@ -32,7 +55,9 @@ Pour créer un nouveau dossier : **Add file › Create new file**, tapez `Nom du
 ## Ajouter une matière
 
 1. Créez la branche à partir de `main` (menu des branches › *View all branches* › *New branch*).
-2. Dans `main`, ajoutez la matière dans `matieres.json` : `branche` (le nom exact de la branche), `id` (lettres sans accents, utilisé dans les adresses), `nom`, `couleur` et `icone` (`livre`, `math`, `globe`, `bougie` ou `bulle`).
+2. Dans `main`, ajoutez la matière dans `matieres.json` : `branche` (le nom exact de la branche), `id` (lettres sans accents, utilisé dans les adresses), `nom`, `couleur` et `icone` (`livre`, `math`, `globe`, `bougie`, `bulle`, `musique`, `art`, `science`, `sport` ou `coeur`).
+
+Plus simple : onglet **Matières** de l’espace enseignant, qui fait les deux étapes.
 
 Une nouvelle branche doit être créée à partir de `main` : elle reçoit ainsi l’action qui prévient le site d’un nouveau fichier.
 
@@ -52,4 +77,9 @@ Pour relancer le site à la main : onglet **Actions › Site de la classe › Ru
 - `index.html` : la page d’accueil avec les onglets des matières.
 - `matieres.json` : la liste des matières, de leurs branches et de leurs couleurs.
 - `.github/workflows/site.yml` : l’action qui reconstruit et publie le site.
-- `.github/scripts/assembler.py` : le script qui va chercher les fichiers des branches et crée `contenu.json`, la liste lue par la page d’accueil et par les quiz.
+- `.github/scripts/assembler.py` : le script qui va chercher les fichiers des branches et crée `contenu.json`, la liste lue par la page d’accueil et par les quiz. Il saute les fichiers masqués et ceux dont la date de publication n’est pas arrivée.
+- `masques.json` : fichiers et dossiers masqués, publications programmées (géré par l’espace enseignant).
+- `fiche.html` et `commun/` : la page des fiches interactives, leur moteur et le suivi des résultats.
+- `admin/` : l’espace enseignant. `api/` : le serveur de la classe (o2switch).
+
+Pour tester l’assembleur avec des branches locales : `PREFIXE_REF= python .github/scripts/assembler.py`, puis servir le dossier `_site`.
