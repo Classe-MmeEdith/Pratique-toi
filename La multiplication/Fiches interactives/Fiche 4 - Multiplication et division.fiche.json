@@ -1,0 +1,134 @@
+{
+ "titre": "Fiche 4 — Multiplication et division",
+ "consigne": "Fais ta fiche après la leçon. Tu peux utiliser un brouillon pour faire tes dessins et tes calculs.",
+ "sections": [
+  {
+   "titre": "Le facteur manquant",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Trouve le nombre manquant, puis écris le quotient.",
+     "texte": "5 × [[8]] = 40   donc   40 ÷ 5 = [[8]]\n3 × [[9]] = 27   donc   27 ÷ 3 = [[9]]\n[[6]] × 6 = 36   donc   36 ÷ 6 = [[6]]\n7 × [[8]] = 56   donc   56 ÷ 7 = [[8]]",
+     "e": "La division cherche le facteur manquant.",
+     "notion": "Facteur manquant"
+    },
+    {
+     "t": "trous",
+     "q": "Trouve le quotient.",
+     "texte": "18 ÷ 2 = [[9]]    45 ÷ 5 = [[9]]    24 ÷ 4 = [[6]]\n63 ÷ 9 = [[7]]    48 ÷ 6 = [[8]]    49 ÷ 7 = [[7]]",
+     "e": "Je pense à la multiplication : 2 × ? = 18.",
+     "notion": "Quotients"
+    }
+   ]
+  },
+  {
+   "titre": "Les familles de faits",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Écris les quatre faits de la famille 3, 8 et 24.",
+     "texte": "3 × 8 = [[24]]\n8 × 3 = [[24]]\n24 ÷ 3 = [[8]]\n24 ÷ 8 = [[3]]",
+     "notion": "Familles de faits"
+    },
+    {
+     "t": "trous",
+     "q": "Écris les quatre faits de la famille 5, 9 et 45.",
+     "texte": "5 × [[9]] = 45\n9 × [[5]] = 45\n45 ÷ 5 = [[9]]\n45 ÷ 9 = [[5]]",
+     "notion": "Familles de faits"
+    },
+    {
+     "t": "qcm",
+     "q": "Quel fait n’appartient PAS à la famille 7, 6 et 42 ?",
+     "o": [
+      "7 × 6 = 42",
+      "42 ÷ 7 = 6",
+      "42 ÷ 6 = 7",
+      "6 + 7 = 13"
+     ],
+     "a": 3,
+     "e": "Une famille de faits contient 2 multiplications et 2 divisions.",
+     "notion": "Familles de faits"
+    }
+   ]
+  },
+  {
+   "titre": "Partager ou grouper ?",
+   "questions": [
+    {
+     "t": "grille",
+     "q": "20 jetons placés en 4 rangées égales : construis la disposition.",
+     "rangees": 4,
+     "colonnes": 5,
+     "e": "4 rangées de 5 jetons.",
+     "notion": "Partage et groupement"
+    },
+    {
+     "t": "trous",
+     "q": "Combien y a-t-il de jetons dans chaque rangée ?",
+     "texte": "20 ÷ 4 = [[5]] car 4 × [[5]] = 20",
+     "notion": "Partage et groupement"
+    },
+    {
+     "t": "trous",
+     "q": "a) On partage 30 autocollants entre 5 amis. Combien chacun en reçoit-il ?",
+     "texte": "[[6]] autocollants",
+     "notion": "Partage et groupement"
+    },
+    {
+     "t": "qcm",
+     "q": "Est-ce un partage ou un groupement ? (30 autocollants entre 5 amis)",
+     "o": [
+      "Partage",
+      "Groupement"
+     ],
+     "a": 0,
+     "e": "On connaît le nombre de groupes (5 amis) : c’est un partage.",
+     "notion": "Partage et groupement"
+    },
+    {
+     "t": "trous",
+     "q": "b) On met 30 autocollants en paquets de 5. Combien y a-t-il de paquets ?",
+     "texte": "[[6]] paquets",
+     "notion": "Partage et groupement"
+    },
+    {
+     "t": "qcm",
+     "q": "Est-ce un partage ou un groupement ? (paquets de 5)",
+     "o": [
+      "Partage",
+      "Groupement"
+     ],
+     "a": 1,
+     "e": "On connaît la taille de chaque groupe (5) : c’est un groupement.",
+     "notion": "Partage et groupement"
+    }
+   ]
+  },
+  {
+   "titre": "Problèmes",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "56 élèves forment des équipes de 8. Combien y a-t-il d’équipes ?",
+     "texte": "56 ÷ 8 = [[7]] équipes",
+     "e": "8 × 7 = 56.",
+     "notion": "Problèmes"
+    },
+    {
+     "t": "trous",
+     "q": "Un livre a 72 pages. Zoé lit 9 pages par jour. En combien de jours finira-t-elle son livre ?",
+     "texte": "72 ÷ 9 = [[8]] jours",
+     "e": "9 × 8 = 72.",
+     "notion": "Problèmes"
+    },
+    {
+     "t": "trous",
+     "q": "Défi. Je suis un nombre. Si on me divise par 6, on obtient 7. Qui suis-je ?",
+     "texte": "Je suis [[42]].",
+     "e": "6 × 7 = 42, donc 42 ÷ 6 = 7.",
+     "notion": "Défi"
+    }
+   ]
+  }
+ ]
+}

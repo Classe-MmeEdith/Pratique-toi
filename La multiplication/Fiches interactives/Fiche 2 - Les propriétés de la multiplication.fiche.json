@@ -1,0 +1,144 @@
+{
+ "titre": "Fiche 2 — Les propriétés de la multiplication",
+ "consigne": "Fais ta fiche après la leçon. Tu peux utiliser un brouillon pour faire tes dessins et tes calculs.",
+ "sections": [
+  {
+   "titre": "L’élément neutre et la commutativité",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "L’élément neutre. Complète.",
+     "texte": "1 × 9 = [[9]]\n15 × 1 = [[15]]\n[[7]] × 1 = 7",
+     "e": "Quand je multiplie par 1, le nombre ne change pas.",
+     "notion": "Élément neutre"
+    },
+    {
+     "t": "trous",
+     "q": "La commutativité. Complète.",
+     "texte": "Si 6 × 7 = 42, alors 7 × 6 = [[42]]\nSi 9 × 4 = 36, alors 4 × 9 = [[36]]",
+     "e": "L’ordre des facteurs ne change pas le produit.",
+     "notion": "Commutativité"
+    }
+   ]
+  },
+  {
+   "titre": "L’associativité et la distributivité",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "L’associativité. Calcule de deux façons.",
+     "texte": "(2 × 3) × 5 = [[6]] × 5 = [[30]]   et   2 × (3 × 5) = 2 × [[15]] = [[30]]\n(5 × 2) × 9 = [[10]] × 9 = [[90]]   et   5 × (2 × 9) = 5 × [[18]] = [[90]]",
+     "e": "On peut regrouper les facteurs comme on veut : le produit reste le même. Commencer par 5 × 2 = 10 est souvent plus facile !",
+     "notion": "Associativité"
+    },
+    {
+     "t": "trous",
+     "q": "La distributivité. Décompose un facteur, puis complète.",
+     "texte": "7 × 12 = (7 × 10) + (7 × 2) = [[70]] + [[14]] = [[84]]\n6 × 9 = (6 × 5) + (6 × 4) = [[30]] + [[24]] = [[54]]\n8 × 15 = (8 × 10) + (8 × 5) = [[80]] + [[40]] = [[120]]",
+     "e": "Je multiplie chaque partie, puis j’additionne les produits partiels.",
+     "notion": "Distributivité"
+    },
+    {
+     "t": "trous",
+     "q": "Complète la décomposition de 4 × 18.",
+     "texte": "4 × 18 = (4 × [[10]]) + (4 × [[8]]) = [[40]] + [[32]] = [[72]]",
+     "e": "18 = 10 + 8, donc 4 × 18 = 40 + 32 = 72.",
+     "notion": "Distributivité"
+    }
+   ]
+  },
+  {
+   "titre": "Nomme la propriété",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "3 × 8 = 8 × 3",
+     "o": [
+      "Élément neutre",
+      "Commutativité",
+      "Associativité",
+      "Distributivité"
+     ],
+     "a": 1,
+     "e": "On a changé l’ordre des facteurs : c’est la commutativité.",
+     "notion": "Nommer les propriétés"
+    },
+    {
+     "t": "qcm",
+     "q": "(2 × 6) × 5 = 2 × (6 × 5)",
+     "o": [
+      "Élément neutre",
+      "Commutativité",
+      "Associativité",
+      "Distributivité"
+     ],
+     "a": 2,
+     "e": "On a changé les parenthèses (le regroupement) : c’est l’associativité.",
+     "notion": "Nommer les propriétés"
+    },
+    {
+     "t": "qcm",
+     "q": "1 × 64 = 64",
+     "o": [
+      "Élément neutre",
+      "Commutativité",
+      "Associativité",
+      "Distributivité"
+     ],
+     "a": 0,
+     "e": "Multiplier par 1 ne change rien : 1 est l’élément neutre.",
+     "notion": "Nommer les propriétés"
+    },
+    {
+     "t": "qcm",
+     "q": "9 × 13 = (9 × 10) + (9 × 3)",
+     "o": [
+      "Élément neutre",
+      "Commutativité",
+      "Associativité",
+      "Distributivité"
+     ],
+     "a": 3,
+     "e": "On a décomposé 13 en 10 + 3 : c’est la distributivité.",
+     "notion": "Nommer les propriétés"
+    }
+   ]
+  },
+  {
+   "titre": "Problèmes",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Mia place des chaises en 5 rangées de 12. Elle calcule 5 × 10, puis 5 × 2. Combien y a-t-il de chaises ?",
+     "texte": "5 × 10 = [[50]]\n5 × 2 = [[10]]\n50 + 10 = [[60]] chaises",
+     "e": "Mia utilise la distributivité : 12 = 10 + 2.",
+     "notion": "Problèmes"
+    },
+    {
+     "t": "qcm",
+     "q": "Quelle propriété Mia utilise-t-elle ?",
+     "o": [
+      "L’élément neutre",
+      "La commutativité",
+      "La distributivité"
+     ],
+     "a": 2,
+     "notion": "Problèmes"
+    },
+    {
+     "t": "trous",
+     "q": "Défi. Calcule 4 × 7 × 5 mentalement avec l’associativité.",
+     "texte": "4 × 5 = [[20]], puis 20 × 7 = [[140]]",
+     "e": "Je regroupe 4 × 5 = 20 d’abord, car c’est facile de multiplier par 20.",
+     "notion": "Défi"
+    },
+    {
+     "t": "libre",
+     "q": "Explique ton choix pour le défi.",
+     "modele": "Je multiplie d’abord 4 × 5 = 20, parce que multiplier par 20 est plus facile. 20 × 7 = 140.",
+     "notion": "Défi"
+    }
+   ]
+  }
+ ]
+}

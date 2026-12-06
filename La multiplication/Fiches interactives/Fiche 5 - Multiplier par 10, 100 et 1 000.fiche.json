@@ -1,0 +1,98 @@
+{
+ "titre": "Fiche 5 — Multiplier par 10, 100 et 1 000",
+ "consigne": "Fais ta fiche après la leçon. Tu peux utiliser un brouillon pour faire tes dessins et tes calculs.",
+ "sections": [
+  {
+   "titre": "Calcul mental",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Calcule mentalement.",
+     "texte": "7 × 10 = [[70]]    7 × 100 = [[700]]    7 × 1 000 = [[7000]]\n34 × 10 = [[340]]    34 × 100 = [[3400]]    9 × 1 000 = [[9000]]\n56 × 10 = [[560]]    125 × 10 = [[1250]]    80 × 100 = [[8000]]",
+     "e": "× 10 : chaque chiffre avance d’une position (on ajoute un 0). × 100 : deux positions. × 1 000 : trois positions.",
+     "notion": "Multiplier par 10, 100, 1 000"
+    }
+   ]
+  },
+  {
+   "titre": "Le tapis de valeur de position",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Écris le produit.",
+     "texte": "8 × 10 = [[80]]\n45 × 10 = [[450]]\n306 × 10 = [[3060]]\n6 × 100 = [[600]]",
+     "notion": "Valeur de position"
+    },
+    {
+     "t": "qcm",
+     "q": "Dans 45 × 10 = 450, quel chiffre est à la position des dizaines ?",
+     "o": [
+      "4",
+      "5",
+      "0"
+     ],
+     "a": 1,
+     "e": "Les chiffres avancent d’une position : 4 centaines, 5 dizaines, 0 unité.",
+     "notion": "Valeur de position"
+    },
+    {
+     "t": "trous",
+     "q": "Divise par 10.",
+     "texte": "60 ÷ 10 = [[6]]\n400 ÷ 10 = [[40]]\n3 ÷ 10 = [[0,3|0.3]]\n9 ÷ 10 = [[0,9|0.9]]",
+     "e": "Diviser par 10 : chaque chiffre recule d’une position. 3 ÷ 10 = 3 dixièmes = 0,3.",
+     "notion": "Diviser par 10"
+    },
+    {
+     "t": "trous",
+     "q": "Trouve le nombre manquant.",
+     "texte": "5 × [[100]] = 500\n[[23]] × 10 = 230\n6 × [[1000]] = 6 000\n[[80]] ÷ 10 = 8",
+     "notion": "Nombre manquant"
+    }
+   ]
+  },
+  {
+   "titre": "Les multiples de 10",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Utilise un fait connu.",
+     "texte": "3 × 40 = 3 × 4 × 10 = [[12]] × 10 = [[120]]\n5 × 60 = [[300]]\n4 × 200 = [[800]]\n7 × 300 = [[2100]]\n8 × 50 = [[400]]\n2 × 3 000 = [[6000]]",
+     "e": "5 × 60 : 5 × 6 = 30, puis × 10 = 300.",
+     "notion": "Multiples de 10"
+    }
+   ]
+  },
+  {
+   "titre": "Problèmes",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Un paquet contient 100 feuilles. L’école achète 8 paquets. Combien de feuilles y a-t-il ?",
+     "texte": "[[800]] feuilles",
+     "e": "8 × 100 = 800.",
+     "notion": "Problèmes"
+    },
+    {
+     "t": "trous",
+     "q": "Une boîte contient 10 crayons. Combien y a-t-il de crayons dans 36 boîtes ?",
+     "texte": "[[360]] crayons",
+     "e": "36 × 10 = 360.",
+     "notion": "Problèmes"
+    },
+    {
+     "t": "vf",
+     "q": "Théo dit : « 40 × 10 = 4 000. »",
+     "a": false,
+     "e": "Faux : 40 × 10 = 400. Les chiffres avancent d’une seule position : 4 dizaines deviennent 4 centaines.",
+     "notion": "Défi"
+    },
+    {
+     "t": "libre",
+     "q": "Explique ta réponse avec le tapis de valeur de position.",
+     "modele": "40, c’est 4 dizaines. × 10, chaque chiffre avance d’une position : 4 centaines, donc 400 et non 4 000.",
+     "notion": "Défi"
+    }
+   ]
+  }
+ ]
+}

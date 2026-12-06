@@ -1,0 +1,114 @@
+{
+ "titre": "Fiche 6 — Multiplier des nombres plus grands",
+ "consigne": "Fais ta fiche après la leçon. Tu peux utiliser un brouillon pour faire tes dessins et tes calculs.",
+ "sections": [
+  {
+   "titre": "Estimer d’abord",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Arrondis un facteur, puis calcule mentalement.",
+     "texte": "4 × 29 ≈ 4 × [[30]] = [[120]]\n6 × 52 ≈ 6 × [[50]] = [[300]]\n3 × 198 ≈ 3 × [[200]] = [[600]]",
+     "e": "J’arrondis à la dizaine ou à la centaine la plus proche.",
+     "notion": "Estimation"
+    }
+   ]
+  },
+  {
+   "titre": "Décomposer selon la valeur de position",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Complète.",
+     "texte": "3 × 24 = (3 × 20) + (3 × 4) = [[60]] + [[12]] = [[72]]\n5 × 36 = (5 × 30) + (5 × 6) = [[150]] + [[30]] = [[180]]\n7 × 43 = (7 × [[40]]) + (7 × [[3]]) = [[280]] + [[21]] = [[301]]\n4 × 125 = (4 × 100) + (4 × 20) + (4 × 5) = [[400]] + [[80]] + [[20]] = [[500]]",
+     "e": "Je multiplie chaque partie (centaines, dizaines, unités), puis j’additionne.",
+     "notion": "Produits partiels"
+    },
+    {
+     "t": "trous",
+     "q": "Les produits partiels. Trouve le produit.",
+     "texte": "6 × 38 = [[228]]\n8 × 64 = [[512]]\n2 × 347 = [[694]]\n5 × 263 = [[1315]]",
+     "e": "6 × 38 = 180 + 48 = 228 ; 8 × 64 = 480 + 32 = 512 ; 2 × 347 = 600 + 80 + 14 = 694 ; 5 × 263 = 1 000 + 300 + 15 = 1 315.",
+     "notion": "Produits partiels"
+    },
+    {
+     "t": "grille",
+     "q": "Construis la disposition rectangulaire de 6 × 12.",
+     "rangees": 6,
+     "colonnes": 12,
+     "notion": "Produits partiels"
+    },
+    {
+     "t": "trous",
+     "q": "Sépare la disposition 6 × 12 en deux parties.",
+     "texte": "6 × 12 = (6 × 10) + (6 × 2) = [[60]] + [[12]] = [[72]]",
+     "e": "On peut aussi faire (6 × 6) + (6 × 6) = 36 + 36 = 72.",
+     "notion": "Produits partiels"
+    }
+   ]
+  },
+  {
+   "titre": "Problèmes",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Une caisse contient 24 bouteilles. Combien y a-t-il de bouteilles dans 7 caisses ?",
+     "texte": "[[168]] bouteilles",
+     "e": "7 × 24 = 140 + 28 = 168.",
+     "notion": "Problèmes"
+    },
+    {
+     "t": "trous",
+     "q": "Un autobus transporte 48 élèves. Combien d’élèves y a-t-il dans 4 autobus ?",
+     "texte": "[[192]] élèves",
+     "e": "4 × 48 = 160 + 32 = 192.",
+     "notion": "Problèmes"
+    },
+    {
+     "t": "trous",
+     "q": "Le gymnase a 3 sections de 156 sièges. Combien y a-t-il de sièges en tout ?",
+     "texte": "[[468]] sièges",
+     "e": "3 × 156 = 300 + 150 + 18 = 468.",
+     "notion": "Problèmes"
+    },
+    {
+     "t": "trous",
+     "q": "Chaque jour, Amir court 250 m. Combien de mètres court-il en 6 jours ?",
+     "texte": "[[1500]] m",
+     "e": "6 × 250 = 1 200 + 300 = 1 500.",
+     "notion": "Problèmes"
+    }
+   ]
+  },
+  {
+   "titre": "Défis",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "Noa a écrit : 4 × 37 = 120 + 7 = 127. Quelle est son erreur ?",
+     "o": [
+      "Il a oublié de multiplier 7 par 4.",
+      "Il fallait soustraire.",
+      "4 × 30 ne fait pas 120."
+     ],
+     "a": 0,
+     "e": "Il faut multiplier les deux parties : 4 × 30 = 120 et 4 × 7 = 28.",
+     "notion": "Trouver l’erreur"
+    },
+    {
+     "t": "trous",
+     "q": "Corrige le calcul de Noa.",
+     "texte": "4 × 37 = 120 + [[28]] = [[148]]",
+     "notion": "Trouver l’erreur"
+    },
+    {
+     "t": "trous",
+     "q": "Trouve le chiffre manquant : 3 × 1 ? 5 = 435.",
+     "texte": "Le chiffre manquant est [[4]].",
+     "e": "435 ÷ 3 = 145, donc le nombre est 145.",
+     "notion": "Défi"
+    }
+   ]
+  }
+ ]
+}

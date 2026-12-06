@@ -1,0 +1,120 @@
+{
+ "titre": "Fiche 3 — Stratégies pour les faits de multiplication",
+ "consigne": "Fais ta fiche après la leçon. Tu peux utiliser un brouillon pour faire tes dessins et tes calculs.",
+ "sections": [
+  {
+   "titre": "Les faits fondamentaux",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Réponds le plus vite possible.",
+     "texte": "2 × 8 = [[16]]    5 × 7 = [[35]]    10 × 6 = [[60]]\n2 × 9 = [[18]]    5 × 9 = [[45]]    10 × 4 = [[40]]\n5 × 4 = [[20]]    2 × 7 = [[14]]    10 × 9 = [[90]]",
+     "notion": "Faits fondamentaux"
+    }
+   ]
+  },
+  {
+   "titre": "Utiliser ce que je sais",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "« Double et un groupe de plus » (faits de 3).",
+     "texte": "2 × 6 = [[12]], donc 3 × 6 = 12 + 6 = [[18]]\n2 × 8 = [[16]], donc 3 × 8 = 16 + 8 = [[24]]\n2 × 7 = [[14]], donc 3 × 7 = 14 + 7 = [[21]]",
+     "e": "Je double, puis j’ajoute un groupe.",
+     "notion": "Faits de 3"
+    },
+    {
+     "t": "trous",
+     "q": "« Double du double » (faits de 4).",
+     "texte": "2 × 5 = [[10]], doublé : 4 × 5 = [[20]]\n2 × 9 = [[18]], doublé : 4 × 9 = [[36]]\n2 × 8 = [[16]], doublé : 4 × 8 = [[32]]",
+     "e": "Multiplier par 4, c’est doubler deux fois.",
+     "notion": "Faits de 4"
+    },
+    {
+     "t": "trous",
+     "q": "« Ajouter un groupe de plus » (faits de 6).",
+     "texte": "5 × 4 = [[20]], donc 6 × 4 = 20 + 4 = [[24]]\n5 × 7 = [[35]], donc 6 × 7 = 35 + 7 = [[42]]\n5 × 9 = [[45]], donc 6 × 9 = 45 + 9 = [[54]]",
+     "notion": "Faits de 6"
+    },
+    {
+     "t": "trous",
+     "q": "« Partir de 10 et retirer un groupe » (faits de 9).",
+     "texte": "10 × 6 = [[60]], donc 9 × 6 = 60 − 6 = [[54]]\n10 × 8 = [[80]], donc 9 × 8 = 80 − 8 = [[72]]\n10 × 7 = [[70]], donc 9 × 7 = 70 − 7 = [[63]]",
+     "notion": "Faits de 9"
+    },
+    {
+     "t": "trous",
+     "q": "« Réduire de moitié puis doubler » (faits de 8).",
+     "texte": "8 × 6 : 4 × 6 = [[24]], doublé = [[48]]\n8 × 7 : 4 × 7 = [[28]], doublé = [[56]]\n8 × 9 : 4 × 9 = [[36]], doublé = [[72]]",
+     "notion": "Faits de 8"
+    },
+    {
+     "t": "trous",
+     "q": "« 5 groupes et 2 groupes » (faits de 7).",
+     "texte": "7 × 6 = (5 × 6) + (2 × 6) = [[30]] + [[12]] = [[42]]\n7 × 8 = (5 × 8) + (2 × 8) = [[40]] + [[16]] = [[56]]\n7 × 7 = (5 × 7) + (2 × 7) = [[35]] + [[14]] = [[49]]",
+     "notion": "Faits de 7"
+    }
+   ]
+  },
+  {
+   "titre": "Je choisis ma stratégie",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Écris le produit.",
+     "texte": "6 × 8 = [[48]]    9 × 9 = [[81]]    4 × 7 = [[28]]    3 × 9 = [[27]]",
+     "notion": "Choisir une stratégie"
+    },
+    {
+     "t": "associer",
+     "q": "Associe chaque fait à une stratégie qui marche bien.",
+     "paires": [
+      [
+       "9 × 9",
+       "Partir de 10 et retirer un groupe"
+      ],
+      [
+       "4 × 7",
+       "Double du double"
+      ],
+      [
+       "3 × 9",
+       "Double et un groupe de plus"
+      ],
+      [
+       "6 × 8",
+       "Ajouter un groupe de plus à 5 × 8"
+      ]
+     ],
+     "e": "Plusieurs stratégies sont possibles ; celles-ci sont les plus rapides.",
+     "notion": "Choisir une stratégie"
+    }
+   ]
+  },
+  {
+   "titre": "Problèmes",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Une boîte contient 8 rangées de 7 chocolats. Combien y a-t-il de chocolats ?",
+     "texte": "[[8 × 7|7 × 8]] = [[56]] chocolats",
+     "e": "8 × 7 : 4 × 7 = 28, doublé = 56.",
+     "notion": "Problèmes"
+    },
+    {
+     "t": "vf",
+     "q": "Défi. Léo dit : « 9 × 6, c’est 60 − 9. » A-t-il raison ?",
+     "a": false,
+     "e": "Non ! 9 × 6 = 10 × 6 − 6 = 60 − 6 = 54. Il faut retirer un groupe de 6, pas 9.",
+     "notion": "Défi"
+    },
+    {
+     "t": "libre",
+     "q": "Explique ta réponse au défi.",
+     "modele": "9 × 6 = (10 × 6) − 6 = 60 − 6 = 54. Léo a retiré 9 au lieu de 6 ; 60 − 9 = 51, ce qui est faux.",
+     "notion": "Défi"
+    }
+   ]
+  }
+ ]
+}

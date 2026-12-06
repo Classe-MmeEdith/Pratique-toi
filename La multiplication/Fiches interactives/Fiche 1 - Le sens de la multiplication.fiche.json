@@ -1,0 +1,143 @@
+{
+ "titre": "Fiche 1 — Le sens de la multiplication",
+ "consigne": "Fais ta fiche après la leçon. Tu peux utiliser un brouillon pour faire tes dessins et tes calculs.",
+ "sections": [
+  {
+   "titre": "Groupes égaux et addition répétée",
+   "consigne": "Écris une addition répétée et une multiplication. Écris le signe × (ou la lettre x).",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "a) 4 assiettes avec 3 biscuits sur chacune.",
+     "texte": "Addition : [[3 + 3 + 3 + 3]]\nMultiplication : [[4 × 3|3 × 4]]",
+     "e": "4 groupes de 3 : 3 + 3 + 3 + 3 = 4 × 3 = 12.",
+     "notion": "Groupes égaux et addition répétée"
+    },
+    {
+     "t": "trous",
+     "q": "b) 5 boîtes de 6 crayons.",
+     "texte": "Addition : [[6 + 6 + 6 + 6 + 6]]\nMultiplication : [[5 × 6|6 × 5]]",
+     "e": "5 groupes de 6 : 5 × 6 = 30.",
+     "notion": "Groupes égaux et addition répétée"
+    },
+    {
+     "t": "trous",
+     "q": "c) 2 mains de 5 doigts.",
+     "texte": "Addition : [[5 + 5]]\nMultiplication : [[2 × 5|5 × 2]]",
+     "e": "2 groupes de 5 : 2 × 5 = 10.",
+     "notion": "Groupes égaux et addition répétée"
+    },
+    {
+     "t": "trous",
+     "q": "Écris chaque addition répétée sous forme de multiplication, puis trouve le produit.",
+     "texte": "7 + 7 + 7 = [[3 × 7|7 × 3]] = [[21]]\n9 + 9 + 9 + 9 = [[4 × 9|9 × 4]] = [[36]]\n10 + 10 + 10 + 10 + 10 + 10 = [[6 × 10|10 × 6]] = [[60]]",
+     "e": "Je compte combien de fois le nombre est répété : c’est le nombre de groupes.",
+     "notion": "Groupes égaux et addition répétée"
+    }
+   ]
+  },
+  {
+   "titre": "Les dispositions rectangulaires",
+   "questions": [
+    {
+     "t": "grille",
+     "q": "Construis la disposition rectangulaire de 3 × 5 (3 rangées de 5 points).",
+     "rangees": 3,
+     "colonnes": 5,
+     "e": "3 rangées de 5 points : 15 points.",
+     "notion": "Dispositions rectangulaires"
+    },
+    {
+     "t": "grille",
+     "q": "Construis la disposition rectangulaire de 2 × 8.",
+     "rangees": 2,
+     "colonnes": 8,
+     "e": "2 rangées de 8 points : 16 points.",
+     "notion": "Dispositions rectangulaires"
+    },
+    {
+     "t": "grille",
+     "q": "Construis la disposition rectangulaire de 4 × 4.",
+     "rangees": 4,
+     "colonnes": 4,
+     "e": "4 rangées de 4 points : 16 points.",
+     "notion": "Dispositions rectangulaires"
+    },
+    {
+     "t": "trous",
+     "q": "Écris le produit de chaque disposition.",
+     "texte": "3 × 5 = [[15]]     2 × 8 = [[16]]     4 × 4 = [[16]]",
+     "notion": "Dispositions rectangulaires"
+    },
+    {
+     "t": "trous",
+     "q": "Écris la multiplication qui correspond à chaque disposition.",
+     "texte": "Une disposition a 5 rangées et 7 colonnes : [[5 × 7|7 × 5]] = [[35]]\nUne disposition a 6 rangées de 3 points : [[6 × 3|3 × 6]] = [[18]]",
+     "e": "Rangées × colonnes = nombre de points.",
+     "notion": "Dispositions rectangulaires"
+    }
+   ]
+  },
+  {
+   "titre": "Le vocabulaire",
+   "questions": [
+    {
+     "t": "clic",
+     "q": "Dans 8 × 3 = 24, clique sur les deux facteurs.",
+     "w": [
+      "8",
+      "×",
+      "3",
+      "=",
+      "24"
+     ],
+     "ok": [
+      0,
+      2
+     ],
+     "e": "Les facteurs sont les nombres qu’on multiplie : 8 et 3.",
+     "notion": "Facteurs et produit"
+    },
+    {
+     "t": "qcm",
+     "q": "Dans 8 × 3 = 24, quel nombre est le produit ?",
+     "o": [
+      "8",
+      "3",
+      "24",
+      "11"
+     ],
+     "a": 2,
+     "e": "Le produit est le résultat de la multiplication : 24.",
+     "notion": "Facteurs et produit"
+    }
+   ]
+  },
+  {
+   "titre": "Problèmes",
+   "questions": [
+    {
+     "t": "grille",
+     "q": "Au jardin, il y a 4 rangées de 9 plants de tomates. Construis la disposition.",
+     "rangees": 4,
+     "colonnes": 9,
+     "notion": "Problèmes"
+    },
+    {
+     "t": "trous",
+     "q": "Combien y a-t-il de plants ?",
+     "texte": "[[4 × 9|9 × 4]] = [[36]] plants",
+     "e": "4 rangées de 9 : 4 × 9 = 36 plants.",
+     "notion": "Problèmes"
+    },
+    {
+     "t": "trous",
+     "q": "Défi. Trouve toutes les dispositions rectangulaires possibles avec 12 jetons.",
+     "texte": "1 × [[12]] = 12\n2 × [[6]] = 12\n3 × [[4]] = 12\n4 × [[3]] = 12\n6 × [[2]] = 12\n12 × [[1]] = 12",
+     "e": "Il y a 6 dispositions : 1 × 12, 2 × 6, 3 × 4 et leurs inverses.",
+     "notion": "Défi"
+    }
+   ]
+  }
+ ]
+}
