@@ -1,0 +1,321 @@
+{
+ "titre": "Révision interactive — Les régions du Canada",
+ "consigne": "Révise ta brochure avant l’évaluation. Relis tes notes de recherche si tu hésites !",
+ "sections": [
+  {
+   "titre": "Le Canada au complet",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Complète.",
+     "texte": "La capitale du Canada est [[Ottawa]].\nLe Canada compte [[10|dix]] provinces et [[3|trois]] territoires.\nLe Canada est le [[2e|deuxième|2]] plus grand pays du monde.",
+     "e": "Ottawa est en Ontario, sur la rivière des Outaouais.",
+     "notion": "Le Canada"
+    },
+    {
+     "t": "qcm",
+     "q": "Environ combien d’habitants vivent au Canada (2025) ?",
+     "o": [
+      "4,2 millions",
+      "41,7 millions",
+      "417 millions"
+     ],
+     "a": 1,
+     "e": "Environ 41,7 millions ; la plupart vivent dans le sud, près des États-Unis.",
+     "notion": "Le Canada"
+    },
+    {
+     "t": "qcm",
+     "q": "Le mot « Canada » vient du mot iroquoien « kanata ». Que veut-il dire ?",
+     "o": [
+      "grand lac",
+      "village",
+      "forêt"
+     ],
+     "a": 1,
+     "notion": "Le Canada"
+    },
+    {
+     "t": "qcm",
+     "q": "Quel est l’animal emblème du Canada ?",
+     "o": [
+      "l’orignal",
+      "le castor",
+      "l’ours polaire"
+     ],
+     "a": 1,
+     "e": "Le castor est l’animal emblème ; l’érable est l’arbre emblème.",
+     "notion": "Le Canada"
+    }
+   ]
+  },
+  {
+   "titre": "Les régions physiques",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Associe chaque région physique à sa description.",
+     "paires": [
+      [
+       "Cordillère de l’Ouest",
+       "hautes montagnes jeunes (Rocheuses)"
+      ],
+      [
+       "Plaines intérieures",
+       "terres plates et prairies"
+      ],
+      [
+       "Bouclier canadien",
+       "roche très ancienne, lacs, forêt boréale"
+      ],
+      [
+       "Basses-terres des Grands Lacs et du Saint-Laurent",
+       "terres fertiles et grandes villes"
+      ],
+      [
+       "Appalaches",
+       "vieilles montagnes arrondies"
+      ],
+      [
+       "Région arctique",
+       "toundra, îles et glaciers"
+      ]
+     ],
+     "notion": "Régions physiques"
+    },
+    {
+     "t": "qcm",
+     "q": "Quelle est la plus grande région physique du Canada ?",
+     "o": [
+      "Les Plaines intérieures",
+      "Le Bouclier canadien",
+      "Les Appalaches"
+     ],
+     "a": 1,
+     "notion": "Régions physiques"
+    },
+    {
+     "t": "trous",
+     "q": "Combien de régions physiques y a-t-il au Canada ?",
+     "texte": "[[7|sept]] régions physiques",
+     "notion": "Régions physiques"
+    }
+   ]
+  },
+  {
+   "titre": "Le climat",
+   "questions": [
+    {
+     "t": "vf",
+     "q": "Plus on va au nord, plus il fait froid.",
+     "a": true,
+     "notion": "Climat"
+    },
+    {
+     "t": "vf",
+     "q": "Près de la mer, les températures sont plus douces.",
+     "a": true,
+     "notion": "Climat"
+    },
+    {
+     "t": "associer",
+     "q": "Associe la région à son climat.",
+     "paires": [
+      [
+       "Côte du Pacifique",
+       "doux et pluvieux"
+      ],
+      [
+       "Prairies",
+       "hivers très froids, étés chauds et secs"
+      ],
+      [
+       "Atlantique",
+       "maritime, brouillard et tempêtes"
+      ],
+      [
+       "Nord",
+       "hivers très longs et froids"
+      ]
+     ],
+     "notion": "Climat"
+    }
+   ]
+  },
+  {
+   "titre": "Les peuples autochtones et l’économie",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "Quels sont les trois peuples autochtones du Canada ?",
+     "o": [
+      "Les Premières Nations, les Inuit et les Métis",
+      "Les Cris, les Hurons et les Mohawks",
+      "Les Inuit, les Vikings et les Métis"
+     ],
+     "a": 0,
+     "notion": "Peuples autochtones"
+    },
+    {
+     "t": "qcm",
+     "q": "Où vivent surtout les Inuit ?",
+     "o": [
+      "Dans les Prairies",
+      "Dans l’Arctique",
+      "Sur la côte du Pacifique"
+     ],
+     "a": 1,
+     "e": "Nunavut, Nunavik, Nunatsiavut et Inuvialuit.",
+     "notion": "Peuples autochtones"
+    },
+    {
+     "t": "associer",
+     "q": "Associe chaque secteur de l’économie à son rôle.",
+     "paires": [
+      [
+       "Primaire",
+       "prendre les ressources"
+      ],
+      [
+       "Secondaire",
+       "transformer"
+      ],
+      [
+       "Tertiaire",
+       "offrir des services"
+      ],
+      [
+       "Quaternaire",
+       "savoir et information"
+      ]
+     ],
+     "notion": "Économie"
+    },
+    {
+     "t": "associer",
+     "q": "Associe la région à une ressource importante.",
+     "paires": [
+      [
+       "Prairies",
+       "agriculture et pétrole"
+      ],
+      [
+       "Bouclier canadien",
+       "mines et forêts"
+      ],
+      [
+       "Atlantique",
+       "pêche"
+      ]
+     ],
+     "notion": "Économie"
+    }
+   ]
+  },
+  {
+   "titre": "Les capitales",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Associe chaque province ou territoire à sa capitale (1re partie).",
+     "paires": [
+      [
+       "Colombie-Britannique",
+       "Victoria"
+      ],
+      [
+       "Alberta",
+       "Edmonton"
+      ],
+      [
+       "Saskatchewan",
+       "Regina"
+      ],
+      [
+       "Manitoba",
+       "Winnipeg"
+      ],
+      [
+       "Ontario",
+       "Toronto"
+      ],
+      [
+       "Québec",
+       "Québec"
+      ],
+      [
+       "Terre-Neuve-et-Labrador",
+       "St. John’s"
+      ]
+     ],
+     "notion": "Capitales"
+    },
+    {
+     "t": "associer",
+     "q": "Associe chaque province ou territoire à sa capitale (2e partie).",
+     "paires": [
+      [
+       "Île-du-Prince-Édouard",
+       "Charlottetown"
+      ],
+      [
+       "Nouveau-Brunswick",
+       "Fredericton"
+      ],
+      [
+       "Nouvelle-Écosse",
+       "Halifax"
+      ],
+      [
+       "Yukon",
+       "Whitehorse"
+      ],
+      [
+       "Territoires du Nord-Ouest",
+       "Yellowknife"
+      ],
+      [
+       "Nunavut",
+       "Iqaluit"
+      ]
+     ],
+     "notion": "Capitales"
+    },
+    {
+     "t": "qcm",
+     "q": "Quelle est la province la plus peuplée ?",
+     "o": [
+      "Le Québec",
+      "L’Ontario",
+      "La Colombie-Britannique"
+     ],
+     "a": 1,
+     "e": "Environ 4 Canadiens sur 10 vivent en Ontario.",
+     "notion": "Faits rapides"
+    },
+    {
+     "t": "qcm",
+     "q": "Quelle est la seule province officiellement bilingue ?",
+     "o": [
+      "Le Québec",
+      "Le Nouveau-Brunswick",
+      "L’Ontario"
+     ],
+     "a": 1,
+     "notion": "Faits rapides"
+    },
+    {
+     "t": "qcm",
+     "q": "Dans quel territoire environ 85 % des gens sont-ils Inuit ?",
+     "o": [
+      "Le Yukon",
+      "Les Territoires du Nord-Ouest",
+      "Le Nunavut"
+     ],
+     "a": 2,
+     "notion": "Faits rapides"
+    }
+   ]
+  }
+ ]
+}

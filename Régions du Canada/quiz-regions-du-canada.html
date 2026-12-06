@@ -153,7 +153,7 @@ function start(view){
   };
   drawTrack();
 }
-function begin(ids){st.order=st.shuffle?shuffle(ids):ids;st.i=0;st.score=0;st.res=[];show()}
+function begin(ids){st.t0=Date.now();st.envoye=false;st.order=st.shuffle?shuffle(ids):ids;st.i=0;st.score=0;st.res=[];show()}
 
 function show(){
   clearInterval(st.t);st.locked=false;app.dataset.v='q';
@@ -190,6 +190,9 @@ function end(){
   const msg=pct>=80?'Excellent voyage ! Tu connais très bien ces régions.':pct>=70?'Très bon voyage ! Revois les questions manquées.':pct>=50?'Bon effort ! Relis ta brochure et réessaie.':'Le voyage continue : relis ta brochure, puis refais le quiz.';
   const by={};st.res.forEach(r=>{const s=Q[r.n][4];by[s]=by[s]||[0,0];by[s][1]++;if(r.ok)by[s][0]++});
   const miss=st.res.filter(r=>!r.ok);
+  if(window.PratiqueSuivi&&st.order.length===Q.length&&!st.envoye){st.envoye=true;
+    PratiqueSuivi.envoyer({titre:document.title,type:'quiz',score:st.score,total:tot,duree:(Date.now()-(st.t0||Date.now()))/1000,
+      reponses:st.res.map(r=>{const q=Q[r.n];return {n:r.n,notion:(typeof NAMES!=='undefined'&&NAMES[q.c])||q.c||'',enonce:(q.q+(q.t==='clic'?' « '+q.w.join(' ')+' »':'')).slice(0,290),ok:!!r.ok}})})}
   app.innerHTML=`<h2 style="font-size:30px">${st.name?esc(st.name)+', tu':'Tu'} es arrivé·e à Edmonton !</h2>
   <p class="big">${st.score} / ${tot}</p><p style="margin-top:0"><strong>${pct} %</strong> – ${msg}</p>
   <table><thead><tr><th>Contenu</th><th style="text-align:right">Réussi</th></tr></thead><tbody>
@@ -259,5 +262,6 @@ document.getElementById('drefresh').onclick=()=>chargerDocs();
 chargerDocs();
 }
 </script>
+<script src="/commun/suivi.js"></script>
 </body>
 </html>
