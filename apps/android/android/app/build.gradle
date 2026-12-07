@@ -30,6 +30,25 @@ android {
             }
         }
     }
+    // Deux applications dans le même projet :
+    // - eleve : le site de la classe (net.classemadameedith.pratiquetoi)
+    // - admin : l'espace enseignant (net.classemadameedith.pratiquetoi.admin), téléchargeable seulement depuis /admin/
+    // Garder le même applicationId et la même clé de signature d'une version à l'autre : c'est ce qui conserve
+    // les données de l'application (dont « Se souvenir sur cet appareil ») lors d'une mise à jour.
+    flavorDimensions "public"
+    productFlavors {
+        eleve {
+            dimension "public"
+            versionCode 1
+            versionName "1.0.0"
+        }
+        admin {
+            dimension "public"
+            applicationIdSuffix ".admin"
+            versionCode 1
+            versionName "1.0.0"
+        }
+    }
     buildTypes {
         release {
             if (keystoreFile.exists()) { signingConfig signingConfigs.release }

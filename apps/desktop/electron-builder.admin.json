@@ -1,0 +1,42 @@
+{
+  "appId": "net.classemadameedith.pratiquetoi.admin",
+  "productName": "Pratique-toi Admin",
+  "directories": {
+    "output": "dist-admin",
+    "buildResources": "build"
+  },
+  "files": [
+    "main.js",
+    "offline.html",
+    "package.json",
+    "build/icon.png",
+    "build/icon-admin.png"
+  ],
+  "win": {
+    "target": "nsis",
+    "icon": "build/icon-admin.ico"
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Pratique-toi Admin",
+    "installerIcon": "build/icon-admin.ico",
+    "uninstallerIcon": "build/icon-admin.ico",
+    "artifactName": "Pratique-toi-Admin-Setup-${version}.exe",
+    "deleteAppDataOnUninstall": false
+  },
+  "extraMetadata": {
+    "name": "pratique-toi-admin",
+    "productName": "Pratique-toi Admin",
+    "version": "1.0.0",
+    "pratique": {
+      "url": "https://classemadameedith.net/admin/",
+      "ua": "PratiqueToiAdmin",
+      "appId": "net.classemadameedith.pratiquetoi.admin",
+      "icon": "build/icon-admin.png"
+    }
+  }
+}

@@ -88,9 +88,15 @@ Pour tester l’assembleur avec des branches locales : `PREFIXE_REF= python .git
 
 Le dossier `apps/` contient deux applications qui ouvrent le site en ligne (https://classemadameedith.net) dans leur propre fenêtre. Elles n’ont pas besoin d’être refaites quand un document est ajouté : seul un changement de l’application elle-même demande une nouvelle version. Le dossier `apps/` n’est pas publié sur le site.
 
-- `apps/android/` : application Android (Capacitor). Construire l’APK : `cd apps/android && npm install && npm run apk` → `android/app/build/outputs/apk/release/app-release.apk`.
-- `apps/desktop/` : application Windows (Electron). Construire l’installateur : `cd apps/desktop && npm install && npm run dist` → `dist/Pratique-toi-Setup-<version>.exe`.
+- `apps/android/` : projet Android (Capacitor) avec deux variantes : **eleve** (le site) et **admin** (l’espace enseignant, `/admin/`). Construire : `cd apps/android && npm install && npx cap sync android && cd android && gradlew assembleRelease` → `app/build/outputs/apk/eleve/release/` et `app/build/outputs/apk/admin/release/`. La configuration de la variante admin est dans `android/app/src/admin/` (à modifier à la main : `cap sync` ne la touche pas).
+- `apps/desktop/` : application Windows (Electron). Élève : `npm run dist` → `dist/Pratique-toi-Setup-<version>.exe`. Enseignant : `npm run dist:admin` → `dist-admin/Pratique-toi-Admin-Setup-<version>.exe` (réglages dans `electron-builder.admin.json`).
 
 **Clé de signature Android** : l’APK est signé avec `pratique-toi.jks`, gardé **hors du dépôt** (avec son fichier `keystore.properties`, à copier dans `apps/android/android/` pour construire). Gardez-en une copie de sauvegarde : sans cette clé, on ne peut plus publier de mise à jour installable par-dessus l’application.
 
 **Publier une version** : changez le numéro de version (`apps/desktop/package.json`, `apps/android/capacitor.config.json` → `appendUserAgent`, `apps/android/android/app/build.gradle` → `versionCode` + 1 et `versionName`), construisez, puis créez une *release* GitHub (`v1.0.1`, …) avec le `.apk` et le `.exe` en pièces jointes. La page d’accueil (`commun/application.js`) consulte la dernière release environ toutes les 7 minutes : les boutons de téléchargement apparaissent tout seuls, et les applications déjà installées affichent « Mise à jour disponible ».
+
+### Les applications enseignant
+
+Elles ouvrent l’espace enseignant et se téléchargent **seulement** depuis l’onglet **Applications** de `/admin/`. La connexion se fait comme sur le site (jeton GitHub) ; « Se souvenir sur cet appareil » est conservé lors des mises à jour tant que l’identifiant de l’application (`net.classemadameedith.pratiquetoi.admin`, nom « Pratique-toi Admin ») et la clé de signature Android ne changent pas.
+
+**Publier une version enseignant** : changez la version (`apps/android/android/app/build.gradle` → variante `admin` : `versionCode` + 1 et `versionName` ; `apps/android/android/app/src/admin/assets/capacitor.config.json` → `appendUserAgent` ; `apps/desktop/electron-builder.admin.json` → `extraMetadata.version` et `pratique`), construisez, puis créez sur GitHub un **brouillon** de release (bouton *Save draft*, **jamais** *Publish*) nommé `Admin 1.0.1`, avec `Pratique-toi-Admin-<version>.apk` et `Pratique-toi-Admin-Setup-<version>.exe`. Un brouillon n’est visible qu’avec un droit d’écriture sur le dépôt : les élèves ne le voient pas. L’onglet *Applications* demande le lien de téléchargement au serveur de la classe (`admin.php?a=appli_lien`).

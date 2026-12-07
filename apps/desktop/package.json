@@ -8,7 +8,8 @@
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "dist": "electron-builder --win nsis"
+    "dist": "electron-builder --win nsis",
+    "dist:admin": "electron-builder --win nsis --config electron-builder.admin.json"
   },
   "devDependencies": {
     "electron": "^45.6.1",
@@ -24,7 +25,9 @@
     "files": [
       "main.js",
       "offline.html",
-      "package.json"
+      "package.json",
+      "build/icon.png",
+      "build/icon-admin.png"
     ],
     "win": {
       "target": "nsis",
@@ -39,7 +42,14 @@
       "shortcutName": "Pratique-toi",
       "installerIcon": "build/icon.ico",
       "uninstallerIcon": "build/icon.ico",
-      "artifactName": "Pratique-toi-Setup-${version}.exe"
+      "artifactName": "Pratique-toi-Setup-${version}.exe",
+      "deleteAppDataOnUninstall": false
     }
+  },
+  "pratique": {
+    "url": "https://classemadameedith.net/",
+    "ua": "PratiqueToiApp",
+    "appId": "net.classemadameedith.pratiquetoi",
+    "icon": "build/icon.png"
   }
 }

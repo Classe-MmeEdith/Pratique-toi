@@ -16,7 +16,8 @@
   const CLE='pt_appli_release';
   const INTERVALLE=7*60*1000, PAUSE_REFUS=30*60*1000;
   const zone=document.getElementById('appli');
-  if(!zone||!window.fetch)return;
+  /* L'application enseignant a sa propre page de téléchargement (/admin/, onglet Applications). */
+  if(!zone||!window.fetch||/PratiqueToiAdmin\//.test(navigator.userAgent))return;
 
   const ua=navigator.userAgent;
   const dansAppli=(ua.match(/PratiqueToiApp\/([\d.]+)/)||[])[1]||'';
@@ -32,7 +33,7 @@
   /* Garde seulement ce qui sert : le numéro de version et les deux fichiers. */
   function resumer(r){
     if(!r||r.draft)return null;
-    const f=ext=>{const a=(r.assets||[]).find(a=>a.name.toLowerCase().endsWith(ext));return a?{url:a.browser_download_url,taille:a.size}:null};
+    const f=ext=>{const a=(r.assets||[]).find(a=>!/admin/i.test(a.name)&&a.name.toLowerCase().endsWith(ext));return a?{url:a.browser_download_url,taille:a.size}:null};
     const apk=f('.apk'),exe=f('.exe');
     return apk||exe?{tag:r.tag_name,apk,exe}:null;
   }

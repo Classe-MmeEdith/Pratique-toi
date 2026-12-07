@@ -2,7 +2,8 @@
 /* API de l'espace enseignant. Toutes les actions exigent le jeton GitHub (en-tête X-Jeton).
    GET  admin.php?a=etat | stats | questions&activite= | eleve&id= | export
    POST admin.php?a=eleves_ajouter | eleve_modifier | eleve_supprimer | reglages | devoir_ajouter | devoir_supprimer
-                    | annonce_ajouter | annonce_supprimer | tentative_supprimer | purger */
+                    | annonce_ajouter | annonce_supprimer | tentative_supprimer | purger
+   GET  admin.php?a=appli_lien&asset=<id>  (lien signé vers une application enseignant, brouillon de release) */
 require __DIR__ . '/_base.php';
 enseignant();
 $a = (string)($_GET['a'] ?? '');
@@ -73,6 +74,27 @@ case 'eleve':
   foreach ($rows as &$x) $x['cree_le'] = iso($x['cree_le']);
   $rates = q('SELECT t.titre, r.enonce, r.notion FROM reponses r JOIN tentatives t ON t.id=r.tentative_id WHERE t.eleve_id=? AND r.correct=0 ORDER BY t.cree_le DESC LIMIT 40', [$id])->fetchAll();
   repondre(['tentatives' => nombres($rows, ['id', 'score', 'total', 'duree_s']), 'rates' => $rates]);
+
+case 'appli_lien':
+  /* Lien de téléchargement d'une application enseignant. Les fichiers sont dans un brouillon de release GitHub
+     (invisible sans droit d'écriture sur le dépôt). Le navigateur ne peut pas les télécharger lui-même
+     (pas de CORS chez GitHub) : on demande à GitHub, avec le jeton de l'enseignante, l'adresse signée
+     (valable quelques minutes) et on la renvoie. */
+  $id = (int)($_GET['asset'] ?? 0);
+  if ($id <= 0) erreur('Fichier inconnu.');
+  $jeton = trim($_SERVER['HTTP_X_JETON'] ?? '');
+  $url = 'https://api.github.com/repos/' . $CFG['github_repo'] . '/releases/assets/' . $id;
+  $ch = curl_init($url);
+  curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 10,
+    CURLOPT_HTTPHEADER => ['Authorization: Bearer ' . $jeton, 'Accept: application/vnd.github+json', 'User-Agent: pratique-toi-api']]);
+  $info = json_decode((string)curl_exec($ch), true); $code = curl_getinfo($ch, CURLINFO_HTTP_CODE); curl_close($ch);
+  if ($code !== 200 || !preg_match('/^Pratique-toi-Admin-/i', (string)($info['name'] ?? ''))) erreur('Fichier introuvable.', 404);
+  $ch = curl_init($url);
+  curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 10, CURLOPT_FOLLOWLOCATION => false, CURLOPT_NOBODY => true,
+    CURLOPT_HTTPHEADER => ['Authorization: Bearer ' . $jeton, 'Accept: application/octet-stream', 'User-Agent: pratique-toi-api']]);
+  curl_exec($ch); $lien = (string)curl_getinfo($ch, CURLINFO_REDIRECT_URL); curl_close($ch);
+  if (!preg_match('#^https://[a-z0-9.-]+\.githubusercontent\.com/#i', $lien)) erreur('GitHub n’a pas donné de lien de téléchargement.', 502);
+  repondre(['url' => $lien, 'nom' => $info['name'], 'taille' => (int)($info['size'] ?? 0)]);
 
 case 'export':
   [$w, $p] = filtres();
