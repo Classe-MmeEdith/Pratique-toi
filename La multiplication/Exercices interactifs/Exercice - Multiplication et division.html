@@ -27,7 +27,8 @@ button.alt{background:#7a8899}
 .vf button{min-width:90px}
 svg text{font-size:13px}
 .fin{text-align:center;font-size:1.3em}
-</style></head><body>
+</style>
+<script src="/commun/suivi.js"></script></head><body>
 <header><h1>✖️ Multiplication et division ➗</h1><div>Groupes égaux · droite numérique · propriétés</div></header>
 <div class="wrap">
 <div class="prog" id="prog"></div>
@@ -122,17 +123,21 @@ svg text{font-size:13px}
 </div>
 <script>
 const cards=[...document.querySelectorAll('.card')],N=7;let cur=0;const done={};
+/* Suivi : réussite au premier « Vérifier » de chaque activité, envoyée une fois à l'écran final. */
+const premier={},debut=Date.now();let envoye=false;
 const prog=document.getElementById('prog');
 for(let i=0;i<N;i++){const s=document.createElement('span');s.textContent=i+1;s.onclick=()=>go(i);prog.appendChild(s)}
 function go(i){if(i<0||i>N)return;cur=i;cards.forEach((c,k)=>c.classList.toggle('on',k===i));
 [...prog.children].forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.toggle('ok',!!done[k])});
+if(i===N&&!envoye&&window.PratiqueSuivi){envoye=true;const r=cards.slice(0,N).map((c,k)=>({n:k+1,notion:c.querySelector('h2').textContent.replace(/^\d+\.\s*/,''),enonce:c.querySelector('h2').textContent,ok:premier[k]===true}));
+PratiqueSuivi.envoyer({titre:'Exercice – Multiplication et division',score:r.filter(x=>x.ok).length,total:N,duree:(Date.now()-debut)/1000,reponses:r})}
 if(i===N){const n=Object.keys(done).length;document.getElementById('fin').innerHTML=`🎉 Bravo!<br>Tu as réussi <b>${n} / ${N}</b> activités.<br>${n===N?'Tu es un(e) champion(ne) de la multiplication! ⭐':'Retourne aux numéros gris pour terminer.'}`}}
 function check(btn){const c=btn.closest('.card'),k=+c.dataset.k-1;let ok=true;
 c.querySelectorAll('input.n').forEach(x=>{const g=x.value.trim()===x.dataset.a;x.classList.toggle('ok',g);x.classList.toggle('ko',!g);if(!g)ok=false});
 c.querySelectorAll('.vf').forEach(v=>{const s=v.querySelector('.sel');if(!s||s.dataset.v!=='1')ok=false});
 const fb=c.querySelector('.fb');fb.className='fb '+(ok?'ok':'ko');
 fb.textContent=ok?'✅ Excellent! Tout est juste.':'❌ Presque! Corrige les cases rouges. Lis l’indice 💡';
-c.querySelector('.hint').style.display=ok?'none':'block';if(ok)done[k]=1;go(cur)}
+if(!(k in premier))premier[k]=ok;c.querySelector('.hint').style.display=ok?'none':'block';if(ok)done[k]=1;go(cur)}
 function choix(b){b.parentNode.querySelectorAll('button').forEach(x=>{x.classList.remove('sel');x.classList.add('alt');x.style.background=''});b.classList.add('sel');b.classList.remove('alt');b.style.background='#f4b400'}
 function pions(rid,zid,n,g){const r=document.getElementById(rid),z=document.getElementById(zid);r.innerHTML='';z.innerHTML='';
 for(let i=0;i<n;i++){const p=document.createElement('div');p.className='pion';r.appendChild(p)}
