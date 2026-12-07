@@ -83,3 +83,14 @@ Pour relancer le site à la main : onglet **Actions › Site de la classe › Ru
 - `admin/` : l’espace enseignant. `api/` : le serveur de la classe (o2switch).
 
 Pour tester l’assembleur avec des branches locales : `PREFIXE_REF= python .github/scripts/assembler.py`, puis servir le dossier `_site`.
+
+## Les applications (Android et Windows)
+
+Le dossier `apps/` contient deux applications qui ouvrent le site en ligne (https://classemadameedith.net) dans leur propre fenêtre. Elles n’ont pas besoin d’être refaites quand un document est ajouté : seul un changement de l’application elle-même demande une nouvelle version. Le dossier `apps/` n’est pas publié sur le site.
+
+- `apps/android/` : application Android (Capacitor). Construire l’APK : `cd apps/android && npm install && npm run apk` → `android/app/build/outputs/apk/release/app-release.apk`.
+- `apps/desktop/` : application Windows (Electron). Construire l’installateur : `cd apps/desktop && npm install && npm run dist` → `dist/Pratique-toi-Setup-<version>.exe`.
+
+**Clé de signature Android** : l’APK est signé avec `pratique-toi.jks`, gardé **hors du dépôt** (avec son fichier `keystore.properties`, à copier dans `apps/android/android/` pour construire). Gardez-en une copie de sauvegarde : sans cette clé, on ne peut plus publier de mise à jour installable par-dessus l’application.
+
+**Publier une version** : changez le numéro de version (`apps/desktop/package.json`, `apps/android/capacitor.config.json` → `appendUserAgent`, `apps/android/android/app/build.gradle` → `versionCode` + 1 et `versionName`), construisez, puis créez une *release* GitHub (`v1.0.1`, …) avec le `.apk` et le `.exe` en pièces jointes. La page d’accueil (`commun/application.js`) consulte la dernière release environ toutes les 7 minutes : les boutons de téléchargement apparaissent tout seuls, et les applications déjà installées affichent « Mise à jour disponible ».

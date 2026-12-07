@@ -65,7 +65,7 @@ def main():
     masques, progs = lire_masques()
     aujourdhui = datetime.now(timezone.utc).date().isoformat()
     shutil.rmtree(SITE, ignore_errors=True)
-    shutil.copytree('.', SITE, ignore=shutil.ignore_patterns('.git', '.github', SITE, 'api', 'masques.json', '.gitignore', '__pycache__'))
+    shutil.copytree('.', SITE, ignore=shutil.ignore_patterns('.git', '.github', SITE, 'api', 'apps', 'node_modules', 'masques.json', '.gitignore', '__pycache__'))
 
     contenu = {
         'classe': cfg.get('classe', ''),

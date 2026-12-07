@@ -103,6 +103,17 @@ input[type=search]{min-height:48px;width:min(300px,100%);border:2px solid var(--
 .afaire li.fait .btn{background:#2E7D32}
 </style>
 <section id="classe" aria-label="Messages et devoirs" hidden></section>
+<style>
+#appli{max-width:1180px;margin:18px auto 0;padding:0 max(4vw,16px)}
+.appli-boite,.appli-maj{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;border-radius:18px;padding:14px 18px;background:var(--card);border:2px solid var(--line)}
+.appli-boite h3{font-size:22px}
+.appli-boite p{margin:4px 0 0;color:var(--muted)}
+.appli-btns{display:flex;flex-wrap:wrap;gap:10px}
+.appli-btns .btn{flex-direction:column;line-height:1.15}
+.appli-btns .btn small{font-weight:700;font-size:12px;opacity:.85}
+.appli-maj{background:#f6c76b;color:#14213d;border:0}
+</style>
+<section id="appli" aria-label="Application de la classe" hidden></section>
 <main id="panneau" role="tabpanel" aria-live="polite"><p class="vide">Chargement des documents…</p></main>
 
 <style>
@@ -123,6 +134,7 @@ dialog.visio::backdrop{background:rgba(10,14,24,.65)}
 </dialog>
 
 <script src="commun/suivi.js"></script>
+<script src="commun/application.js" defer></script>
 <script>
 {
 const ICONES={
@@ -267,7 +279,10 @@ function demarrer(d){
 }
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(data&&h!==cle&&data.matieres.some(m=>ID(m)===h))choisir(h)});
 
-fetch('contenu.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(demarrer).catch(()=>demarrer(DEMO)).then(tableauClasse);
+/* Sans Internet (page gardée en cache, surtout dans l'application) : pas d'exemples trompeurs, un message clair. */
+const horsLigne=()=>{panneau.innerHTML='<p class="vide">Pas de connexion Internet. Vérifie le Wi-Fi, puis <a href="" onclick="location.reload();return false">réessaie</a>.</p>'};
+window.addEventListener('online',()=>{if(!data)location.reload()});
+fetch('contenu.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(demarrer).catch(()=>navigator.onLine===false?horsLigne():demarrer(DEMO)).then(tableauClasse);
 
 /* Annonces et devoirs de l'enseignante (API o2switch). Rien ne s'affiche si l'API ne répond pas. */
 async function tableauClasse(){

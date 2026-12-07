@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pratique-toi — Pas de connexion</title>
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body {
+      display: flex; align-items: center; justify-content: center;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: #f5f7fb; color: #1f2937; text-align: center;
+    }
+    .carte { max-width: 420px; padding: 40px 32px; background: #fff; border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,.08); }
+    .icone { font-size: 56px; line-height: 1; margin-bottom: 16px; }
+    h1 { font-size: 24px; margin: 0 0 12px; }
+    p { margin: 0 0 24px; color: #4b5563; line-height: 1.5; }
+    button {
+      font: inherit; font-size: 17px; font-weight: 600;
+      padding: 12px 28px; border: 0; border-radius: 999px;
+      background: #2563eb; color: #fff; cursor: pointer;
+    }
+    button:hover { background: #1d4ed8; }
+    button:disabled { opacity: .6; cursor: default; }
+  </style>
+</head>
+<body>
+  <main class="carte">
+    <div class="icone" aria-hidden="true">📡</div>
+    <h1>Pas de connexion</h1>
+    <p>Impossible d'ouvrir Pratique-toi pour le moment.<br>Vérifie ta connexion à Internet, puis réessaie.</p>
+    <button id="reessayer" type="button">Réessayer</button>
+  </main>
+  <script>
+    const url = new URLSearchParams(location.search).get('url') || 'https://classemadameedith.net/';
+    const bouton = document.getElementById('reessayer');
+    bouton.addEventListener('click', () => {
+      bouton.disabled = true;
+      bouton.textContent = 'Connexion…';
+      location.href = url;
+    });
+  </script>
+</body>
+</html>

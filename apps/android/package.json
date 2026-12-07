@@ -1,0 +1,19 @@
+{
+  "name": "pratique-toi-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Application Android du site de la classe (charge https://classemadameedith.net).",
+  "scripts": {
+    "sync": "cap sync android",
+    "apk": "cap sync android && cd android && gradlew.bat assembleRelease"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.4",
+    "@capacitor/app": "^6.0.3",
+    "@capacitor/core": "^6.2.4"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^6.2.4"
+  }
+}

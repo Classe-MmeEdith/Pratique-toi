@@ -1,0 +1,15 @@
+{
+  "appId": "net.classemadameedith.pratiquetoi",
+  "appName": "Pratique-toi",
+  "webDir": "www",
+  "appendUserAgent": "PratiqueToiApp/1.0.0",
+  "backgroundColor": "#14213d",
+  "server": {
+    "url": "https://classemadameedith.net",
+    "errorPath": "hors-ligne.html",
+    "allowNavigation": ["classemadameedith.net", "api.classemadameedith.net", "fonts.googleapis.com", "fonts.gstatic.com"]
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
