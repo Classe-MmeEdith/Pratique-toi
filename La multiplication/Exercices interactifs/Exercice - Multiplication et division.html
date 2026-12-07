@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multiplication et division – Exercice interactif</title>
+<style>
+:root{--b:#1b4f8a;--v:#2d8a4e;--r:#c0392b;--j:#f4b400}
+*{box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;background:#f2f6fb;margin:0;color:#222}
+header{background:var(--b);color:#fff;text-align:center;padding:14px}header h1{margin:0;font-size:1.6em}
+.wrap{max-width:820px;margin:auto;padding:14px}
+.prog{display:flex;gap:6px;justify-content:center;margin:10px 0}.prog span{width:34px;height:34px;border-radius:50%;background:#cfd8e3;display:flex;align-items:center;justify-content:center;font-weight:bold;cursor:pointer}
+.prog span.on{background:var(--j)}.prog span.ok{background:var(--v);color:#fff}
+.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 2px 8px #0002;display:none}.card.on{display:block}
+h2{color:var(--b);margin-top:0}
+input.n{width:58px;font-size:1.2em;text-align:center;padding:4px;border:2px solid #9ab;border-radius:8px}
+input.n.ok{border-color:var(--v);background:#e8f7ee}input.n.ko{border-color:var(--r);background:#fdecea}
+.eq{font-size:1.25em;margin:10px 0}
+button{font-size:1em;padding:8px 16px;border:0;border-radius:8px;background:var(--b);color:#fff;cursor:pointer;margin:4px}
+button.alt{background:#7a8899}
+.fb{margin-top:10px;font-weight:bold;min-height:1.4em}.fb.ok{color:var(--v)}.fb.ko{color:var(--r)}
+.zone{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.grp{min-width:90px;min-height:70px;border:3px dashed #9ab;border-radius:12px;padding:6px;display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start;cursor:pointer}
+.pion{width:22px;height:22px;border-radius:50%;background:#e74c3c;border:2px solid #922}
+.reserve{background:#f7f7f7;border-radius:10px;padding:8px;min-height:40px;display:flex;flex-wrap:wrap;gap:4px}
+.arr{display:inline-grid;gap:4px;margin:8px;padding:8px;border:2px solid #ccd;border-radius:8px;transition:transform .6s}
+.arr div{width:24px;height:24px;background:#4a90d9;border-radius:4px}
+.area{display:flex;margin:10px 0}.area div{height:120px;display:flex;align-items:center;justify-content:center;font-weight:bold;color:#fff;font-size:1.1em}
+.hint{background:#fff8e1;border-left:4px solid var(--j);padding:8px;margin:8px 0;display:none}
+.vf button{min-width:90px}
+svg text{font-size:13px}
+.fin{text-align:center;font-size:1.3em}
+</style></head><body>
+<header><h1>✖️ Multiplication et division ➗</h1><div>Groupes égaux · droite numérique · propriétés</div></header>
+<div class="wrap">
+<div class="prog" id="prog"></div>
+
+<!-- 1 -->
+<div class="card" data-k="1"><h2>1. Groupes égaux (multiplication)</h2>
+<p>Clique sur un groupe pour y placer un pion. Mets les <b>8 pions</b> en <b>4 groupes égaux</b>.</p>
+<div class="reserve" id="r1"></div><div class="zone" id="z1"></div>
+<button class="alt" onclick="reset1()">Recommencer</button>
+<div class="eq">4 groupes de <input class="n" data-a="2"> = 8</div>
+<div class="eq">4 × <input class="n" data-a="2"> = 8</div>
+<div class="eq"><input class="n" data-a="2"> + <input class="n" data-a="2"> + <input class="n" data-a="2"> + <input class="n" data-a="2"> = 8</div>
+<div class="hint">💡 Partage les pions un à un dans chaque groupe, comme une distribution de cartes.</div>
+<button onclick="check(this)">Vérifier</button><div class="fb"></div></div>
+
+<!-- 2 -->
+<div class="card" data-k="2"><h2>2. Partager en groupes égaux (division)</h2>
+<p>Partage les <b>12 pions</b> en <b>3 groupes égaux</b>.</p>
+<div class="reserve" id="r2"></div><div class="zone" id="z2"></div>
+<button class="alt" onclick="reset2()">Recommencer</button>
+<div class="eq">12 répartis en 3 groupes égaux = <input class="n" data-a="4"> dans chaque groupe</div>
+<div class="eq">12 ÷ 3 = <input class="n" data-a="4"> &nbsp;&nbsp; et &nbsp;&nbsp; 12 ÷ <input class="n" data-a="4"> = 3</div>
+<div class="eq">12 − <input class="n" data-a="4"> − <input class="n" data-a="4"> − <input class="n" data-a="4"> = 0</div>
+<div class="hint">💡 La division, c’est aussi enlever le même nombre plusieurs fois jusqu’à 0.</div>
+<button onclick="check(this)">Vérifier</button><div class="fb"></div></div>
+
+<!-- 3 -->
+<div class="card" data-k="3"><h2>3. Compter par sauts sur la droite numérique</h2>
+<p>Clique sur <b>Sauter +6</b> pour faire avancer la grenouille 🐸.</p>
+<svg id="dn" viewBox="0 0 640 110" width="100%"></svg>
+<button onclick="saut()">Sauter +6</button><button class="alt" onclick="resetSaut()">Recommencer</button>
+<div class="eq">1 groupe de 6 = <input class="n" data-a="1"> × <input class="n" data-a="6"> = <input class="n" data-a="6"></div>
+<div class="eq">2 groupes de 6 = <input class="n" data-a="2"> × <input class="n" data-a="6"> = <input class="n" data-a="12"></div>
+<div class="eq">3 groupes de 6 = <input class="n" data-a="3"> × <input class="n" data-a="6"> = <input class="n" data-a="18"></div>
+<div class="eq">4 groupes de 6 = <input class="n" data-a="4"> × <input class="n" data-a="6"> = <input class="n" data-a="24"></div>
+<div class="hint">💡 Chaque saut = 1 groupe de 6. Compte les sauts, regarde où la grenouille arrive.</div>
+<button onclick="check(this)">Vérifier</button><div class="fb"></div></div>
+
+<!-- 4 -->
+<div class="card" data-k="4"><h2>4. La propriété commutative</h2>
+<p>Voici une disposition rectangulaire. Clique sur <b>Tourner</b> pour la faire pivoter.</p>
+<div style="text-align:center;min-height:150px"><div class="arr" id="arr"></div></div>
+<button onclick="tourner()">🔄 Tourner</button>
+<div class="eq">Avant : <input class="n" data-a="3"> rangées de <input class="n" data-a="4"> → 3 × 4 = <input class="n" data-a="12"></div>
+<div class="eq">Après : <input class="n" data-a="4"> rangées de <input class="n" data-a="3"> → 4 × 3 = <input class="n" data-a="12"></div>
+<p><b>Qu’est-ce qui ne change pas quand on tourne?</b></p>
+<div class="vf" data-q="c4">
+<button class="alt" data-v="0" onclick="choix(this)">Le nombre de rangées</button>
+<button class="alt" data-v="1" onclick="choix(this)">Le nombre total de carrés</button>
+<button class="alt" data-v="0" onclick="choix(this)">L’orientation</button></div>
+<div class="hint">💡 Compte tous les carrés avant et après. Le rectangle a seulement tourné!</div>
+<button onclick="check(this)">Vérifier</button><div class="fb"></div></div>
+
+<!-- 5 -->
+<div class="card" data-k="5"><h2>5. La propriété distributive (modèle d’aire)</h2>
+<p>Le rectangle 6 × 7 est coupé en deux parties.</p>
+<div style="display:flex;align-items:center"><b style="margin-right:6px">6</b>
+<div class="area"><div style="width:160px;background:#4a90d9">6 × 4</div><div style="width:120px;background:#2d8a4e">6 × 3</div></div></div>
+<div style="margin-left:22px;display:flex;width:280px"><div style="width:160px;text-align:center"><b>4</b></div><div style="width:120px;text-align:center"><b>3</b></div></div>
+<div class="eq">6 × 7 = (6 × <input class="n" data-a="4">) + (6 × <input class="n" data-a="3">)</div>
+<div class="eq">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= <input class="n" data-a="24"> + <input class="n" data-a="18"></div>
+<div class="eq">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= <input class="n" data-a="42"></div>
+<p><b>À toi :</b> 8 × 6 = (8 × 5) + (8 × 1)</p>
+<div class="eq">= <input class="n" data-a="40"> + <input class="n" data-a="8"> = <input class="n" data-a="48"></div>
+<div class="hint">💡 Calcule l’aire de chaque petit rectangle, puis additionne.</div>
+<button onclick="check(this)">Vérifier</button><div class="fb"></div></div>
+
+<!-- 6 -->
+<div class="card" data-k="6"><h2>6. La propriété associative</h2>
+<p>Exemple : 6 × 5 = 3 × 2 × 5 = 3 × 10 = 30 (je cherche un 10!)</p>
+<div class="eq">8 × 5 = 4 × <input class="n" data-a="2"> × 5</div>
+<div class="eq">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= 4 × <input class="n" data-a="10"> = <input class="n" data-a="40"></div>
+<div class="eq">12 × 5 = 6 × <input class="n" data-a="2"> × 5</div>
+<div class="eq">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= 6 × <input class="n" data-a="10"> = <input class="n" data-a="60"></div>
+<div class="hint">💡 2 × 5 = 10. Décompose le premier nombre pour faire apparaître un 2.</div>
+<button onclick="check(this)">Vérifier</button><div class="fb"></div></div>
+
+<!-- 7 -->
+<div class="card" data-k="7"><h2>7. Multiplier et diviser par 1</h2>
+<p>🚗 Josie dit : « 8 × 1 = 9. J’ai 8 petites voitures et je les multiplie par 1, il y en a maintenant 9. »</p>
+<div class="vf" data-q="j"><button class="alt" data-v="0" onclick="choix(this)">Josie a raison</button><button class="alt" data-v="1" onclick="choix(this)">Josie a tort</button></div>
+<div class="eq">8 × 1 = <input class="n" data-a="8"> (1 groupe de 8)</div>
+<p>🍎 Micah dit : « 5 ÷ 1 = 4. Si je mets mes 5 pommes dans 1 panier, il n’y a que 4 pommes. »</p>
+<div class="vf" data-q="m"><button class="alt" data-v="0" onclick="choix(this)">Micah a raison</button><button class="alt" data-v="1" onclick="choix(this)">Micah a tort</button></div>
+<div class="eq">5 ÷ 1 = <input class="n" data-a="5"> (toutes les pommes sont dans le panier)</div>
+<div class="hint">💡 Multiplier ou diviser par 1 ne change pas le nombre : 1 seul groupe contient tout.</div>
+<button onclick="check(this)">Vérifier</button><div class="fb"></div></div>
+
+<div class="card" data-k="8"><div class="fin" id="fin"></div></div>
+
+<div style="text-align:center;margin-top:12px"><button class="alt" onclick="go(cur-1)">◀ Précédent</button><button onclick="go(cur+1)">Suivant ▶</button></div>
+</div>
+<script>
+const cards=[...document.querySelectorAll('.card')],N=7;let cur=0;const done={};
+const prog=document.getElementById('prog');
+for(let i=0;i<N;i++){const s=document.createElement('span');s.textContent=i+1;s.onclick=()=>go(i);prog.appendChild(s)}
+function go(i){if(i<0||i>N)return;cur=i;cards.forEach((c,k)=>c.classList.toggle('on',k===i));
+[...prog.children].forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.toggle('ok',!!done[k])});
+if(i===N){const n=Object.keys(done).length;document.getElementById('fin').innerHTML=`🎉 Bravo!<br>Tu as réussi <b>${n} / ${N}</b> activités.<br>${n===N?'Tu es un(e) champion(ne) de la multiplication! ⭐':'Retourne aux numéros gris pour terminer.'}`}}
+function check(btn){const c=btn.closest('.card'),k=+c.dataset.k-1;let ok=true;
+c.querySelectorAll('input.n').forEach(x=>{const g=x.value.trim()===x.dataset.a;x.classList.toggle('ok',g);x.classList.toggle('ko',!g);if(!g)ok=false});
+c.querySelectorAll('.vf').forEach(v=>{const s=v.querySelector('.sel');if(!s||s.dataset.v!=='1')ok=false});
+const fb=c.querySelector('.fb');fb.className='fb '+(ok?'ok':'ko');
+fb.textContent=ok?'✅ Excellent! Tout est juste.':'❌ Presque! Corrige les cases rouges. Lis l’indice 💡';
+c.querySelector('.hint').style.display=ok?'none':'block';if(ok)done[k]=1;go(cur)}
+function choix(b){b.parentNode.querySelectorAll('button').forEach(x=>{x.classList.remove('sel');x.classList.add('alt');x.style.background=''});b.classList.add('sel');b.classList.remove('alt');b.style.background='#f4b400'}
+function pions(rid,zid,n,g){const r=document.getElementById(rid),z=document.getElementById(zid);r.innerHTML='';z.innerHTML='';
+for(let i=0;i<n;i++){const p=document.createElement('div');p.className='pion';r.appendChild(p)}
+for(let i=0;i<g;i++){const d=document.createElement('div');d.className='grp';d.onclick=()=>{const p=r.querySelector('.pion');if(p)d.appendChild(p)};z.appendChild(d)}}
+function reset1(){pions('r1','z1',8,4)}function reset2(){pions('r2','z2',12,3)}
+let pos=0;const svg=document.getElementById('dn');
+function drawDN(){let h='<line x1="20" y1="80" x2="620" y2="80" stroke="#000" stroke-width="2"/>';
+for(let i=0;i<=24;i++){const x=20+i*25;h+=`<line x1="${x}" y1="${i%6?75:70}" x2="${x}" y2="${i%6?85:90}" stroke="#000"/>`;if(i%6===0)h+=`<text x="${x}" y="105" text-anchor="middle">${i}</text>`}
+for(let s=0;s<pos;s++){const a=20+s*150,b=a+150;h+=`<path d="M${a},70 Q${a+75},10 ${b},70" fill="none" stroke="#2d8a4e" stroke-width="3"/><text x="${a+75}" y="35" text-anchor="middle" fill="#2d8a4e">+6</text>`}
+h+=`<text x="${20+pos*150}" y="68" text-anchor="middle" font-size="22">🐸</text>`;svg.innerHTML=h}
+function saut(){if(pos<4){pos++;drawDN()}}function resetSaut(){pos=0;drawDN()}
+let rot=false;function drawArr(){const a=document.getElementById('arr'),r=rot?4:3,c=rot?3:4;a.style.gridTemplateColumns=`repeat(${c},24px)`;a.innerHTML='<div></div>'.repeat(r*c)}
+function tourner(){const a=document.getElementById('arr');a.style.transform='rotate(90deg)';setTimeout(()=>{rot=!rot;a.style.transition='none';a.style.transform='';drawArr();setTimeout(()=>a.style.transition='',50)},600)}
+reset1();reset2();drawDN();drawArr();go(0);
+</script></body></html>
