@@ -1,7 +1,7 @@
 /* Suivi des résultats : relie un quiz ou une fiche à l'élève et envoie le score à l'enseignante.
    Utilisation : <script src="/commun/suivi.js"></script> puis
    PratiqueSuivi.envoyer({titre, score, total, duree, reponses:[{n, notion, enonce, ok}]})
-   L'élève entre une fois le code de la classe et choisit son prénom ; tout reste dans ce navigateur.
+   L'élève entre une fois le mot de passe de la classe et choisit son prénom ; tout reste dans ce navigateur.
    Si l'API ne répond pas, le résultat est gardé et renvoyé plus tard. Rien ne bloque le quiz. */
 (()=>{
 if(window.PratiqueSuivi)return;
@@ -10,6 +10,10 @@ const CLE='pt_identite',FILE='pt_file';
 const lire=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
 const ecrire=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* Le mot de passe déjà validé par commun/acces.js évite de le redemander. */
+const codeAcces=()=>{try{return (JSON.parse(sessionStorage.getItem('pt_acces_session')||'null')||JSON.parse(localStorage.getItem('pt_acces')||'null')||{}).code||''}catch(e){return ''}};
+const elevesGardes=code=>{try{const c=JSON.parse(sessionStorage.getItem('pt_eleves')||'null');return c&&c.code===code&&Array.isArray(c.eleves)&&Date.now()-(+c.quand||0)<30*60*1000?c.eleves:null}catch(e){return null}};
+const garderEleves=(code,eleves)=>{try{sessionStorage.setItem('pt_eleves',JSON.stringify({code,eleves,quand:Date.now()}))}catch(e){}};
 
 /* Chemin de l'activité, relatif à la racine du site (ex. matieres/math/La multiplication/…). */
 function activiteCourante(){
@@ -48,16 +52,18 @@ function demanderIdentite(){
     document.body.appendChild(dlg);
     const fermer=v=>{dlg.close();dlg.remove();fin(v)};
     dlg.addEventListener('cancel',e=>{e.preventDefault();fermer(null)});
-    let code=(lire(CLE)||{}).code||'';
+    let code=(lire(CLE)||{}).code||codeAcces()||'';
     const etape1=err=>{
-      dlg.innerHTML=`<div class="pts-in"><h2>Qui es-tu ?</h2><p>Pour que ton enseignante voie ton résultat, écris le <b>code de la classe</b>.</p>
-      <label for="pts-code" style="font-weight:700">Code de la classe</label><input id="pts-code" autocomplete="off" maxlength="12" value="${esc(code)}">
+      dlg.innerHTML=`<div class="pts-in"><h2>Qui es-tu ?</h2><p>Pour que ton enseignante voie ton résultat, écris le <b>mot de passe de la classe</b>.</p>
+      <label for="pts-code" style="font-weight:700">Mot de passe de la classe</label><input id="pts-code" autocomplete="off" maxlength="12" value="${esc(code)}">
       ${err?`<p class="pts-err" role="alert">${esc(err)}</p>`:''}
       <div class="pts-row"><button class="pts-b" id="pts-ok" type="button">Continuer</button><button class="pts-b alt" id="pts-non" type="button">Plus tard</button></div></div>`;
       const i=dlg.querySelector('#pts-code');
       const go=async()=>{code=i.value.trim().toUpperCase();if(!code)return;
+        const gardes=elevesGardes(code);if(gardes)return etape2(gardes);
         try{const r=await fetch(API+'/public.php?code='+encodeURIComponent(code));const j=await r.json();
-          if(!r.ok)return etape1(j.erreur||'Code inconnu.');etape2(j.eleves||[])}
+          if(!r.ok)return etape1(j.erreur||'Code inconnu.');
+          const eleves=j.eleves||[];garderEleves(code,eleves);etape2(eleves)}
         catch(e){etape1('Impossible de joindre le site de la classe. Réessaie plus tard.')}};
       dlg.querySelector('#pts-ok').onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()};
       dlg.querySelector('#pts-non').onclick=()=>fermer(null);

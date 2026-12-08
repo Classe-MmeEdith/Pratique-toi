@@ -10,7 +10,7 @@ et de programmer la date de publication d'un fichier :
    "programmes": [{"chemin": "math/Fractions/fiche.pdf", "des": "2026-12-15"}]}
 Les chemins commencent par l'id de la matière. Un chemin qui finit par / cache tout le dossier.
 """
-import json, os, shutil, subprocess, sys
+import json, os, re, shutil, subprocess, sys
 from datetime import datetime, timezone
 
 SITE = '_site'
@@ -41,6 +41,23 @@ def type_de(chemin):
     if chemin.lower().endswith('.fiche.json'):
         return 'fiche'
     return TYPES.get(os.path.splitext(chemin)[1].lower())
+
+
+ACCES = b'<script src="/commun/acces.js"></script>'
+
+
+def injecter_acces(donnees):
+    """Ajoute le mot de passe de la classe aux pages HTML des matières.
+    Le script est placé dans <head> pour cacher la page avant son affichage."""
+    if b'commun/acces.js' in donnees:
+        return donnees
+    m = re.search(rb'</head\s*>', donnees, re.I)
+    if m:
+        return donnees[:m.start()] + ACCES + b'\n' + donnees[m.start():]
+    m = re.search(rb'<body[^>]*>', donnees, re.I)
+    if m:
+        return donnees[:m.end()] + ACCES + donnees[m.end():]
+    return ACCES + b'\n' + donnees
 
 
 def lire_masques():
@@ -103,6 +120,8 @@ def main():
             dest = os.path.join(SITE, 'matieres', dossier_site, chemin)
             os.makedirs(os.path.dirname(dest), exist_ok=True)
             donnees = git('cat-file', 'blob', sha, binary=True)
+            if typ == 'html':
+                donnees = injecter_acces(donnees)
             with open(dest, 'wb') as f:
                 f.write(donnees)
             date = git('log', '-1', '--format=%cI', ref, '--', chemin).strip()

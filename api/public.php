@@ -11,7 +11,8 @@ try {
   $out['devoirs'] = q('SELECT id, activite, titre, matiere, consigne, echeance FROM devoirs WHERE echeance >= ? - INTERVAL 1 DAY ORDER BY echeance LIMIT 20', [$aujourdhui])->fetchAll();
 } catch (Throwable $e) {}
 if (isset($_GET['code'])) {
-  limiter('code', 30);
+  /* 90 par minute : une classe entière peut entrer en même temps derrière la même adresse IP. */
+  limiter('code', 90);
   verifier_code((string)$_GET['code']);
   $out['eleves'] = q('SELECT id, prenom, initiale FROM eleves WHERE actif=1 ORDER BY prenom, initiale')->fetchAll();
   foreach ($out['eleves'] as &$e) $e['id'] = (int)$e['id'];

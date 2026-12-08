@@ -36,7 +36,7 @@ A.ajouterOnglet('tableau','Tableau de bord',async el=>{
   <div class="kpi"><b>${moy} %</b><span>score moyen</span></div><div class="kpi" style="--c:var(--okc)"><b>${pct(reu,tot)} %</b><span>taux de réussite</span></div>
   <div class="kpi" style="--c:var(--koc)"><b>${pct(tot-reu,tot)} %</b><span>taux d’échec</span></div></div>`;
   if(!tot){
-    h+=`<p class="vide">Aucun résultat pour cette période. Les résultats apparaissent dès qu’un élève termine un quiz ou une fiche interactive après avoir choisi son prénom (code de la classe : <b>${esc(etat.code_classe)}</b>).</p>`;
+    h+=`<p class="vide">Aucun résultat pour cette période. Les résultats apparaissent dès qu’un élève termine un quiz ou une fiche interactive après avoir choisi son prénom (mot de passe de la classe : <b>${esc(etat.code_classe)}</b>).</p>`;
     el.innerHTML=h;brancher(el);return;
   }
   /* Graphique : réussite / échec par activité */
@@ -102,9 +102,9 @@ async function detailEleve(e,seuil){
 A.ajouterOnglet('eleves','Élèves',async el=>{
   let etat;try{etat=await A.api('etat')}catch(e){el.innerHTML=`<p class="vide">${esc(messageApi(e))}</p>`;return}
   el.innerHTML=`<h2>Élèves et réglages</h2><div class="grille2">
-  <div class="panneau"><h3 style="margin-top:0">Code de la classe</h3><p class="code" id="code">${esc(etat.code_classe)}</p>
-   <p class="info">Les élèves l’écrivent une seule fois sur leur appareil, puis choisissent leur prénom. Changez-le si un élève externe l’a obtenu.</p>
-   <div class="rang" style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn alt" id="nvcode" type="button">Nouveau code au hasard</button><button class="btn alt" id="moncode" type="button">Choisir mon code</button><button class="btn alt" id="affiche" type="button">Imprimer l’affiche pour la classe</button></div></div>
+  <div class="panneau"><h3 style="margin-top:0">Mot de passe de la classe</h3><p class="code" id="code">${esc(etat.code_classe)}</p>
+   <p class="info">Les élèves l’écrivent pour entrer sur le site. S’ils cochent « Se souvenir sur cet appareil », ils n’auront plus à l’écrire. Il sert aussi à relier leurs résultats à leur prénom. Changez-le si un élève externe l’a obtenu.</p>
+   <div class="rang" style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn alt" id="nvcode" type="button">Nouveau mot de passe au hasard</button><button class="btn alt" id="moncode" type="button">Choisir mon mot de passe</button><button class="btn alt" id="affiche" type="button">Imprimer l’affiche pour la classe</button></div></div>
   <div class="panneau"><h3 style="margin-top:0">Seuil de réussite</h3><p class="info">Un quiz ou une fiche est « réussi » si le score atteint ce pourcentage.</p>
    <div style="display:flex;gap:8px;align-items:center"><input type="number" id="seuil" min="10" max="100" step="5" value="${etat.seuil}" style="width:110px"> % <button class="btn" id="okseuil" type="button">Enregistrer</button></div></div>
   </div>
@@ -117,11 +117,11 @@ A.ajouterOnglet('eleves','Élèves',async el=>{
    <label><input type="checkbox" id="purg-el"> Effacer aussi la liste des élèves</label><p><button class="btn danger" id="purger" type="button">Tout effacer…</button></p></div>`;
   const recharger=()=>A.ouvrirOnglet('eleves');
   const $=s=>el.querySelector(s);
-  $('#nvcode').onclick=()=>{if(confirm('Créer un nouveau code ? L’ancien ne fonctionnera plus.'))A.sur(A.api('reglages',{nouveau_code:1}).then(recharger))};
-  $('#moncode').onclick=()=>{const c=prompt('Nouveau code (4 à 12 lettres ou chiffres) :',etat.code_classe);if(c)A.sur(A.api('reglages',{code_classe:c}).then(recharger))};
+  $('#nvcode').onclick=()=>{if(confirm('Créer un nouveau mot de passe ? L’ancien ne fonctionnera plus.'))A.sur(A.api('reglages',{nouveau_code:1}).then(recharger))};
+  $('#moncode').onclick=()=>{const c=prompt('Nouveau mot de passe (4 à 12 lettres ou chiffres) :',etat.code_classe);if(c)A.sur(A.api('reglages',{code_classe:c}).then(recharger))};
   $('#okseuil').onclick=()=>A.sur(A.api('reglages',{seuil:+$('#seuil').value}).then(recharger));
   $('#ajout').onclick=()=>{const noms=$('#noms').value.split('\n').map(s=>s.trim()).filter(Boolean);if(noms.length)A.sur(A.api('eleves_ajouter',{noms}).then(recharger))};
-  $('#affiche').onclick=()=>{const w=open('','_blank');if(!w)return;w.document.write(`<meta charset="utf-8"><title>Code de la classe</title><body style="font-family:sans-serif;text-align:center;padding:40px"><h1 style="font-size:48px">Pratique-toi !</h1><p style="font-size:28px">1. Va sur <b>classemadameedith.net</b><br>2. Clique sur « Choisir mon prénom »<br>3. Écris le code de la classe :</p><p style="font-size:120px;letter-spacing:.15em;font-weight:900;margin:20px">${esc(etat.code_classe)}</p><p style="font-size:24px">4. Choisis ton prénom. C’est tout !</p></body>`);w.document.close();w.print()};
+  $('#affiche').onclick=()=>{const w=open('','_blank');if(!w)return;w.document.write(`<meta charset="utf-8"><title>Mot de passe de la classe</title><body style="font-family:sans-serif;text-align:center;padding:40px"><h1 style="font-size:48px">Pratique-toi !</h1><p style="font-size:28px">1. Va sur <b>classemadameedith.net</b><br>2. Écris le mot de passe de la classe :</p><p style="font-size:120px;letter-spacing:.15em;font-weight:900;margin:20px">${esc(etat.code_classe)}</p><p style="font-size:24px">3. Coche « Se souvenir sur cet appareil » si c’est le tien.<br>4. Choisis ton prénom. C’est tout !</p></body>`);w.document.close();w.print()};
   el.querySelectorAll('[data-ren]').forEach(b=>b.onclick=()=>{const e=etat.eleves[+b.dataset.ren],n=prompt('Prénom (et initiale) :',nomEleve(e));if(!n)return;const m=n.trim().match(/^(.+?)\s+(\p{Lu})\.?$/u);
     A.sur(A.api('eleve_modifier',{id:e.id,prenom:m?m[1]:n.trim(),initiale:m?m[2]+'.':'',actif:e.actif}).then(recharger))});
   el.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const e=etat.eleves[+b.dataset.act];A.sur(A.api('eleve_modifier',{id:e.id,prenom:e.prenom,initiale:e.initiale,actif:!e.actif}).then(recharger))});

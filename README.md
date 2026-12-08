@@ -27,7 +27,7 @@ Connexion avec un jeton GitHub (autorisations *Contents* et *Actions* en lecture
 
 - **Tableau de bord** : taux de réussite et d’échec de chaque quiz et fiche, score moyen, questions et notions les plus ratées, résultats de chaque élève (tableau de couleurs), activité des 30 derniers jours, export CSV, impression. Filtres par matière et par période.
 - **Fichiers** : ajouter, renommer, supprimer des fichiers et des dossiers ; **masquer** un fichier ou un dossier (il reste dans GitHub mais disparaît du site) ; **programmer** la date de publication d’un fichier ; modifier une fiche interactive ; donner un quiz ou une fiche en devoir.
-- **Élèves** : liste de la classe (prénom + initiale), code de la classe, seuil de réussite, affiche à imprimer, remise à zéro de fin d’année.
+- **Élèves** : liste de la classe (prénom + initiale), mot de passe de la classe, seuil de réussite, affiche à imprimer, remise à zéro de fin d’année.
 - **Devoirs et annonces** : un devoir s’affiche dans « À faire » sur l’accueil jusqu’à sa date limite, avec le nombre d’élèves qui l’ont fait ; une annonce s’affiche entre deux dates.
 - **Matières** : créer une matière (la branche est créée automatiquement), changer le nom, la couleur, l’icône, l’ordre, masquer ou retirer une matière.
 - **Éditeur de fiches** : créer ou modifier une fiche interactive sans coder, avec un aperçu en direct.
@@ -36,9 +36,13 @@ Connexion avec un jeton GitHub (autorisations *Contents* et *Actions* en lecture
 
 Une fiche est un fichier `Nom.fiche.json` dans la branche d’une matière (l’éditeur les crée pour vous). L’élève répond, clique sur **Vérifier mes réponses**, voit ses corrections et peut **refaire ses erreurs**. Ses réponses sont gardées sur l’appareil s’il revient plus tard. Types de questions : texte à trous, choix multiple, vrai ou faux, cliquer sur les mots, associer, remettre en ordre, disposition rectangulaire, réponse libre. Le format est décrit en tête de `commun/fiche.js`.
 
-## Les résultats des élèves
+## Le mot de passe et les résultats des élèves
 
-Le premier quiz ou la première fiche demande à l’élève le **code de la classe**, puis son prénom dans la liste (rien d’autre). Le score de chaque quiz et fiche est ensuite envoyé au serveur de la classe et apparaît dans le tableau de bord. Sans connexion, le résultat est gardé et renvoyé plus tard.
+À l'ouverture du site, l'élève doit écrire le **mot de passe de la classe** (le code affiché dans l'onglet *Élèves*). S'il coche **« Se souvenir sur cet appareil »**, le navigateur le garde et il n'aura plus à l'écrire ; sans la case, il est redemandé à la prochaine visite. La vérification se fait auprès du serveur de la classe. Le même mot de passe est aussi demandé pour choisir son prénom avant d'envoyer un résultat.
+
+Le score de chaque quiz et fiche est envoyé au serveur de la classe et apparaît dans le tableau de bord. Sans connexion, le résultat est gardé et renvoyé plus tard.
+
+> Le site est statique (GitHub Pages) : ce mot de passe cache le site et empêche l'accès normal, mais il ne chiffre pas les fichiers. Une personne qui connaîtrait l'adresse directe d'un PDF pourrait encore l'ouvrir. Pour un vrai contrôle d'accès, il faudrait servir les fichiers par le serveur de la classe.
 
 Le serveur de la classe est sur o2switch : `https://api.classemadameedith.net` (PHP + MySQL, base `rewo5703_pratique`). Son code est dans `api/`. Le fichier `api/config.php` (identifiants de la base) n’est **pas** dans GitHub : il existe seulement sur le serveur (modèle : `api/config.exemple.php`). Pour mettre l’API à jour, copiez les fichiers de `api/` dans le dossier `api.classemadameedith.net` du gestionnaire de fichiers cPanel ; les tables se créent ou se mettent à jour toutes seules à la connexion de l’enseignante (`installer.php`).
 
@@ -79,7 +83,7 @@ Pour relancer le site à la main : onglet **Actions › Site de la classe › Ru
 - `.github/workflows/site.yml` : l’action qui reconstruit et publie le site.
 - `.github/scripts/assembler.py` : le script qui va chercher les fichiers des branches et crée `contenu.json`, la liste lue par la page d’accueil et par les quiz. Il saute les fichiers masqués et ceux dont la date de publication n’est pas arrivée.
 - `masques.json` : fichiers et dossiers masqués, publications programmées (géré par l’espace enseignant).
-- `fiche.html` et `commun/` : la page des fiches interactives, leur moteur et le suivi des résultats.
+- `fiche.html` et `commun/` : la page des fiches interactives, leur moteur, le mot de passe d’entrée (`commun/acces.js`) et le suivi des résultats.
 - `admin/` : l’espace enseignant. `api/` : le serveur de la classe (o2switch).
 
 Pour tester l’assembleur avec des branches locales : `PREFIXE_REF= python .github/scripts/assembler.py`, puis servir le dossier `_site`.
