@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz des homophones</title>
+<meta name="claude:search" content="Quiz interactif de français sur les homophones (a/à, on/ont, son/sont, ces/ses, c'est/s'est, etc.). L'élève complète des phrases à trous en choisissant le bon homophone, reçoit le truc de remplacement après chaque réponse, puis voit son score et peut reprendre ses erreurs. Grandes cartes colorées corail, sarcelle, violet et ambre, comme des affiches de classe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: chaleureux et clair, pour des élèves du primaire.
+   IDEA: les affiches de classe d'homophones qui deviennent un jeu.
+   PICTURE: la phrase à trou géante, au centre, avec ses boutons-réponses colorés.
+   COLOUR/TYPE: crème, corail, sarcelle, violet, ambre ; Fredoka pour les titres, Andika pour lire.
+   LAYOUT: une colonne centrée ; écran départ → question → résultat. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#FFF8EC,#1B1A22);--card:light-dark(#fff,#262532);--ink:light-dark(#2B2B33,#F3EEE6);--soft:light-dark(#7A7166,#B5AC9F);--line:light-dark(#E9E0D0,#3A3846);
+ --c0:light-dark(#D9483B,#F07A6C);--c1:light-dark(#13838A,#3FC0C6);--c2:light-dark(#6C4FC0,#A58CF0);--c3:light-dark(#B9770A,#E8AE3C);
+ --t0:light-dark(#FDE8E4,#3D2522);--t1:light-dark(#DDF3F2,#173638);--t2:light-dark(#ECE7FA,#2C2647);--t3:light-dark(#FCF0D6,#3A2E15);
+ --ok:light-dark(#13838A,#3FC0C6);--ko:light-dark(#D9483B,#F07A6C)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 Andika,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.f{font-family:Fredoka,system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--c2);outline-offset:3px}
+.wrap{max-width:900px;margin:0 auto;padding:clamp(18px,4vw,40px) max(4vw,14px) 48px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.logo{font-family:Fredoka,system-ui,sans-serif;font-weight:700;font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0}
+.logo span:nth-child(1){color:var(--c0)}.logo span:nth-child(2){color:var(--c1)}.logo span:nth-child(3){color:var(--c2)}
+.stat{font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:17px;color:var(--soft);display:flex;gap:14px}
+.stat b{color:var(--ink)}
+</style>
+<header class="top">
+  <h1 class="logo"><span>Quiz</span> <span>des</span> <span>homophones</span></h1>
+  <div class="stat hide" id="stat"><span>Question <b id="qn">1</b>/<b id="qt">15</b></span><span>Points <b id="pts">0</b></span></div>
+</header>
+
+<style>
+.panel{background:var(--card);border:2.5px solid var(--line);border-radius:26px;padding:clamp(18px,3.5vw,32px)}
+.lead{font-size:20px;margin:0 0 18px}
+.lab{font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:17px;margin:18px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:transparent;border-radius:999px;padding:8px 14px;min-height:44px;font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:16px}
+.chip[aria-pressed=true]{background:var(--t1);border-color:var(--c1);color:var(--c1)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.go{margin-top:24px;background:var(--c0);color:#fff;border:0;border-radius:18px;padding:14px 30px;min-height:56px;font-family:Fredoka,system-ui,sans-serif;font-weight:700;font-size:24px;box-shadow:0 5px 0 light-dark(#A8352B,#9a3a30)}
+.go:active{transform:translateY(3px);box-shadow:0 2px 0 light-dark(#A8352B,#9a3a30)}
+.ghost{background:transparent;border:2px solid var(--line);border-radius:14px;padding:8px 14px;min-height:44px;font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:15px;color:var(--soft)}
+.hint{color:var(--soft);font-size:15px;margin-top:14px}
+</style>
+<section class="panel" id="start">
+  <p class="lead">Lis la phrase et choisis le bon mot pour remplir le trou. Après chaque réponse, tu verras le <b>truc</b> pour ne plus te tromper !</p>
+  <div class="lab">Combien de questions ?</div>
+  <div class="chips" id="nbs"></div>
+  <div class="lab">Quels homophones ?</div>
+  <div class="row" style="margin-bottom:10px"><button class="ghost" id="all">Tout choisir</button><button class="ghost" id="none">Tout enlever</button></div>
+  <div class="chips" id="fams"></div>
+  <button class="go" id="play">Jouer !</button>
+  <p class="hint">Astuce clavier : touches 1 à 4 pour répondre, Entrée pour continuer.</p>
+</section>
+
+<style>
+.qcard{background:var(--card);border:3px solid var(--qc,var(--c1));border-radius:28px;overflow:hidden}
+.bar{height:10px;background:var(--line)}.bar i{display:block;height:100%;background:var(--c1);width:0;transition:width .3s}
+.fam{font-family:Fredoka,system-ui,sans-serif;font-weight:600;font-size:15px;color:var(--qc);background:var(--qt);padding:8px 20px}
+.sent{font-size:clamp(28px,5vw,44px);line-height:1.35;text-align:center;padding:clamp(28px,6vw,56px) clamp(14px,4vw,40px) clamp(22px,4vw,36px);text-wrap:balance}
+.blank{display:inline-block;min-width:3.2em;border-bottom:4px solid var(--qc);color:var(--qc);font-weight:700;text-align:center;padding:0 .1em}
+.blank.ok{background:var(--t1);color:var(--ok);border-color:var(--ok);border-radius:8px 8px 0 0}
+.blank.ko{background:var(--t0);color:var(--ko);border-color:var(--ko);border-radius:8px 8px 0 0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:12px;padding:0 clamp(14px,4vw,40px) clamp(18px,3vw,30px)}
+.opt{position:relative;border:3px solid var(--oc);background:var(--ot);color:var(--oc);border-radius:20px;min-height:76px;font-family:Fredoka,system-ui,sans-serif;font-weight:700;font-size:clamp(26px,4vw,34px);transition:transform .1s}
+.opt:hover:not(:disabled){transform:translateY(-2px)}
+.opt small{position:absolute;top:6px;left:12px;font-size:13px;font-weight:600;opacity:.6}
+.opt:disabled{cursor:default;opacity:.35}
+.opt.right{opacity:1;background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{opacity:1;background:var(--ko);border-color:var(--ko);color:#fff}
+.fb{margin:0 clamp(14px,4vw,40px) clamp(18px,3vw,30px);border-radius:20px;padding:16px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.fb.ok{background:var(--t1)}.fb.ko{background:var(--t0)}
+.fb .msg{flex:1 1 260px}
+.fb .msg b{font-family:Fredoka,system-ui,sans-serif;font-size:22px;display:block}
+.fb.ok .msg b{color:var(--ok)}.fb.ko .msg b{color:var(--ko)}
+.next{background:var(--ink);color:var(--bg);border:0;border-radius:16px;padding:12px 24px;min-height:52px;font-family:Fredoka,system-ui,sans-serif;font-weight:700;font-size:20px}
+</style>
+<section id="game" class="hide">
+  <div class="qcard" id="qcard">
+    <div class="bar"><i id="bar"></i></div>
+    <div class="fam" id="famlab"></div>
+    <div class="sent" id="sent" aria-live="polite"></div>
+    <div class="opts" id="opts"></div>
+    <div class="fb hide" id="fb"><div class="msg" id="msg"></div><button class="next" id="next">Suivante →</button></div>
+  </div>
+  <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="ghost" id="quit">Arrêter la partie</button></div>
+</section>
+
+<style>
+.res{text-align:center}
+.big{font-family:Fredoka,system-ui,sans-serif;font-weight:700;font-size:clamp(64px,12vw,110px);line-height:1;color:var(--c1);margin:6px 0}
+.stars{font-size:44px;letter-spacing:6px;color:var(--c3)}
+.res h2{font-size:30px;margin:6px 0 4px}
+.errs{text-align:left;margin-top:24px}
+.err{border-top:2px dotted var(--line);padding:12px 2px;font-size:20px}
+.err .ans{color:var(--ok);font-weight:700;background:var(--t1);border-radius:6px;padding:0 .2em}
+.err .why{display:block;color:var(--soft);font-size:16px}
+.err .was{color:var(--ko);text-decoration:line-through}
+</style>
+<section class="panel res hide" id="end">
+  <div class="stars" id="stars"></div>
+  <div class="big" id="score"></div>
+  <h2 id="bravo"></h2>
+  <p id="best" class="hint"></p>
+  <div class="row" style="justify-content:center;margin-top:10px">
+    <button class="go" id="again">Rejouer</button>
+    <button class="go hide" id="redo" style="background:var(--c2);box-shadow:0 5px 0 light-dark(#4F3896,#6b55b0)">Reprendre mes erreurs</button>
+  </div>
+  <div class="errs" id="errs"></div>
+  <div class="row" style="justify-content:center;margin-top:18px"><button class="ghost" id="menu">Changer les homophones</button></div>
+</section>
+
+</div>
+<script>
+{
+// [id, titre, choix]
+const FAM=[
+ ["a","a · à",["a","à"]],["on","on · ont",["on","ont"]],["son","son · sont",["son","sont"]],
+ ["ce","ce · se",["ce","se"]],["ces","ces · ses",["ces","ses"]],["cest","c'est · s'est · sait · sais",["c'est","s'est","sait","sais"]],
+ ["mais","mais · mes · met · mets",["mais","mes","met","mets"]],["ou","ou · où",["ou","où"]],["ca","ça · sa",["ça","sa"]],
+ ["dans","dans · dent",["dans","dent"]],["peu","peu · peut · peux",["peu","peut","peux"]],["cet","cet · cette · sept",["cet","cette","sept"]],
+ ["la","la · là · l'a · l'as",["la","là","l'a","l'as"]],["mon","mon · m'ont · mont",["mon","m'ont","mont"]],["ma","ma · m'a · m'as",["ma","m'a","m'as"]],
+ ["ta","ta · t'a · tas",["ta","t'a","tas"]],["sur","sur · sûr",["sur","sûr"]],["pres","près · prêt",["près","prêt"]],
+ ["sans","sans · sang · cent",["sans","sang","cent"]],["sens","sens · sent · s'en",["sens","sent","s'en"]],
+ ["er","-er · -é · -ez",["-er","-é","-ez"]],["verre","verre · ver · vert · vers",["verre","ver","vert","vers"]]
+];
+// famille | phrase (___ = trou) | bonne réponse | truc
+const Q=`a|Mon chien ___ peur du tonnerre.|a|Mon chien avait peur ✔ → verbe avoir
+a|Nous allons ___ la bibliothèque.|à|« Nous allons avait la bibliothèque » ✘ → préposition à
+a|Elle ___ mangé toute sa collation.|a|Elle avait mangé ✔ → verbe avoir
+a|Je joue ___ cache-cache avec Léo.|à|« Je joue avait cache-cache » ✘ → préposition à
+on|Ce soir, ___ regarde un film.|on|Ce soir, il regarde un film ✔ → pronom on
+on|Les oiseaux ___ construit un nid.|ont|Les oiseaux avaient construit ✔ → verbe avoir
+on|Mes voisins ___ un grand jardin.|ont|Mes voisins avaient un jardin ✔ → verbe avoir
+on|Est-ce qu'___ peut sortir jouer ?|on|Est-ce qu'il peut sortir ✔ → pronom on
+son|Les biscuits ___ encore chauds.|sont|Les biscuits étaient chauds ✔ → verbe être
+son|Léo a oublié ___ dîner à la maison.|son|Léo a oublié mon dîner ✔ → déterminant possessif
+son|Mes bottes ___ pleines de neige.|sont|Mes bottes étaient pleines ✔ → verbe être
+ce|Le lapin ___ cache dans l'herbe.|se|Je me cache → il se cache ✔ → pronom devant un verbe
+ce|J'adore ___ jeu de cartes.|ce|J'adore ce jeu-là ✔ → déterminant démonstratif
+ce|Les enfants ___ lavent les mains.|se|Je me lave → ils se lavent ✔ → pronom devant un verbe
+ces|Julie a mis ___ bottes rouges.|ses|Julie a mis mes bottes ✔ → déterminant possessif
+ces|Regarde ___ belles étoiles !|ces|Regarde ces étoiles-là ✔ → déterminant démonstratif
+ces|Le chat lèche ___ pattes.|ses|Le chat lèche tes pattes ✔ → déterminant possessif
+cest|Mon frère ___ fait mal au genou.|s'est|Mon frère s'était fait mal ✔ → se + être
+cest|Je crois que ___ ton tour.|c'est|Je crois que cela est ton tour ✔ → ce + être
+cest|Est-ce que tu ___ lire l'heure ?|sais|Tu savais lire ✔ → verbe savoir avec tu
+cest|Mia ___ toutes ses tables de multiplication.|sait|Mia savait ses tables ✔ → verbe savoir avec elle
+cest|La neige ___ mise à tomber.|s'est|La neige s'était mise à tomber ✔ → se + être
+mais|J'ai fini ___ devoirs.|mes|J'ai fini tes devoirs ✔ → déterminant possessif
+mais|Je suis fatigué, ___ je veux jouer.|mais|Je suis fatigué, cependant je veux jouer ✔ → conjonction
+mais|Papa ___ du sel dans la soupe.|met|Papa mettait du sel ✔ → verbe mettre avec il
+mais|Je ___ mes mitaines.|mets|Je mettais mes mitaines ✔ → verbe mettre avec je
+ou|Sais-tu ___ est ma gomme à effacer ?|où|À quel endroit est ma gomme ? ✔ → un lieu
+ou|Veux-tu une pomme ___ une poire ?|ou|Une pomme ou bien une poire ✔ → un choix
+ou|Voici le parc ___ on a pique-niqué.|où|Le parc, à cet endroit ✔ → un lieu
+ou|Le jour ___ il a neigé, l'école était fermée.|où|Le jour, à ce moment ✔ → un moment
+ca|Lucas a fini ___ lecture.|sa|Lucas a fini ma lecture ✔ → déterminant possessif
+ca|Est-ce que ___ fait mal ?|ça|Est-ce que cela fait mal ? ✔ → pronom
+ca|Ma tante a perdu ___ clé.|sa|Ma tante a perdu ta clé ✔ → déterminant possessif
+dans|Le poisson nage ___ l'aquarium.|dans|À l'intérieur de l'aquarium ✔ → préposition
+dans|Le dentiste soigne ma ___.|dent|Une dent, dans la bouche ✔ → nom commun
+dans|J'ai mis mon dessin ___ mon sac.|dans|À l'intérieur de mon sac ✔ → préposition
+peu|Tu ___ venir chez moi samedi.|peux|Tu pouvais venir ✔ → verbe pouvoir avec tu
+peu|Il reste un ___ de lait.|peu|Il ne reste pas beaucoup de lait ✔ → adverbe
+peu|Le chat ___ sauter très haut.|peut|Le chat pouvait sauter ✔ → verbe pouvoir avec il
+cet|J'ai lu ___ histoire trois fois.|cette|Cette histoire-là ✔ → nom féminin
+cet|Regarde ___ avion dans le ciel !|cet|Cet avion-là ✔ → nom masculin qui commence par une voyelle
+cet|Il y a ___ couleurs dans l'arc-en-ciel.|sept|7 couleurs ✔ → déterminant numéral
+la|Ton manteau est ___, sur la chaise.|là|Ton manteau est ici ✔ → adverbe
+la|Je mets ___ nappe sur la table.|la|Je mets une nappe ✔ → déterminant
+la|Mon dessin ? Le prof ___ affiché au mur.|l'a|Le prof l'avait affiché ✔ → le + avoir
+la|Ton chandail ? Tu ___ oublié à l'école.|l'as|Tu l'avais oublié ✔ → le + avoir avec tu
+mon|Mes grands-parents ___ offert un livre.|m'ont|Ils m'avaient offert un livre ✔ → me + avoir
+mon|J'ai rangé ___ vélo dans le garage.|mon|J'ai rangé ton vélo ✔ → déterminant possessif
+mon|On voit de la neige au sommet du ___.|mont|Au sommet de la montagne ✔ → nom commun
+ma|Mon ami ___ prêté sa règle.|m'a|Mon ami m'avait prêté sa règle ✔ → me + avoir
+ma|Tu ___ beaucoup aidé !|m'as|Tu m'avais aidé ✔ → me + avoir avec tu
+ma|J'ai invité ___ cousine à jouer.|ma|J'ai invité ta cousine ✔ → déterminant possessif
+ta|Qui ___ donné ce beau collier ?|t'a|Qui t'avait donné ce collier ? ✔ → te + avoir
+ta|N'oublie pas ___ tuque !|ta|N'oublie pas ma tuque ✔ → déterminant possessif
+ta|Il y a un gros ___ de neige devant la porte.|tas|Une grosse pile de neige ✔ → nom commun
+sur|Mon livre est ___ le bureau.|sur|Au-dessus du bureau ✔ → préposition
+sur|Es-tu ___ d'avoir fermé la porte ?|sûr|Es-tu certain ? ✔ → adjectif
+sur|L'oiseau est perché ___ une branche.|sur|Au-dessus d'une branche ✔ → préposition
+pres|Le dépanneur est tout ___ d'ici.|près|Tout proche d'ici ✔ → adverbe
+pres|Mon sac est ___ pour demain.|prêt|Mon sac est préparé ✔ → adjectif
+pres|Assieds-toi ___ de moi.|près|Proche de moi ✔ → adverbe
+sans|Je suis sorti ___ mes mitaines.|sans|Le contraire de « avec » ✔ → préposition
+sans|Il y a ___ pages dans ce livre.|cent|100 pages ✔ → déterminant numéral
+sans|L'infirmière fait une prise de ___.|sang|Le liquide rouge ✔ → nom commun
+sens|Ce bouquet ___ très bon.|sent|Ce bouquet sentait bon ✔ → verbe sentir avec il
+sens|Je ___ que je vais gagner !|sens|Je sentais ✔ → verbe sentir avec je
+sens|Le renard ___ va en courant.|s'en|Je m'en vais → il s'en va ✔ → se + en
+er|Nous allons jou___ dehors.|-er|Nous allons vendre ✔ → verbe à l'infinitif
+er|J'ai trouv___ un trésor.|-é|J'ai vendu ✔ → participe passé
+er|Vous chant___ très bien !|-ez|Avec vous ✔ → verbe conjugué avec vous
+er|Il faut cherch___ la clé.|-er|Il faut mordre ✔ → verbe à l'infinitif
+verre|Le sapin est ___ toute l'année.|vert|Une couleur ✔ → adjectif
+verre|Attention, ce ___ est fragile !|verre|Un verre pour boire ✔ → nom commun
+verre|Le ___ de terre sort après la pluie.|ver|Un ver de terre ✔ → nom commun
+verre|Le chien court ___ son maître.|vers|En direction de son maître ✔ → préposition`.split("\n").map(l=>{const[f,p,r,t]=l.split("|");return{f,p,r,t}});
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const nbsp=s=>s.replace(/ ([!?:;])/g," $1");
+const famOf=id=>FAM.find(f=>f[0]===id);
+const fill=(r)=>r.replace(/^-/,"");
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{const v=localStorage.getItem("homo-"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("homo-"+k,JSON.stringify(v))}catch(e){}}};
+
+let nb=store.get("nb",15), sel=new Set(store.get("sel",FAM.map(f=>f[0])));
+let list=[],i=0,pts=0,errs=[],done=false;
+
+const NBS=[[10,"10"],[15,"15"],[20,"20"],[0,"Toutes"]];
+function drawSetup(){
+  $("nbs").innerHTML=NBS.map(([v,l])=>`<button class="chip" data-nb="${v}" aria-pressed="${v===nb}">${l}</button>`).join("");
+  $("fams").innerHTML=FAM.map(f=>`<button class="chip" data-f="${f[0]}" aria-pressed="${sel.has(f[0])}">${esc(f[1])}</button>`).join("");
+  $("play").disabled=!sel.size;$("play").style.opacity=sel.size?1:.4;
+}
+$("nbs").onclick=e=>{const b=e.target.closest("[data-nb]");if(!b)return;nb=+b.dataset.nb;store.set("nb",nb);drawSetup()};
+$("fams").onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;const f=b.dataset.f;sel.has(f)?sel.delete(f):sel.add(f);store.set("sel",[...sel]);drawSetup()};
+$("all").onclick=()=>{sel=new Set(FAM.map(f=>f[0]));store.set("sel",[...sel]);drawSetup()};
+$("none").onclick=()=>{sel.clear();store.set("sel",[]);drawSetup()};
+
+function show(id){for(const s of["start","game","end"])$(s).classList.toggle("hide",s!==id);$("stat").classList.toggle("hide",id!=="game")}
+function start(qs){list=qs;i=0;pts=0;errs=[];$("qt").textContent=list.length;show("game");ask()}
+$("play").onclick=()=>{if(!sel.size)return;const pool=shuffle(Q.filter(q=>sel.has(q.f)));start(nb?pool.slice(0,nb):pool)};
+
+function ask(){
+  done=false;const q=list[i],f=famOf(q.f),k=FAM.indexOf(f)%4;
+  const card=$("qcard");card.style.setProperty("--qc",`var(--c${k})`);card.style.setProperty("--qt",`var(--t${k})`);
+  $("qn").textContent=i+1;$("pts").textContent=pts;$("bar").style.width=(i/list.length*100)+"%";
+  $("famlab").textContent=f[1];
+  const [a,b]=nbsp(q.p).split("___");
+  $("sent").innerHTML=`${esc(a)}<span class="blank" id="blank">${q.r.startsWith("-")?"…":" "}</span>${esc(b)}`;
+  $("opts").innerHTML=f[2].map((o,n)=>`<button class="opt" data-o="${esc(o)}" style="--oc:var(--c${n%4});--ot:var(--t${n%4})"><small>${n+1}</small>${esc(o)}</button>`).join("");
+  $("fb").className="fb hide";
+}
+function answer(o){
+  if(done)return;done=true;const q=list[i],good=o===q.r;
+  if(good)pts++;else errs.push({q,o});
+  $("pts").textContent=pts;
+  for(const b of $("opts").children){b.disabled=true;if(b.dataset.o===q.r)b.classList.add("right");else if(b.dataset.o===o)b.classList.add("wrong")}
+  const bl=$("blank");bl.textContent=fill(q.r);bl.className="blank "+(good?"ok":"ko");
+  $("msg").innerHTML=`<b>${good?"Bravo !":"Oups ! C'était « "+esc(q.r)+" »"}</b>Truc : ${esc(nbsp(q.t))}`;
+  $("fb").className="fb "+(good?"ok":"ko");
+  $("next").textContent=i+1<list.length?"Suivante →":"Voir mon score";$("next").focus();
+}
+$("opts").onclick=e=>{const b=e.target.closest(".opt");if(b)answer(b.dataset.o)};
+$("next").onclick=()=>{i++;i<list.length?ask():finish()};
+$("quit").onclick=()=>{show("start");drawSetup()};
+
+function finish(){
+  $("bar").style.width="100%";show("end");
+  const n=list.length,p=pts/n;
+  $("score").textContent=`${pts}/${n}`;
+  $("stars").textContent="★".repeat(p>=.9?3:p>=.7?2:p>=.4?1:0)+"☆".repeat(3-(p>=.9?3:p>=.7?2:p>=.4?1:0));
+  $("bravo").textContent=p===1?"Parfait ! Tu es un as des homophones !":p>=.7?"Très bien joué !":p>=.4?"Bon effort, continue !":"On se pratique encore un peu !";
+  const best=store.get("best",null);
+  if(!best||p>best.p)store.set("best",{p,s:`${pts}/${n}`});
+  $("best").textContent=best?`Ton meilleur score sur cet appareil : ${(!best||p>best.p)?`${pts}/${n} (nouveau record !)`:best.s}`:"";
+  $("redo").classList.toggle("hide",!errs.length);
+  $("errs").innerHTML=errs.length?`<div class="lab">À revoir</div>`+errs.map(({q,o})=>{const[a,b]=nbsp(q.p).split("___");
+    return `<div class="err">${esc(a)}<span class="ans"${q.r.startsWith("-")?' style="padding:0"':""}>${esc(fill(q.r))}</span>${esc(b)}<span class="why">Tu as choisi <span class="was">${esc(o)}</span> · Truc : ${esc(nbsp(q.t))}</span></div>`}).join(""):"";
+}
+$("again").onclick=()=>$("play").onclick();
+$("redo").onclick=()=>start(shuffle(errs.map(e=>e.q)));
+$("menu").onclick=()=>{show("start");drawSetup()};
+
+document.addEventListener("keydown",e=>{
+  if($("game").classList.contains("hide"))return;
+  if(!done&&/^[1-4]$/.test(e.key)){const b=$("opts").children[+e.key-1];if(b)answer(b.dataset.o)}
+  else if(done&&e.key==="Enter"&&document.activeElement!==$("next")){e.preventDefault();$("next").click()}
+});
+drawSetup();
+}
+</script>
+</body>
+</html>
