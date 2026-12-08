@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le grand défi des mesures – Système métrique</title>
+<meta name="claude:search" content="Quiz interactif de mathématiques pour l'élémentaire sur le système métrique : préfixes, masse, capacité et conversions. L'élève répond à de gros boutons de couleur façon Kahoot, clique sur un mot ou tape sa réponse, et voit une barre de progression avancer. Un bilan par notion s'affiche à la fin, avec la possibilité de refaire seulement ses erreurs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Quiz de la séquence « Le système métrique : masse, capacité et conversions » (mathématiques), sur le modèle des quiz « La Coupe des classes de mots ».
+   Gros boutons façon Kahoot, peu de texte à la fois, barre de progression animée, lecture à voix haute.
+   Nouveau type de question « num » : l'élève tape sa réponse (conversions et problèmes). */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf8f1,#11141c);--ink:light-dark(#14213d,#eef1f8);--muted:light-dark(#4f5b70,#b5bdcc);
+--main:#00695C;--main2:light-dark(#004D43,#D8F0EC);--soft:light-dark(#D8F0EC,#232838);
+--card:light-dark(#ffffff,#1b2030);--line:light-dark(#e4dfd3,#343a4d);
+--blue:#1f6fb5;--ok:#1e8a4c;--bad:#c8241b;
+--a1:#e21b3c;--a2:#1368ce;--a3:#b07f00;--a4:#26890c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+.top{background:var(--main);color:#fff;padding:clamp(18px,3vw,32px) max(5vw,16px) 8px}
+.top h1{font-size:clamp(28px,4.5vw,44px)}
+.top p{margin:6px 0 0;opacity:.95;font-size:16px}
+.fig{position:relative;height:120px;max-width:1100px;margin:6px auto 0}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+main{max-width:860px;margin:0 auto;padding:24px max(4vw,16px) 48px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,30px);box-shadow:0 6px 0 var(--line)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;color:var(--muted);font-weight:700;font-size:15px;margin-bottom:10px}
+.pill{background:var(--soft);color:var(--main2);border-radius:99px;padding:2px 12px}
+.q{font-size:clamp(24px,3.4vw,32px);margin:4px 0 18px}
+.pic{display:flex;justify-content:center;margin:0 0 18px}
+.pic svg{width:150px;height:150px;background:var(--soft);border-radius:24px;padding:10px}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ans{display:flex;align-items:center;gap:12px;min-height:72px;border:0;border-radius:14px;padding:12px 16px;color:#fff;font:700 19px/1.25 Nunito,sans-serif;text-align:left;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.25);transition:transform .12s}
+.ans:hover:not(:disabled){transform:translateY(-2px)}
+.ans:focus-visible,.btn:focus-visible,.w:focus-visible,input:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.ans svg{flex:none;width:28px;height:28px}
+.ans:disabled{cursor:default}
+.ans.dim{opacity:.35}
+.ans.good{outline:5px solid var(--ok);outline-offset:3px}
+.sentence{display:flex;flex-wrap:wrap;gap:12px 10px;align-items:baseline;font:800 clamp(24px,3.6vw,34px)/1.2 "Baloo 2",Nunito,sans-serif;background:var(--soft);border-radius:18px;padding:22px 20px}
+.w{font:inherit;color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:14px;padding:6px 14px;cursor:pointer;box-shadow:0 4px 0 var(--line);transition:transform .12s}
+.w:hover:not(:disabled){transform:translateY(-2px);border-color:var(--main)}
+.w:disabled{cursor:default}
+.w.good,.numf input.good{border-color:var(--ok);background:light-dark(#e3f5ea,#123222);box-shadow:0 4px 0 var(--ok)}
+.w.badw,.numf input.badw{border-color:var(--bad);background:light-dark(#fde8e5,#3a1714);box-shadow:0 4px 0 var(--bad)}
+.punct{margin-left:-8px}
+.numf{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center;background:var(--soft);border-radius:18px;padding:20px}
+.numf input{font:800 30px "Baloo 2",Nunito,sans-serif;color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:14px;padding:4px 14px;width:min(220px,100%);min-height:60px;text-align:right}
+.unit{font:800 30px "Baloo 2",Nunito,sans-serif}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.fb{margin-top:18px;border-radius:14px;padding:14px 18px;font-size:17px;display:none}
+.fb.show{display:block}
+.fb.ok{background:light-dark(#e3f5ea,#123222);border:2px solid var(--ok)}
+.fb.no{background:light-dark(#fde8e5,#3a1714);border:2px solid var(--bad)}
+.fb b{font-family:"Baloo 2",sans-serif;font-size:21px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+.btn{min-height:48px;border-radius:12px;border:0;padding:10px 22px;font:800 18px "Baloo 2",sans-serif;cursor:pointer;background:var(--main);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.3)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.say{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 15px Nunito,sans-serif;cursor:pointer}
+.say svg{width:20px;height:20px}
+.say:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+label{font-weight:700}
+input[type=text]{font:16px Nunito,sans-serif;padding:10px 14px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px;width:min(320px,100%)}
+.opts{display:flex;flex-wrap:wrap;gap:10px 22px;margin:14px 0 4px}
+.opts label{display:flex;gap:8px;align-items:center;font-weight:400;min-height:44px}
+.opts input{width:22px;height:22px;accent-color:var(--main)}
+.timer{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin-bottom:14px}
+.timer i{display:block;height:100%;background:var(--blue);width:100%}
+.big{font-size:clamp(48px,9vw,84px);color:var(--main2)}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:16px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td.n{text-align:right;white-space:nowrap;font-weight:700}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin-top:4px}.bar i{display:block;height:100%;background:var(--ok)}
+.miss li{margin-bottom:10px}
+.small{font-size:14px;color:var(--muted)}
+.mover{transition:transform .8s ease}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}
+.confetti i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.9}}
+@media(prefers-reduced-motion:reduce){.mover,.ans,.w{transition:none}.confetti{display:none}}
+.docs{margin-top:34px}
+.docs h2{font-size:28px}
+.docs .lead{margin:6px 0 16px;color:var(--muted)}
+.dhead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;justify-content:space-between;margin-bottom:16px}
+.dlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px;margin:0;padding:0;list-style:none}
+.doc{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 4px 0 var(--line)}
+.doc .ttl{display:flex;gap:12px;align-items:flex-start;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.doc .ico{flex:none;width:38px;height:46px}
+.doc .sub{font-size:14px;color:var(--muted);font-weight:400;margin-top:2px}
+.doc .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.doc .btn{min-height:44px;padding:8px 16px;font-size:16px;text-decoration:none;display:inline-flex;align-items:center}
+.empty{border:2px dashed var(--line);border-radius:16px;padding:18px;color:var(--muted)}
+dialog.viewer{width:min(1100px,96vw);height:min(92vh,1000px);padding:0;border:0;border-radius:16px;background:var(--card);color:var(--ink);overflow:hidden}
+dialog.viewer::backdrop{background:rgba(10,14,24,.6)}
+.vbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:2px solid var(--line)}
+.vbar b{overflow-wrap:anywhere}
+.vbar .btn{min-height:44px;padding:8px 14px;font-size:16px;text-decoration:none;display:inline-flex;align-items:center}
+.viewer iframe{display:block;width:100%;height:calc(100% - 66px);border:0;background:#525659}
+@media(max-width:600px){.answers{grid-template-columns:minmax(0,1fr)}.ans{min-height:58px;font-size:17px}.fig{height:96px}.pic svg{width:120px;height:120px}.numf input,.unit{font-size:26px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Le grand défi des mesures</h1>
+  <p>Quiz – Leçons 1 à 4 : préfixes, masse, capacité et conversions</p>
+  <div class="fig"><svg id="track" aria-label="Ta progression dans le quiz" role="img"></svg></div>
+</header>
+<main><div class="card" id="app" aria-live="polite"></div>
+<p class="small" style="margin-top:14px">Le système métrique : masse, capacité et conversions – mathématiques. Astuce : tu peux répondre avec les touches 1, 2, 3 ou 4, et cliquer sur « Écouter » pour entendre la question. Pour les questions à écrire, tape seulement le nombre, puis appuie sur Entrée.</p>
+<section class="docs" id="docs" aria-labelledby="dtitle" hidden>
+  <div class="dhead"><div><h2 id="dtitle">Documents à consulter</h2>
+  <p class="lead">Diaporamas, fiches et corrigés. Clique sur « Voir » pour les lire ou sur « Télécharger » pour les garder.</p></div>
+  <button class="btn alt" id="drefresh" type="button">Actualiser la liste</button></div>
+  <div id="dzone" aria-live="polite"><p class="empty">Recherche des documents…</p></div>
+</section></main>
+<dialog class="viewer" id="viewer" aria-labelledby="vtitle">
+  <div class="vbar"><b id="vtitle"></b><span style="display:flex;gap:8px;flex-wrap:wrap">
+  <a class="btn alt" id="vopen" target="_blank" rel="noopener">Nouvel onglet</a>
+  <a class="btn alt" id="vdl" download>Télécharger</a>
+  <button class="btn" id="vclose" type="button">Fermer</button></span></div>
+  <iframe id="vframe" title="Document PDF"></iframe>
+</dialog>
+<script>
+{
+/* t : "qcm" (choix), "clic" (cliquer sur un mot) ou "num" (taper le nombre ; u = unité affichée).
+   c : notion. Les réponses viennent des fiches d'activités et du corrigé des leçons 1 à 4. */
+const Q=[
+{"t":"qcm","q":"Que veut dire « centi » ?","o":["un centième","cent","un dixième","un millième"],"a":0,"e":"Centi = un centième : il faut 100 cL pour faire 1 L.","c":"P"},
+{"t":"qcm","q":"Combien de grammes dans 1 hectogramme ?","o":["10 g","100 g","1000 g","un centième de gramme"],"a":1,"e":"Hecto = 100 : 1 hg = 100 g.","c":"P"},
+{"t":"qcm","q":"Quelle unité est la plus grande ?","o":["1 dag","1 dg"],"a":0,"e":"Déca = 10 fois plus grand, comme le décathlon et ses 10 épreuves. Déci = un dixième.","c":"P"},
+{"t":"clic","q":"Clique sur la plus grande unité.","w":["mL","kL","L","cL"],"ok":[1],"e":"Kilo = 1000 : 1 kL = 1000 L. L’ordre est kL, L, cL, mL.","c":"P"},
+{"t":"qcm","q":"Range de la plus grande à la plus petite : g, mg, kg, dag","o":["kg, dag, g, mg","kg, g, dag, mg","mg, g, dag, kg","dag, kg, g, mg"],"a":0,"e":"Kevin Hésite Devant Une Décision Comme Moi : k – h – da – U – d – c – m.","c":"P"},
+{"t":"qcm","q":"Quelle mesure est bien écrite ?","o":["3 kgs","3 kg.","3 kg","3 Kg"],"a":2,"e":"Ni « s », ni point, et le k est en minuscule : 3 kg.","c":"P"},
+{"t":"qcm","q":"Quelle unité pour la masse d’un camion ?","o":["mg","g","kg","t"],"a":3,"e":"Un camion pèse plusieurs tonnes. En grammes, le nombre serait énorme.","c":"M","img":"camion"},
+{"t":"qcm","q":"La vitamine C dans un comprimé se mesure en…","o":["mg","g","kg","t"],"a":0,"e":"C’est une toute petite masse : on utilise le milligramme.","c":"M"},
+{"t":"qcm","q":"Quel objet a une masse d’environ 1 g ?","o":["un sac de farine","un trombone","une petite voiture","un élève"],"a":1,"e":"Repères : 1 g = un trombone, 1 kg = un sac de farine, 1 t = une petite voiture.","c":"M"},
+{"t":"qcm","q":"« Un chat a une masse de 4 g. » Est-ce logique ?","o":["Oui, c’est logique","Non : plutôt 4 kg","Non : plutôt 4 t","Non : plutôt 4 mg"],"a":1,"e":"4 g, c’est 4 trombones ! Un chat a une masse d’environ 4 kg.","c":"M"},
+{"t":"qcm","q":"1 t = ?","o":["100 kg","1000 g","1000 kg","10 kg"],"a":2,"e":"La tonne n’a pas de préfixe, mais 1 t = 1000 kg.","c":"M"},
+{"t":"qcm","q":"Une dose de sirop contre la toux se mesure en…","o":["mL","L"],"a":0,"e":"C’est une petite quantité : quelques millilitres.","c":"C"},
+{"t":"qcm","q":"Combien de tasses de 250 mL faut-il pour faire 1 L ?","o":["2","4","10","25"],"a":1,"e":"250, 500, 750, 1000 mL : 4 tasses = 1 L.","c":"C"},
+{"t":"qcm","q":"5 intervalles égaux entre 0 et 250 mL. Le liquide arrive au 4e trait. Combien y a-t-il ?","o":["50 mL","150 mL","200 mL","250 mL"],"a":2,"e":"250 ÷ 5 = 50 mL par trait. 4 × 50 = 200 mL.","c":"C","img":"tasse"},
+{"t":"qcm","q":"« Une canette contient 355 L. » Est-ce logique ?","o":["Oui, c’est logique","Non : plutôt 355 mL","Non : plutôt 355 kL","Non : plutôt 355 kg"],"a":1,"e":"355 L remplirait une baignoire et plus ! Une canette contient 355 mL.","c":"C"},
+{"t":"qcm","q":"Une cuillère à thé contient environ…","o":["5 mL","15 mL","250 mL","1 L"],"a":0,"e":"Repères : 5 mL = une cuillère à thé, 15 mL = une cuillère à soupe, 250 mL = une tasse.","c":"C"},
+{"t":"num","q":"5 kg = ? g","a":"5000","u":"g","e":"Vers une unité plus petite, le nombre grossit : 5 × 1000 = 5000 g.","c":"V"},
+{"t":"num","q":"8000 g = ? kg","a":"8","u":"kg","e":"Vers une unité plus grande, le nombre rapetisse : 8000 ÷ 1000 = 8 kg.","c":"V"},
+{"t":"num","q":"3 L = ? mL","a":"3000","u":"mL","e":"1 L = 1000 mL, donc 3 L = 3000 mL.","c":"V"},
+{"t":"num","q":"70 cL = ? mL","a":"700","u":"mL","e":"1 cL = 10 mL, donc 70 × 10 = 700 mL.","c":"V"},
+{"t":"qcm","q":"750 mL = ? cL","o":["7,5 cL","75 cL","750 cL","7500 cL"],"a":1,"e":"Le centilitre est plus grand : le nombre rapetisse. 750 ÷ 10 = 75 cL.","c":"V"},
+{"t":"qcm","q":"Compare : 2 kg ___ 1999 g","o":["<",">","="],"a":1,"e":"Je convertis d’abord : 2 kg = 2000 g, et 2000 g > 1999 g.","c":"V"},
+{"t":"qcm","q":"Compare : 2 L ___ 2500 mL","o":["<",">","="],"a":0,"e":"2 L = 2000 mL, et 2000 mL < 2500 mL.","c":"V"},
+{"t":"qcm","q":"Zoé écrit : 4 kg = 400 g. Quelle est son erreur ?","o":["Elle a oublié un 0 : 4000 g","Elle devait diviser : 0,4 g","Elle est allée dans le bon sens, c’est juste","Il fallait écrire 40 g"],"a":0,"e":"Du kilo au gramme, il y a 3 marches : × 1000. 4 kg = 4000 g.","c":"V"},
+{"t":"qcm","q":"Peut-on écrire 2 kg = 2000 mL ?","o":["Oui, toujours","Non : on ne passe pas d’une masse à une capacité","Oui, mais seulement pour le sable","Non : il faudrait écrire 200 mL"],"a":1,"e":"Le kg mesure une masse et le mL une capacité. Seule exception : pour l’eau, 1 L ≈ 1 kg.","c":"V"},
+{"t":"num","q":"Léa a 2 kg de sucre. Sa recette en demande 500 g. Combien de grammes lui reste-t-il ?","a":"1500","u":"g","e":"2 kg = 2000 g. 2000 g − 500 g = 1500 g.","c":"R","img":"sucre"},
+{"t":"num","q":"Une bouteille de 2 L remplit combien de verres de 250 mL ?","a":"8","u":"verres","e":"2 L = 2000 mL. 2000 ÷ 250 = 8 verres.","c":"R"},
+{"t":"num","q":"Un aquarium contient 45 L. Combien de pichets de 1500 mL faut-il pour le remplir ?","a":"30","u":"pichets","e":"45 L = 45 000 mL. 45 000 ÷ 1500 = 30 pichets.","c":"R"},
+{"t":"qcm","q":"Défi : une famille boit 750 mL de lait par jour. Un sac de lait contient 4 L. Combien de jours complets dure-t-il ?","o":["5 jours, il reste 250 mL","5 jours, il ne reste rien","6 jours","4 jours, il reste 1000 mL"],"a":0,"e":"4 L = 4000 mL. 750 × 5 = 3750 mL, et 4000 − 3750 = 250 mL : pas assez pour un 6e jour.","c":"R"}
+];
+const NAMES={"P":"Les préfixes","M":"La masse","C":"La capacité","V":"Convertir et comparer","R":"Problèmes en contexte"};
+const PICS={
+"tasse":"<svg class=\"pic\" viewBox=\"0 0 150 150\" width=\"150\" height=\"150\" aria-label=\"une tasse graduée de 0 à 250 mL avec 5 intervalles ; le liquide arrive au 4e trait\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M104 50 h12 a14 14 0 0 1 0 50 h-12\" fill=\"none\" stroke=\"#9AA5B1\" stroke-width=\"7\"/><rect x=\"46\" y=\"48\" width=\"58\" height=\"88\" fill=\"#7CC4F2\"/><rect x=\"46\" y=\"20\" width=\"58\" height=\"116\" rx=\"4\" fill=\"none\" stroke=\"#9AA5B1\" stroke-width=\"4\"/><g stroke=\"#14213D\" stroke-width=\"3\"><line x1=\"46\" y1=\"114\" x2=\"62\" y2=\"114\"/><line x1=\"46\" y1=\"92\" x2=\"62\" y2=\"92\"/><line x1=\"46\" y1=\"70\" x2=\"62\" y2=\"70\"/><line x1=\"46\" y1=\"48\" x2=\"62\" y2=\"48\"/><line x1=\"46\" y1=\"26\" x2=\"62\" y2=\"26\"/></g><text x=\"40\" y=\"30\" text-anchor=\"end\" font-family=\"Nunito,sans-serif\" font-weight=\"700\" font-size=\"13\" fill=\"#14213D\">250</text><text x=\"40\" y=\"140\" text-anchor=\"end\" font-family=\"Nunito,sans-serif\" font-weight=\"700\" font-size=\"13\" fill=\"#14213D\">0</text></svg>",
+"camion":"<svg class=\"pic\" viewBox=\"0 0 150 150\" width=\"150\" height=\"150\" aria-label=\"un camion\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"10\" y=\"50\" width=\"86\" height=\"56\" rx=\"4\" fill=\"#3B8FD9\"/><path d=\"M98 66 h26 l16 20 v20 h-42 z\" fill=\"#D64532\"/><rect x=\"106\" y=\"72\" width=\"16\" height=\"14\" rx=\"2\" fill=\"#9CCBF2\"/><circle cx=\"36\" cy=\"110\" r=\"13\" fill=\"#14213D\"/><circle cx=\"36\" cy=\"110\" r=\"5\" fill=\"#9AA5B1\"/><circle cx=\"118\" cy=\"110\" r=\"13\" fill=\"#14213D\"/><circle cx=\"118\" cy=\"110\" r=\"5\" fill=\"#9AA5B1\"/></svg>",
+"sucre":"<svg class=\"pic\" viewBox=\"0 0 150 150\" width=\"150\" height=\"150\" aria-label=\"un sac de sucre de 2 kg\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M38 30 l8 -10 h58 l8 10 v100 a6 6 0 0 1 -6 6 h-62 a6 6 0 0 1 -6 -6 z\" fill=\"#F4F1EA\" stroke=\"#9AA5B1\" stroke-width=\"3\"/><rect x=\"38\" y=\"58\" width=\"74\" height=\"40\" fill=\"#3B8FD9\"/><text x=\"75\" y=\"86\" text-anchor=\"middle\" font-family=\"Baloo 2,Nunito,sans-serif\" font-weight=\"800\" font-size=\"24\" fill=\"#fff\">2 kg</text><text x=\"75\" y=\"120\" text-anchor=\"middle\" font-family=\"Nunito,sans-serif\" font-weight=\"700\" font-size=\"14\" fill=\"#14213D\">SUCRE</text></svg>"
+};
+const STOPS=[["Départ","Départ"],["La masse","Masse"],["La capacité","Capacité"],["Arrivée","Fin"]];
+const TXT={"start":"Prêt pour le grand défi ?","go":"Monter sur la balance","goal":"relevé le grand défi des mesures","theme":"les préfixes, la masse, la capacité et les conversions"};
+const ICON='<rect x="20" y="8" width="4" height="30" fill="#fff"/><rect x="10" y="38" width="24" height="5" rx="2" fill="#fff"/><rect x="2" y="7" width="40" height="4" rx="2" fill="#fff"/><path d="M6 11 L1 24 M6 11 L11 24 M38 11 L33 24 M38 11 L43 24" stroke="#fff" stroke-width="2"/><path d="M0 24 h12 a6 5 0 0 1 -12 0z M32 24 h12 a6 5 0 0 1 -12 0z" fill="#fff"/>';
+const COL=["var(--a1)","var(--a2)","var(--a3)","var(--a4)"];
+const SH=['<polygon points="14,3 26,25 2,25" fill="#fff"/>','<polygon points="14,2 26,14 14,26 2,14" fill="#fff"/>','<circle cx="14" cy="14" r="12" fill="#fff"/>','<rect x="3" y="3" width="22" height="22" rx="2" fill="#fff"/>'];
+const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const app=document.getElementById('app'),svg=document.getElementById('track');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let st={name:'',order:[],i:0,score:0,res:[],shuffle:false,chrono:false,locked:false,t:null};
+try{st.name=localStorage.getItem('quizNom')||''}catch(e){}
+
+/* ---------- réponses tapées : on accepte 5000, 5 000 ou 0,5 / 0.5 ---------- */
+function nombre(s){const t=String(s).replace(/[\s  ]/g,'').replace(',','.');return /^-?\d+(\.\d+)?$/.test(t)?Number(t):NaN}
+const joli=n=>String(n).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+
+/* ---------- lecture à voix haute ---------- */
+let voix=null;
+function choisirVoix(){try{const v=speechSynthesis.getVoices();voix=v.find(x=>/fr[-_]CA/i.test(x.lang))||v.find(x=>/^fr/i.test(x.lang))||null}catch(e){}}
+if('speechSynthesis' in window){choisirVoix();speechSynthesis.onvoiceschanged=choisirVoix}
+function dire(t){if(!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=voix?voix.lang:'fr-CA';if(voix)u.voice=voix;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+function texteQuestion(q){
+  if(q.t==='clic')return q.q+' '+q.w.join(', ');
+  if(q.t==='num')return q.q.replace('?','combien')+' Écris le nombre.';
+  return q.q+' '+q.o.map((o,k)=>'Réponse '+(k+1)+' : '+o+'.').join(' ');
+}
+
+/* ---------- la piste de progression ---------- */
+function drawTrack(){
+  const W=svg.clientWidth,H=svg.clientHeight; if(!W)return;
+  const y=H*0.62,x0=28,x1=W-28,small=W<560;
+  const p=st.order.length?st.i/st.order.length:0, done=app.dataset.v==='end'?1:p;
+  let s=`<line x1="${x0}" y1="${y}" x2="${x1}" y2="${y}" stroke="rgba(255,255,255,.35)" stroke-width="8" stroke-linecap="round"/>`;
+  s+=`<line x1="${x0}" y1="${y}" x2="${x0+(x1-x0)*done}" y2="${y}" stroke="#fff" stroke-width="8" stroke-linecap="round"/>`;
+  for(let k=0;k<=30;k++){const x=x0+(x1-x0)*k/30;s+=`<line x1="${x}" y1="${y-7}" x2="${x}" y2="${y+7}" stroke="rgba(255,255,255,.35)" stroke-width="2"/>`}
+  STOPS.forEach((n,k)=>{const x=x0+(x1-x0)*k/3,reached=done>=k/3-0.001;
+    s+=`<circle cx="${x}" cy="${y}" r="11" style="fill:${reached?'#fff':'var(--main)'}" stroke="#fff" stroke-width="3"/>`;
+    s+=`<text x="${k==0?x-12:k==3?x+12:x}" y="${y+32}" fill="#fff" font-family="Nunito,sans-serif" font-weight="700" font-size="${small?12:14}" text-anchor="${k==0?'start':k==3?'end':'middle'}">${esc(small?n[1]:n[0])}</text>`});
+  const tx=x0+(x1-x0)*done;
+  s+=`<g class="mover" transform="translate(${tx-22},${y-50})">${ICON}</g>`;
+  svg.innerHTML=s;
+}
+const ro=new ResizeObserver(drawTrack);ro.observe(svg);
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+function start(){
+  app.dataset.v='start';
+  app.innerHTML=`<h2 style="font-size:32px">${esc(TXT.start)}</h2>
+  <p>${Q.length} questions sur ${esc(TXT.theme)}. Chaque bonne réponse te fait avancer ! Certaines questions te demandent de <strong>cliquer sur une unité</strong> ou d’<strong>écrire le nombre</strong> toi-même.</p>
+  <label for="nom">Ton prénom</label><br><input type="text" id="nom" value="${esc(st.name)}" autocomplete="off" placeholder="Ex. : Amina">
+  <div class="opts"><label><input type="checkbox" id="mel" ${st.shuffle?'checked':''}> Mélanger les questions</label>
+  <label><input type="checkbox" id="chr" ${st.chrono?'checked':''}> Mode chrono (30 secondes par question)</label></div>
+  <div class="row"><button class="btn" id="go">${esc(TXT.go)}</button></div>`;
+  document.getElementById('go').onclick=()=>{
+    st.name=document.getElementById('nom').value.trim();try{localStorage.setItem('quizNom',st.name)}catch(e){}
+    st.shuffle=document.getElementById('mel').checked;st.chrono=document.getElementById('chr').checked;
+    begin([...Q.keys()]);
+  };
+  drawTrack();
+}
+function begin(ids){st.order=st.shuffle?shuffle(ids):ids;st.i=0;st.score=0;st.res=[];show()}
+
+function show(){
+  clearInterval(st.t);st.locked=false;app.dataset.v='q';
+  try{speechSynthesis.cancel()}catch(e){}
+  const n=st.order[st.i],q=Q[n];
+  const pic=q.img&&PICS[q.img]?`<div class="pic">${PICS[q.img]}</div>`:'';
+  let corps;
+  if(q.t==='clic'){
+    corps=`<div class="sentence" role="group" aria-label="Clique sur une unité">${q.w.map((w,k)=>`<button class="w" data-k="${k}">${esc(w)}</button>`).join('')}</div>`;
+  }else if(q.t==='num'){
+    corps=`${pic}<form class="numf" id="nf" autocomplete="off"><label class="sr" for="rep">Ta réponse, en ${esc(q.u)}</label><input id="rep" type="text" inputmode="decimal" enterkeyhint="done"><span class="unit">${esc(q.u)}</span><button class="btn" type="submit">Valider</button></form>`;
+  }else{
+    corps=`${pic}<div class="answers">${q.o.map((a,k)=>`<button class="ans" data-k="${k}" style="background:${COL[k]}"><svg viewBox="0 0 28 28" aria-hidden="true">${SH[k]}</svg><span>${esc(a)}</span></button>`).join('')}</div>`;
+  }
+  app.innerHTML=`<div class="meta"><span>Question ${st.i+1} sur ${st.order.length}</span><span class="pill">${esc(NAMES[q.c])}</span><button class="say" id="say" type="button">${SPK}Écouter</button><span>Points : ${st.score}</span></div>
+  ${st.chrono?'<div class="timer"><i id="tb"></i></div>':''}
+  <h2 class="q">${esc(q.q)}</h2>${corps}
+  <div class="fb" id="fb"></div>`;
+  document.getElementById('say').onclick=()=>dire(texteQuestion(q));
+  app.querySelectorAll('.ans,.w').forEach(b=>b.onclick=()=>answer(+b.dataset.k));
+  const nf=document.getElementById('nf');
+  if(nf)nf.onsubmit=ev=>{ev.preventDefault();const v=document.getElementById('rep').value;if(!v.trim()){document.getElementById('rep').focus();return}answer(-2,v)};
+  const first=app.querySelector('.ans,.w,#rep');if(first)first.focus({preventScroll:true});
+  if(st.chrono){let left=300;const tb=document.getElementById('tb');st.t=setInterval(()=>{left--;tb.style.width=(left/3)+'%';if(left<=0){clearInterval(st.t);answer(-1,document.getElementById('rep')?.value||'')}},100)}
+  drawTrack();
+}
+
+function bonneReponse(q){
+  if(q.t==='clic')return q.ok.map(k=>q.w[k]).join(' / ');
+  if(q.t==='num')return joli(q.a)+' '+q.u;
+  return q.o[q.a];
+}
+
+function answer(k,val){
+  if(st.locked)return;st.locked=true;clearInterval(st.t);
+  const n=st.order[st.i],q=Q[n];
+  let ok;
+  if(q.t==='clic')ok=q.ok.includes(k);
+  else if(q.t==='num')ok=k!==-1&&nombre(val)===Number(q.a);
+  else ok=k===q.a;
+  if(ok)st.score++;
+  st.res.push({n,ok,k});
+  if(q.t==='clic'){
+    app.querySelectorAll('.w').forEach(b=>{const j=+b.dataset.k;b.disabled=true;if(q.ok.includes(j))b.classList.add('good');else if(j===k)b.classList.add('badw')});
+  }else if(q.t==='num'){
+    const inp=document.getElementById('rep');inp.readOnly=true;inp.classList.add(ok?'good':'badw');
+    app.querySelector('.numf .btn').disabled=true;
+  }else{
+    app.querySelectorAll('.ans').forEach(b=>{const j=+b.dataset.k;b.disabled=true;if(j===q.a)b.classList.add('good');else b.classList.add('dim')});
+  }
+  const fb=document.getElementById('fb');
+  const last=st.i===st.order.length-1;
+  fb.className='fb show '+(ok?'ok':'no');
+  fb.innerHTML=`<b>${ok?'Bravo, bonne réponse !':(k===-1?'Temps écoulé !':'Pas tout à fait…')}</b><br>${ok?'':'La bonne réponse : <strong>'+esc(bonneReponse(q))+'</strong>. '}${esc(q.e)}
+  <div class="row"><button class="btn" id="nx">${last?'Voir mon résultat':'Question suivante'}</button></div>`;
+  const nx=document.getElementById('nx');nx.onclick=()=>{st.i++;last?end():show()};nx.focus({preventScroll:true});
+  app.querySelector('.meta span:last-child').textContent='Points : '+st.score;
+}
+
+function confettis(){
+  const box=document.createElement('div');box.className='confetti';box.setAttribute('aria-hidden','true');
+  const cols=['#e21b3c','#1368ce','#d89e00','#26890c','#ffffff','#00695C'];
+  for(let i=0;i<70;i++){const c=document.createElement('i');c.style.left=(Math.random()*100)+'vw';c.style.background=cols[i%cols.length];c.style.animationDelay=(Math.random()*.8)+'s';c.style.transform=`rotate(${Math.random()*180}deg)`;box.appendChild(c)}
+  document.body.appendChild(box);setTimeout(()=>box.remove(),3800);
+}
+
+function end(){
+  app.dataset.v='end';
+  const tot=st.order.length,pct=Math.round(st.score/tot*100);
+  const msg=pct>=80?'Bravo ! Tu maîtrises très bien les mesures.':pct>=70?'Très bon travail ! Revois les questions manquées.':pct>=50?'Bon effort ! Relis tes repères et ton escalier des préfixes, puis réessaie.':'Continue ! Relis ta routine en 4 étapes, puis refais le quiz.';
+  const by={};st.res.forEach(r=>{const s=Q[r.n].c;by[s]=by[s]||[0,0];by[s][1]++;if(r.ok)by[s][0]++});
+  const miss=st.res.filter(r=>!r.ok);
+  app.innerHTML=`<h2 style="font-size:30px">${st.name?esc(st.name)+', tu as':'Tu as'} ${esc(TXT.goal)} !</h2>
+  <p class="big">${st.score} / ${tot}</p><p style="margin-top:0"><strong>${pct} %</strong> – ${msg}</p>
+  <table><thead><tr><th>Notion</th><th style="text-align:right">Réussi</th></tr></thead><tbody>
+  ${Object.keys(NAMES).filter(s=>by[s]).map(s=>`<tr><td>${esc(NAMES[s])}<div class="bar"><i style="width:${by[s][0]/by[s][1]*100}%"></i></div></td><td class="n">${by[s][0]} / ${by[s][1]}</td></tr>`).join('')}
+  </tbody></table>
+  ${miss.length?`<h2 style="font-size:24px;margin-top:22px">À revoir</h2><ul class="miss">${miss.map(r=>{const q=Q[r.n];return `<li>${esc(q.q)}${q.t==='clic'?' « '+esc(q.w.join(', '))+' »':''}<br><strong>${esc(bonneReponse(q))}</strong></li>`}).join('')}</ul>`:'<p>Aucune erreur. Wow !</p>'}
+  <div class="row">${miss.length?'<button class="btn" id="err">Refaire seulement mes erreurs</button>':''}<button class="btn alt" id="again">Recommencer tout le quiz</button></div>`;
+  const e=document.getElementById('err');if(e)e.onclick=()=>begin(miss.map(r=>r.n));
+  document.getElementById('again').onclick=()=>start();
+  if(pct>=70&&!matchMedia('(prefers-reduced-motion: reduce)').matches)confettis();
+  drawTrack();
+}
+
+document.addEventListener('keydown',ev=>{if(app.dataset.v!=='q'||st.locked||document.getElementById('viewer').open)return;if(ev.target.tagName==='INPUT')return;const n=st.order[st.i];if(Q[n].t!=='qcm')return;const k='1234'.indexOf(ev.key);if(k>=0&&k<Q[n].o.length)answer(k)});
+start();
+
+/* =========================================================
+   DOCUMENTS PDF – comme dans les autres quiz : sur GitHub Pages,
+   la liste des PDF du dépôt s'affiche toute seule (pdfs.json ou API GitHub).
+   Ailleurs, la section reste cachée.
+   ========================================================= */
+const CONFIG={owner:'',repo:'',branch:'',dossier:''};
+const docs=document.getElementById('docs'),zone=document.getElementById('dzone'),dlg=document.getElementById('viewer');
+const CACHE='pdfListe:'+location.pathname,TTL=10*60*1000;
+function titre(p){const f=p.split('/').pop().replace(/\.pdf$/i,'');return f.replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim().replace(/^./,c=>c.toUpperCase())}
+function taille(o){if(!o)return'';return o<1048576?Math.max(1,Math.round(o/1024))+' Ko':(o/1048576).toFixed(1).replace('.',',')+' Mo'}
+function urlDe(p){return p.split('/').map(encodeURIComponent).join('/')}
+function devinerDepot(){
+  if(CONFIG.owner&&CONFIG.repo)return{owner:CONFIG.owner,repo:CONFIG.repo};
+  const h=location.hostname.toLowerCase();
+  if(!h.endsWith('.github.io'))return null;
+  const owner=h.slice(0,-'.github.io'.length);
+  const seg=location.pathname.split('/').filter(Boolean)[0];
+  return seg&&!/\.html?$/i.test(seg)?{owner,repo:seg,projet:true}:{owner,repo:h};
+}
+async function viaManifeste(){
+  const r=await fetch('pdfs.json',{cache:'no-store'});
+  if(!r.ok)throw new Error('pas de manifeste');
+  const d=await r.json();
+  return (Array.isArray(d)?d:d.fichiers||[]).filter(x=>x&&/\.pdf$/i.test(x.chemin||x.path||'')).map(x=>({chemin:x.chemin||x.path,taille:x.taille||x.size||0,date:x.date||''}));
+}
+async function gh(u){const r=await fetch('https://api.github.com'+u,{headers:{Accept:'application/vnd.github+json'}});if(!r.ok)throw new Error('GitHub '+r.status);return r.json()}
+async function viaGitHub(){
+  const d=devinerDepot();if(!d)throw new Error('depot inconnu');
+  const branches=[];
+  if(CONFIG.branch)branches.push(CONFIG.branch);
+  else{const info=await gh(`/repos/${d.owner}/${d.repo}`);branches.push(info.default_branch);if(info.default_branch!=='gh-pages')branches.push('gh-pages')}
+  for(const b of branches){
+    let arbre;try{arbre=await gh(`/repos/${d.owner}/${d.repo}/git/trees/${encodeURIComponent(b)}?recursive=1`)}catch(e){continue}
+    const fichiers=arbre.tree.filter(x=>x.type==='blob');
+    const idx=fichiers.map(x=>x.path).filter(p=>/(^|\/)index\.html$/i.test(p)).sort((a,b)=>a.length-b.length)[0];
+    const base=idx?idx.replace(/index\.html$/i,''):'';
+    const sous=CONFIG.dossier?base+CONFIG.dossier.replace(/^\/|\/$/g,'')+'/':base;
+    return fichiers.filter(x=>/\.pdf$/i.test(x.path)&&x.path.startsWith(sous)).map(x=>({chemin:x.path.slice(base.length),taille:x.size||0,date:''}));
+  }
+  throw new Error('aucune branche du site');
+}
+function lireCache(){try{const c=JSON.parse(localStorage.getItem(CACHE)||'null');if(c&&Date.now()-c.t<TTL)return c.l}catch(e){}return null}
+function ecrireCache(l){try{localStorage.setItem(CACHE,JSON.stringify({t:Date.now(),l}))}catch(e){}}
+async function chargerDocs(force){
+  let liste=force?null:lireCache();
+  if(!liste){
+    try{if(!/^https?:/.test(location.protocol))throw 0;liste=await viaManifeste()}catch(e){
+      if(devinerDepot()){try{liste=await viaGitHub()}catch(e2){liste=null}}
+    }
+    if(liste)ecrireCache(liste);
+  }
+  if(!liste&&!devinerDepot()){docs.hidden=true;return}
+  docs.hidden=false;afficherDocs(liste);
+}
+function afficherDocs(liste){
+  if(!liste){zone.innerHTML='<p class="empty">Impossible de trouver la liste des documents pour l’instant. Réessaie dans quelques minutes avec « Actualiser la liste ».</p>';return}
+  if(!liste.length){zone.innerHTML='<p class="empty">Aucun document PDF pour le moment.</p>';return}
+  liste.sort((a,b)=>titre(a.chemin).localeCompare(titre(b.chemin),'fr',{numeric:true}));
+  zone.innerHTML='<ul class="dlist">'+liste.map((d,i)=>{const u=urlDe(d.chemin),dos=d.chemin.includes('/')?d.chemin.split('/').slice(0,-1).join(' › '):'';
+    return `<li class="doc"><div class="ttl"><svg class="ico" viewBox="0 0 38 46" aria-hidden="true"><path d="M3 2h22l10 10v31a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z" fill="#fff" stroke="#00695C" stroke-width="2.5"/><path d="M25 2v10h10" fill="none" stroke="#00695C" stroke-width="2.5"/><rect x="5" y="26" width="28" height="12" rx="3" fill="#00695C"/><text x="19" y="35.5" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="9" fill="#fff">PDF</text></svg>
+    <div>${esc(titre(d.chemin))}<div class="sub">${[dos&&esc(dos),taille(d.taille)].filter(Boolean).join(' · ')}</div></div></div>
+    <div class="acts"><button class="btn" type="button" data-voir="${i}">Voir</button><a class="btn alt" href="${esc(u)}" download>Télécharger</a></div></li>`}).join('')+'</ul>';
+  zone.querySelectorAll('[data-voir]').forEach(b=>b.onclick=()=>voir(liste[+b.dataset.voir]));
+}
+function voir(d){
+  const u=urlDe(d.chemin);
+  const mobile=matchMedia('(max-width:700px)').matches||/iPad|iPhone|iPod|Android/i.test(navigator.userAgent);
+  if(mobile||typeof dlg.showModal!=='function'){window.open(u,'_blank','noopener');return}
+  document.getElementById('vtitle').textContent=titre(d.chemin);
+  document.getElementById('vopen').href=u;
+  const dl=document.getElementById('vdl');dl.href=u;dl.setAttribute('download',d.chemin.split('/').pop());
+  document.getElementById('vframe').src=u;
+  dlg.showModal();
+}
+document.getElementById('vclose').onclick=()=>dlg.close();
+dlg.addEventListener('close',()=>{document.getElementById('vframe').src='about:blank'});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+document.getElementById('drefresh').onclick=()=>chargerDocs(true);
+chargerDocs(false);
+}
+</script>
+</body>
+</html>
