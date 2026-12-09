@@ -4,7 +4,7 @@
 const A=window.ADM,{esc}=A;
 const TYPES={html:'Page HTML',css:'Feuille de style CSS',js:'Script JavaScript',json:'Données JSON',md:'Texte Markdown',txt:'Texte brut',svg:'Image SVG',php:'PHP'};
 const IND='  ';
-let etat,minuteur,aEnvoyer=null;
+let etat,minuteur,minuteurCouleur,aEnvoyer=null;
 /* L'aperçu (apercu.html, iframe sandbox sans allow-same-origin) annonce qu'il est prêt ; on lui envoie alors la page. */
 addEventListener('message',e=>{
   const f=document.getElementById('fe-if');
@@ -175,6 +175,116 @@ A.ajouterOnglet('fedit','Éditeur de fichiers',async(el,arg)=>{
 
 function numeros(n){let s='';for(let i=1;i<=n;i++)s+=i+'\n';return s}
 
+/* ---------- coloration syntaxique ----------
+   Aucune bibliothèque : le texte est découpé par expressions régulières, et chaque morceau
+   passe par esc() avant d'être mis dans un <span>. Le code affiché ne peut donc pas s'exécuter. */
+const MOTS={
+  js:'as|async|await|break|case|catch|class|const|continue|debugger|default|delete|do|else|export|extends|false|finally|for|from|function|get|if|import|in|instanceof|let|new|null|of|return|set|static|super|switch|this|throw|true|try|typeof|undefined|var|void|while|yield',
+  php:'abstract|and|array|as|break|callable|case|catch|class|clone|const|continue|declare|default|die|do|echo|else|elseif|empty|enddeclare|endfor|endforeach|endif|endswitch|endwhile|enum|eval|exit|extends|final|finally|fn|for|foreach|function|global|goto|if|implements|include|include_once|instanceof|insteadof|interface|isset|list|match|namespace|new|or|print|private|protected|public|readonly|require|require_once|return|static|switch|throw|trait|try|unset|use|var|while|xor|yield'
+};
+/* Assemble plusieurs expressions en une seule : le numéro du groupe dit quelle règle a gagné. */
+const morceaux=(drapeaux,...parts)=>new RegExp(parts.map(p=>'('+p.source+')').join('|'),drapeaux);
+function colorerPar(t,re,classe){
+  let sortie='',pos=0,m;
+  re.lastIndex=0;
+  while((m=re.exec(t))){
+    if(!m[0]){re.lastIndex++;continue}
+    sortie+=esc(t.slice(pos,m.index));
+    const c=classe(m);
+    sortie+=c?'<span class="'+c+'">'+esc(m[0])+'</span>':esc(m[0]);
+    pos=m.index+m[0].length;
+  }
+  return sortie+esc(t.slice(pos));
+}
+const RE={
+  js:morceaux('g',
+    /\/\/[^\n]*|\/\*[\s\S]*?(?:\*\/|$)/,
+    /"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^\\`])*`/,
+    /\b\d+(?:\.\d+)?\b/,
+    new RegExp('\\b(?:'+MOTS.js+')\\b')),
+  json:morceaux('g',
+    /"(?:\\.|[^"\\\n])*"(?=\s*:)/,
+    /"(?:\\.|[^"\\\n])*"/,
+    /\b(?:true|false|null)\b/,
+    /-?\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b/),
+  css:morceaux('g',
+    /\/\*[\s\S]*?(?:\*\/|$)/,
+    /"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'/,
+    /@[\w-]+/,
+    /#[0-9a-fA-F]{3,8}\b/,
+    /\b\d+(?:\.\d+)?(?:px|em|rem|%|s|ms|vh|vw|vmin|vmax|fr|deg|ch|pt)?\b/,
+    /[\w-]+(?=\s*:)/),
+  md:morceaux('gm',
+    /^```[\s\S]*?^```[^\n]*$|^```[\s\S]*/,
+    /`[^`\n]+`/,
+    /^[ \t]*#{1,6}[ \t][^\n]*/,
+    /\*\*[^*\n]+\*\*|__[^_\n]+__/,
+    /\[[^\]\n]*\]\([^)\n]*\)/,
+    /^[ \t]*(?:[-*+]|\d+\.)[ \t]/),
+  php:morceaux('g',
+    /\/\*[\s\S]*?(?:\*\/|$)|(?:\/\/|#)[^\n]*/,
+    /"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/,
+    /<\?php|<\?=|\?>/,
+    /\$\w+/,
+    new RegExp('\\b(?:'+MOTS.php+')\\b'))
+};
+function colorerJs(t){return colorerPar(t,RE.js,m=>m[1]?'c-com':m[2]?'c-txt':m[3]?'c-attr':'c-mot')}
+function colorerJson(t){return colorerPar(t,RE.json,m=>m[1]?'c-attr':m[2]?'c-txt':m[3]?'c-mot':'c-attr')}
+function colorerCss(t){return colorerPar(t,RE.css,m=>m[1]?'c-com':m[2]?'c-txt':m[3]?'c-mot':(m[4]||m[5])?'c-attr':'c-bal')}
+function colorerMd(t){return colorerPar(t,RE.md,m=>m[1]||m[2]?'c-txt':m[3]?'c-mot':m[4]?'c-attr':m[5]||m[6]?'c-bal':'')}
+function colorerPhp(t){return colorerPar(t,RE.php,m=>m[1]?'c-com':m[2]?'c-txt':m[3]?'c-mot':m[4]?'c-attr':'c-mot')}
+/* Balise HTML : nom en bleu, attributs en orange, valeurs en vert. Renvoie du HTML déjà échappé. */
+function colorerBalise(s){
+  const m=s.match(/^(<\/?)([a-zA-Z][\w:-]*)([\s\S]*?)(\/?>)$/);
+  if(!m)return '<span class="c-bal">'+esc(s)+'</span>';
+  let sortie=esc(m[1])+'<span class="c-bal">'+esc(m[2])+'</span>';
+  const reste=m[3],re=/(\s+)([^\s=/>]+)(?:(\s*=\s*)("[^"]*"|'[^']*'|[^\s>]*))?/g;
+  let pos=0,a;
+  while((a=re.exec(reste))){
+    sortie+=esc(reste.slice(pos,a.index))+esc(a[1])+'<span class="c-attr">'+esc(a[2])+'</span>';
+    if(a[3]!==undefined)sortie+=esc(a[3])+'<span class="c-txt">'+esc(a[4]||'')+'</span>';
+    pos=re.lastIndex;
+  }
+  return sortie+esc(reste.slice(pos))+esc(m[4]);
+}
+/* HTML et SVG : le contenu de <style> et de <script> reçoit la coloration de son langage. */
+const RE_BALISE=/<!--[\s\S]*?(?:-->|$)|<!\[CDATA\[[\s\S]*?(?:\]\]>|$)|<![^>]*>|<\/?[a-zA-Z][\w:-]*(?:"[^"]*"|'[^']*'|[^>"'<])*>/g;
+function colorerHtml(t){
+  let sortie='',pos=0,m;
+  RE_BALISE.lastIndex=0;
+  while((m=RE_BALISE.exec(t))){
+    sortie+=esc(t.slice(pos,m.index));
+    const s=m[0];
+    let fin=m.index+s.length;
+    if(s.startsWith('<!--')||s.startsWith('<![CDATA['))sortie+='<span class="c-com">'+esc(s)+'</span>';
+    else if(/^<![^>]/.test(s))sortie+='<span class="c-mot">'+esc(s)+'</span>';
+    else{
+      sortie+=colorerBalise(s);
+      const nom=(s.match(/^<([a-zA-Z][\w:-]*)/)||[])[1];
+      if(nom&&/^(script|style)$/i.test(nom)&&!/\/>$/.test(s)){
+        const f=new RegExp('</'+nom+'\\s*>','i').exec(t.slice(fin));
+        if(f){
+          const interne=t.slice(fin,fin+f.index);
+          sortie+=/^style$/i.test(nom)?colorerCss(interne):colorerJs(interne);
+          fin+=f.index;RE_BALISE.lastIndex=fin;
+        }
+      }
+    }
+    pos=fin;
+  }
+  return sortie+esc(t.slice(pos));
+}
+function colorer(t,ext){
+  ext=String(ext||'').toLowerCase();
+  if(ext==='html'||ext==='svg')return colorerHtml(t);
+  if(ext==='css')return colorerCss(t);
+  if(ext==='js')return colorerJs(t);
+  if(ext==='json')return colorerJson(t);
+  if(ext==='md')return colorerMd(t);
+  if(ext==='php')return colorerPhp(t);
+  return esc(t);
+}
+
 function dessiner(el){
   const ext=extDe(etat.nom)||'html';
   el.innerHTML=`<h2>Éditeur de fichiers</h2>
@@ -187,7 +297,7 @@ function dessiner(el){
    <p id="fe-php" class="err" ${ext==='php'?'':'hidden'}>Attention : GitHub Pages n’exécute pas le PHP. Ce fichier sera enregistré dans la matière, mais il ne sera pas publié sur le site.</p>
   </div>
   <div class="fe-zone" id="fe-zone">
-   <div class="fe-code"><pre class="fe-num" id="fe-num" aria-hidden="true"></pre><textarea id="fe-x" spellcheck="false" wrap="off" autocapitalize="off" autocomplete="off" aria-label="Contenu du fichier" aria-describedby="fe-aide">${esc(etat.texte)}</textarea></div>
+   <div class="fe-code"><pre class="fe-num" id="fe-num" aria-hidden="true"></pre><div class="fe-pile"><pre class="fe-couleur" id="fe-couleur" aria-hidden="true"><code></code></pre><textarea id="fe-x" spellcheck="false" wrap="off" autocapitalize="off" autocomplete="off" aria-label="Contenu du fichier" aria-describedby="fe-aide">${esc(etat.texte)}</textarea></div></div>
    <div class="fe-ap" id="fe-ap" hidden><p class="info" style="margin:0 0 6px">Aperçu : les fichiers voisins déjà publiés sont chargés ; aucun résultat n’est envoyé depuis l’aperçu.</p><iframe id="fe-if" title="Aperçu de la page" sandbox="allow-scripts"></iframe></div>
   </div>
   <p class="aide" id="fe-aide">Tab : indenter · Maj+Tab : désindenter · Échap puis Tab : sortir de la zone de texte · Ctrl+S : enregistrer.</p>
@@ -195,25 +305,28 @@ function dessiner(el){
    <button class="btn alt" id="fe-a" type="button" ${/^(html|svg)$/.test(ext)?'':'hidden'}>Aperçu</button>
    <button class="btn alt" id="fe-f" type="button">Retour aux fichiers</button></p>
    <p class="info" id="fe-etat" style="margin:8px 0 0"></p></div>`;
-  const $=s=>el.querySelector(s),x=$('#fe-x'),num=$('#fe-num');
+  const $=s=>el.querySelector(s),x=$('#fe-x'),num=$('#fe-num'),couleur=$('#fe-couleur'),codeC=couleur.firstElementChild;
   let echap=false;
+  const synchro=()=>{couleur.scrollTop=x.scrollTop;couleur.scrollLeft=x.scrollLeft};
+  const colorerTout=()=>{codeC.innerHTML=colorer(x.value,$('#fe-t').value)+'\n';synchro()};
+  const majCouleur=()=>{clearTimeout(minuteurCouleur);minuteurCouleur=setTimeout(colorerTout,50)};
   const majNum=()=>{num.textContent=numeros(x.value.split('\n').length);num.scrollTop=x.scrollTop};
   const majEtat=()=>{$('#fe-etat').textContent=x.value===etat.sauve?(etat.origine?'Aucune modification non enregistrée.':''):'Modifications non enregistrées.'};
   const lireChamps=()=>{etat.branche=$('#fe-m').value;etat.dossier=$('#fe-d').value.trim().replace(/^\/+|\/+$/g,'');etat.nom=nettoyer($('#fe-n').value)+'.'+$('#fe-t').value;etat.texte=x.value};
-  majNum();majEtat();
-  x.onscroll=()=>{num.scrollTop=x.scrollTop};
-  x.oninput=()=>{majNum();majEtat();if(!$('#fe-ap').hidden){clearTimeout(minuteur);minuteur=setTimeout(apercu,500)}};
+  majNum();majEtat();colorerTout();
+  x.onscroll=()=>{num.scrollTop=x.scrollTop;synchro()};
+  x.oninput=()=>{majNum();majCouleur();majEtat();if(!$('#fe-ap').hidden){clearTimeout(minuteur);minuteur=setTimeout(apercu,500)}};
   x.onkeydown=e=>{
     if(e.key==='Escape'){echap=true;return}
     if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();$('#fe-s').click();return}
-    if(e.key==='Tab'&&!echap&&!e.ctrlKey&&!e.altKey){e.preventDefault();indenter(x,e.shiftKey);majNum();majEtat();return}
+    if(e.key==='Tab'&&!echap&&!e.ctrlKey&&!e.altKey){e.preventDefault();indenter(x,e.shiftKey);majNum();majCouleur();majEtat();return}
     echap=false;
     if(e.key==='Enter'&&!e.ctrlKey&&!e.altKey){
       const v=x.value,d=x.selectionStart,ligne=v.slice(v.lastIndexOf('\n',d-1)+1,d),ind=ligne.match(/^[ \t]*/)[0];
-      if(ind){e.preventDefault();inserer(x,'\n'+ind);majNum();majEtat()}
+      if(ind){e.preventDefault();inserer(x,'\n'+ind);majNum();majCouleur();majEtat()}
     }
   };
-  $('#fe-t').onchange=()=>{const t=$('#fe-t').value;$('#fe-php').hidden=t!=='php';$('#fe-a').hidden=!/^(html|svg)$/.test(t);if(!/^(html|svg)$/.test(t))$('#fe-ap').hidden=true};
+  $('#fe-t').onchange=()=>{const t=$('#fe-t').value;$('#fe-php').hidden=t!=='php';$('#fe-a').hidden=!/^(html|svg)$/.test(t);if(!/^(html|svg)$/.test(t))$('#fe-ap').hidden=true;majCouleur()};
   $('#fe-mod').onchange=e=>{const k=e.target.value;e.target.value='';if(!k)return;
     if(x.value.trim()&&!confirm('Remplacer le contenu actuel par ce modèle ?'))return;
     lireChamps();const md=MODELES[k];etat.texte=md.texte;etat.nom=(sansExt(etat.nom)||(k==='quiz'?'quiz':k==='page'?'page':k==='css'?'style':'script'))+'.'+md.ext;

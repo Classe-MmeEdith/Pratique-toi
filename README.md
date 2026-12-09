@@ -31,7 +31,7 @@ Connexion avec un jeton GitHub (autorisations *Contents* et *Actions* en lecture
 - **Devoirs et annonces** : un devoir s’affiche dans « À faire » sur l’accueil jusqu’à sa date limite, avec le nombre d’élèves qui l’ont fait ; une annonce s’affiche entre deux dates.
 - **Matières** : créer une matière (la branche est créée automatiquement), changer le nom, la couleur, l’icône, l’ordre, masquer ou retirer une matière.
 - **Éditeur de fiches** : créer ou modifier une fiche interactive sans coder, avec un aperçu en direct.
-- **Éditeur de fichiers** : créer ou modifier un fichier texte (HTML, CSS, JS, JSON, Markdown, SVG…) directement dans une matière, avec un aperçu des pages HTML et des modèles prêts (quiz HTML relié au suivi des résultats, page, CSS, JS).
+- **Éditeur de fichiers** : créer ou modifier un fichier texte (HTML, CSS, JS, JSON, Markdown, SVG…) directement dans une matière, avec coloration syntaxique, numéros de ligne, aperçu des pages HTML et modèles prêts (quiz HTML relié au suivi des résultats, page, CSS, JS).
 
 ## Les fiches interactives
 

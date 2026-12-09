@@ -82,6 +82,15 @@ button.nom{cursor:pointer;color:var(--c);text-decoration:underline}
 .fe-code{display:flex;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);height:min(70vh,640px)}
 .fe-num{margin:0;padding:10px 8px;min-width:3.2em;text-align:right;color:var(--muted);background:var(--card);border-right:2px solid var(--line);overflow:hidden;user-select:none;font:14px/1.5 ui-monospace,Consolas,"Cascadia Mono",monospace}
 #app .fe-code textarea{flex:1;height:100%;min-height:0;margin:0;border:0;border-radius:0;padding:10px 12px;resize:none;white-space:pre;overflow:auto;tab-size:2;font:14px/1.5 ui-monospace,Consolas,"Cascadia Mono",monospace}
+/* coloration syntaxique : un <pre> coloré derrière le <textarea> au texte transparent */
+.fe-pile{position:relative;flex:1;min-width:0}
+.fe-couleur,#app .fe-pile textarea{position:absolute;inset:0;margin:0;padding:10px 12px;font:14px/1.5 ui-monospace,Consolas,"Cascadia Mono",monospace;tab-size:2;white-space:pre;overflow:auto}
+.fe-couleur{pointer-events:none;color:var(--ink)}
+.fe-couleur code{margin:0;padding:0;border-radius:0;background:none;color:inherit;font:inherit;white-space:inherit}
+#app .fe-pile textarea{background:transparent;color:transparent;caret-color:var(--ink)}
+#app .fe-pile textarea::selection{background:rgba(31,111,181,.28)}
+.c-bal{color:#1f6fb5}.c-attr{color:#b35500}.c-txt{color:#2e7d32}.c-com{color:var(--muted);font-style:italic}.c-mot{color:#6a1b9a}
+@media(prefers-color-scheme:dark){.c-bal{color:#7db4ea}.c-attr{color:#e0a160}.c-txt{color:#8fd39a}.c-mot{color:#c9a7f0}}
 .fe-ap iframe{width:100%;height:min(70vh,640px);border:2px solid var(--line);border-radius:12px;background:#fff}
 .badge.masque{background:#ff9d96;color:#14213d}.badge.prog{background:#f6c76b;color:#14213d}.badge.fiche{background:#9bc1f5;color:#14213d}
 .vide{border:2px dashed var(--line);border-radius:16px;padding:20px;color:var(--muted)}
