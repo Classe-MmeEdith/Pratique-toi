@@ -3,6 +3,9 @@
 Lancé par l'action « Site de la classe ». Lit matieres.json, copie chaque fichier
 PDF, HTML, image ou fiche interactive (.fiche.json) des branches des matières dans
 _site/matieres/<id>/ et écrit _site/contenu.json, que la page d'accueil lit pour afficher les sections.
+Les ressources des quiz (scripts, styles, données JSON, sons, vidéos, polices, textes) sont
+copiées aussi, mais ne sont pas listées dans contenu.json. Les fichiers .php sont ignorés :
+GitHub Pages n'exécute pas PHP.
 
 masques.json (branche principale) permet à l'enseignante de cacher des fichiers ou des dossiers
 et de programmer la date de publication d'un fichier :
@@ -16,6 +19,11 @@ from datetime import datetime, timezone
 SITE = '_site'
 TYPES = {'.pdf': 'pdf', '.html': 'html', '.htm': 'html',
          '.png': 'image', '.jpg': 'image', '.jpeg': 'image', '.gif': 'image', '.webp': 'image', '.svg': 'image'}
+# Ressources copiées pour que les quiz fonctionnent, sans apparaître sur la page d'accueil.
+RESSOURCES = {'.js', '.mjs', '.css', '.json', '.txt',
+              '.mp3', '.wav', '.ogg', '.m4a',
+              '.mp4', '.webm',
+              '.woff', '.woff2', '.ttf', '.otf'}
 IGNORES_RACINE = {'index.html', 'matieres.json', 'contenu.json', 'masques.json', 'fiche.html'}
 
 
@@ -40,7 +48,12 @@ def arbre(ref):
 def type_de(chemin):
     if chemin.lower().endswith('.fiche.json'):
         return 'fiche'
-    return TYPES.get(os.path.splitext(chemin)[1].lower())
+    ext = os.path.splitext(chemin)[1].lower()
+    if ext in TYPES:
+        return TYPES[ext]
+    if ext in RESSOURCES:
+        return 'ressource'
+    return None
 
 
 ACCES = b'<script src="/commun/acces.js"></script>'
@@ -106,10 +119,14 @@ def main():
             continue
         entree['present'] = True
         masques_ici = 0
+        ressources = 0
         for chemin, sha, taille in fichiers:
             if chemin.startswith('.github/'):
                 continue
             if '/' not in chemin and chemin.lower() in IGNORES_RACINE:
+                continue
+            if chemin.lower().endswith('.php'):
+                print(f'PHP ignoré (non exécuté par GitHub Pages) : {dossier_site}/{chemin}')
                 continue
             typ = type_de(chemin)
             if not typ:
@@ -124,6 +141,9 @@ def main():
                 donnees = injecter_acces(donnees)
             with open(dest, 'wb') as f:
                 f.write(donnees)
+            if typ == 'ressource':
+                ressources += 1
+                continue
             date = git('log', '-1', '--format=%cI', ref, '--', chemin).strip()
             fichier = {
                 'chemin': f'matieres/{dossier_site}/{chemin}',
@@ -142,7 +162,7 @@ def main():
                     print(f'Fiche illisible ignorée : {chemin}')
                     continue
             entree['fichiers'].append(fichier)
-        print(f"{branche} : {len(entree['fichiers'])} fichier(s), {masques_ici} masqué(s)")
+        print(f"{branche} : {len(entree['fichiers'])} fichier(s), {ressources} ressource(s), {masques_ici} masqué(s)")
         contenu['matieres'].append(entree)
 
     with open(os.path.join(SITE, 'contenu.json'), 'w', encoding='utf-8') as f:

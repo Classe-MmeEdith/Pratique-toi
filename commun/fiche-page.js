@@ -15,6 +15,8 @@ try{
   if(mat)document.getElementById('retour').href='./#'+encodeURIComponent(mat.id);
   const titre=fiche.titre||joli(f);
   ecrire('titre',titre);ecrire('consigne',fiche.consigne||'');document.title=titre;
+  /* Le brouillon dépend du profil : attendre le choix du prénom, et recharger si l'élève change. */
+  if(window.PratiqueAcces){await PratiqueAcces.pret();addEventListener('pt-identite',()=>location.reload())}
   FicheMoteur.rendre(main,fiche,{activite:f,quandFini:res=>window.PratiqueSuivi&&PratiqueSuivi.envoyer({
     activite:f,titre,type:'fiche',score:res.score,total:res.total,duree:res.duree,reponses:res.reponses})});
 }catch(e){main.innerHTML='<p class="fi-vide">'+(e.message||'Erreur')+' <a href="./">Retour au site</a></p>'}

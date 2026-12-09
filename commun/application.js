@@ -1,12 +1,14 @@
 /* Applications Pratique-toi (Android et Windows).
-   Interroge la dernière « release » GitHub du dépôt au chargement puis toutes les ~7 minutes,
+   Interroge la dernière « release » GitHub du dépôt au chargement puis toutes les ~6 minutes,
    et affiche les boutons de téléchargement dès qu'une release contient un .apk ou un .exe.
    Dans l'application elle-même (agent utilisateur « PratiqueToiApp/x.y.z »), affiche seulement
-   « Mise à jour disponible » si la release est plus récente que l'application.
+   « Mise à jour disponible » si la release est plus récente que l'application : le bouton
+   « Installer la mise à jour » est intercepté par l'application, qui télécharge et installe elle-même
+   le nouveau fichier (apps/desktop/main.js, MainActivity.java).
 
    Limite de l'API GitHub sans connexion : 60 requêtes par heure et par adresse IP (toute une école
    partage souvent la même). Pour rester loin de cette limite :
-   - la réponse est gardée dans localStorage et partagée entre les onglets (une requête par appareil toutes les 7 min) ;
+   - la réponse est gardée dans localStorage et partagée entre les onglets (une requête par appareil toutes les 6 min) ;
    - les requêtes suivantes envoient If-None-Match : une réponse 304 (rien de nouveau) ne compte pas dans la limite ;
    - en cas de refus (403/429), on attend 30 minutes avant de réessayer ;
    - rien n'est demandé quand l'onglet est caché. */
@@ -14,7 +16,7 @@
   const DEPOT='Classe-MmeEdith/Pratique-toi';
   const URL_API='https://api.github.com/repos/'+DEPOT+'/releases/latest';
   const CLE='pt_appli_release';
-  const INTERVALLE=7*60*1000, PAUSE_REFUS=30*60*1000;
+  const INTERVALLE=6*60*1000, PAUSE_REFUS=30*60*1000;
   const zone=document.getElementById('appli');
   /* L'application enseignant a sa propre page de téléchargement (/admin/, onglet Applications). */
   if(!zone||!window.fetch||/PratiqueToiAdmin\//.test(navigator.userAgent))return;
@@ -44,7 +46,7 @@
       const f=android?rel.apk:rel.exe;
       if(f&&plusRecente(rel.tag,dansAppli))
         h=`<div class="appli-maj" role="note"><b>Mise à jour disponible</b> <span>Version ${esc(rel.tag.replace(/^v/i,''))}</span>
-          <a class="btn" href="${esc(f.url)}" style="--c:#14213d">Télécharger la mise à jour</a></div>`;
+          <a class="btn" href="${esc(f.url)}" style="--c:#14213d">Installer la mise à jour</a></div>`;
     }else if(rel){
       const b=(f,nom,sous,reco)=>f?`<a class="btn${reco?'':' alt'}" href="${esc(f.url)}" style="--c:#14213d">${nom}<small>${sous} · ${mo(f.taille)}</small></a>`:'';
       h=`<div class="appli-boite"><div><h3>Installe l’application de la classe</h3>

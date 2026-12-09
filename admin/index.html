@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://api.github.com https://api.classemadameedith.net http://api.classemadameedith.net; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' https://api.github.com https://api.classemadameedith.net http://api.classemadameedith.net; img-src 'self' data:; frame-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Espace enseignant</title>
 <link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32x32.png">
@@ -68,6 +68,21 @@ button.nom{cursor:pointer;color:var(--c);text-decoration:underline}
 .ligne .btn{min-height:38px;padding:4px 12px;font-size:15px}
 .ign{opacity:.65}
 .badge{display:inline-block;border-radius:99px;padding:0 10px;font-size:13px;font-weight:800;background:var(--line);color:var(--ink);margin-left:6px;vertical-align:2px}
+.badge.res{background:#c9b6f2;color:#14213d}
+.ico{flex:none;vertical-align:-3px}
+.outils-btn{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;flex:2 1 420px}
+.recherche{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-bottom:16px}
+.recherche input{flex:1 1 260px}
+.dlg .depot{flex:1 1 200px}
+.dlg .depot input{min-height:0}
+/* éditeur de fichiers */
+.fe-zone{display:grid;gap:14px}
+.fe-zone.avec-ap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:980px){.fe-zone.avec-ap{grid-template-columns:1fr}}
+.fe-code{display:flex;border:2px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);height:min(70vh,640px)}
+.fe-num{margin:0;padding:10px 8px;min-width:3.2em;text-align:right;color:var(--muted);background:var(--card);border-right:2px solid var(--line);overflow:hidden;user-select:none;font:14px/1.5 ui-monospace,Consolas,"Cascadia Mono",monospace}
+#app .fe-code textarea{flex:1;height:100%;min-height:0;margin:0;border:0;border-radius:0;padding:10px 12px;resize:none;white-space:pre;overflow:auto;tab-size:2;font:14px/1.5 ui-monospace,Consolas,"Cascadia Mono",monospace}
+.fe-ap iframe{width:100%;height:min(70vh,640px);border:2px solid var(--line);border-radius:12px;background:#fff}
 .badge.masque{background:#ff9d96;color:#14213d}.badge.prog{background:#f6c76b;color:#14213d}.badge.fiche{background:#9bc1f5;color:#14213d}
 .vide{border:2px dashed var(--line);border-radius:16px;padding:20px;color:var(--muted)}
 code{background:var(--line);border-radius:6px;padding:1px 6px;color:var(--ink)}
@@ -120,6 +135,7 @@ dialog.dlg::backdrop{background:rgba(10,14,24,.6)}
 <script src="tableau.js"></script>
 <script src="matieres.js"></script>
 <script src="editeur.js"></script>
+<script src="fichiers-editeur.js"></script>
 <script src="applications.js"></script>
 <script src="demarrer.js"></script>
 </body>

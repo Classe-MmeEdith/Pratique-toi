@@ -31,7 +31,7 @@
   "extraMetadata": {
     "name": "pratique-toi-admin",
     "productName": "Pratique-toi Admin",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "pratique": {
       "url": "https://classemadameedith.net/admin/",
       "ua": "PratiqueToiAdmin",

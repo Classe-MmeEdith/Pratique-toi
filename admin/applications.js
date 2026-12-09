@@ -49,12 +49,34 @@ A.ajouterOnglet('applis','Applications',async el=>{
   el.querySelectorAll('button[data-id]').forEach(b=>b.onclick=()=>telecharger(b));
 });
 
-/* Dans l'application enseignant : signaler une mise à jour sur le titre de l'onglet. */
+/* Dans l'application enseignant : vérifier les nouvelles versions à l'ouverture puis toutes les ~6 minutes
+   (onglet visible seulement), et afficher un bandeau « Installer la mise à jour ». L'application intercepte
+   le téléchargement et installe elle-même le nouveau fichier (apps/desktop/main.js, MainActivity.java). */
 if(dansAppli){
+  const INTERVALLE=6*60*1000;let minuteur=null,vue='',plusTard='';
+  const st=document.createElement('style');st.textContent='.maj-appli{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:center;background:#f6c76b;color:#14213d;padding:10px 16px;font-weight:800}.maj-appli .btn{--c:#14213d}';document.head.appendChild(st);
+  async function verifierMaj(){
+    if(document.hidden||!A.jeton)return;
+    let d;try{d=await derniere()}catch{return}
+    const f=d&&(android?d.apk:d.exe);
+    const b=document.querySelector('[data-o="applis"]');
+    if(!f||!plusRecente(d.version,dansAppli)){document.getElementById('maj-appli')?.remove();if(b)b.textContent=A.onglets.applis.titre;return}
+    if(b)b.textContent='Applications • mise à jour';
+    if(plusTard===d.version)return;
+    if(vue===d.version&&document.getElementById('maj-appli'))return;
+    vue=d.version;document.getElementById('maj-appli')?.remove();
+    const z=document.createElement('div');z.id='maj-appli';z.className='maj-appli';z.setAttribute('role','status');
+    z.innerHTML=`<span>Mise à jour disponible : version ${esc(d.version)} (vous avez la ${esc(dansAppli)}).</span><button type="button" class="btn" data-id="${f.id}">Installer la mise à jour</button><button type="button" class="btn alt petit" id="maj-plus-tard">Plus tard</button>`;
+    document.body.prepend(z);
+    z.querySelector('[data-id]').onclick=e=>telecharger(e.currentTarget);
+    z.querySelector('#maj-plus-tard').onclick=()=>{plusTard=d.version;z.remove()};
+  }
   const ouvrir=A.ouvrir;
   A.ouvrir=async(...x)=>{
     await ouvrir(...x);
-    try{const d=await derniere();if(d&&plusRecente(d.version,dansAppli)){const b=document.querySelector('[data-o="applis"]');if(b)b.textContent='Applications • mise à jour'}}catch{}
+    verifierMaj();
+    if(!minuteur)minuteur=setInterval(verifierMaj,INTERVALLE);
   };
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)verifierMaj()});
 }
 })();

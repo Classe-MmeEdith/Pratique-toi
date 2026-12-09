@@ -5,7 +5,8 @@
 // que certaines origines), on ne l'embarque donc pas dans l'application.
 
 const path = require('path');
-const { app, BrowserWindow, Menu, shell } = require('electron');
+const { spawn } = require('child_process');
+const { app, BrowserWindow, Menu, shell, dialog } = require('electron');
 // La même application sert deux fois : élève (le site) et enseignant (/admin/).
 // Le champ « pratique » de package.json choisit l'adresse et la marque d'agent utilisateur ;
 // electron-builder.admin.json le remplace pour construire « Pratique-toi Admin ».
@@ -37,6 +38,60 @@ function openExternal(url) {
   } catch {
     /* URL invalide : on ignore */
   }
+}
+
+/* ---------- Mise à jour de l'application ----------
+   Le site vérifie les nouvelles versions toutes les ~6 minutes (commun/application.js pour les élèves,
+   admin/applications.js pour l'enseignante) et affiche un bouton « Installer la mise à jour ».
+   Ce bouton mène au fichier .exe de la release GitHub : l'application le télécharge elle-même,
+   montre la progression dans la barre des tâches, puis lance l'installateur et se ferme. */
+const DEPOT = '/Classe-MmeEdith/Pratique-toi/releases/download/';
+const INSTALLATEUR = /^Pratique-toi(-Admin)?-Setup-[\d.]+\.exe$/i;
+// Lien vers un fichier de release du dépôt (direct, ou lien signé donné par le serveur de la classe).
+function estFichierDeRelease(url) {
+  try {
+    const u = new URL(url);
+    if (u.protocol !== 'https:') return false;
+    if (u.hostname === 'github.com') return u.pathname.startsWith(DEPOT);
+    return /(^|\.)githubusercontent\.com$/.test(u.hostname) && /\.exe\b/i.test(decodeURIComponent(u.search + u.pathname));
+  } catch {
+    return false;
+  }
+}
+let majEnCours = false;
+function installerMiseAJour(item) {
+  const nom = item.getFilename();
+  const dest = path.join(app.getPath('temp'), nom);
+  item.setSavePath(dest);
+  majEnCours = true;
+  item.on('updated', (_e, etat) => {
+    const total = item.getTotalBytes();
+    if (mainWindow && etat === 'progressing' && total) mainWindow.setProgressBar(item.getReceivedBytes() / total);
+  });
+  item.once('done', async (_e, etat) => {
+    majEnCours = false;
+    if (mainWindow) mainWindow.setProgressBar(-1);
+    if (etat !== 'completed') {
+      dialog.showMessageBox(mainWindow, { type: 'error', title: 'Mise à jour', message: 'Le téléchargement de la mise à jour a échoué.', detail: 'Vérifiez la connexion Internet, puis réessayez.' });
+      return;
+    }
+    const { response } = await dialog.showMessageBox(mainWindow, {
+      type: 'info', title: 'Mise à jour', buttons: ['Installer maintenant', 'Plus tard'], defaultId: 0, cancelId: 1,
+      message: 'La mise à jour est téléchargée.',
+      detail: 'L’application va se fermer pendant l’installation. Vos réglages (dont « Se souvenir sur cet appareil ») sont gardés.',
+    });
+    if (response !== 0) return;
+    try {
+      spawn(dest, [], { detached: true, stdio: 'ignore' }).unref();
+      setTimeout(() => app.quit(), 500);
+    } catch {
+      shell.openPath(dest);
+    }
+  });
+}
+function telechargerMiseAJour(url) {
+  if (majEnCours) return;
+  if (mainWindow) mainWindow.webContents.downloadURL(url);
 }
 
 function loadSite() {
@@ -72,6 +127,7 @@ function createWindow() {
 
   // Liens target=_blank / window.open : le site reste dans l'appli, le reste part dans le navigateur.
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
+    if (estFichierDeRelease(url)) { telechargerMiseAJour(url); return { action: 'deny' }; }
     if (isSiteUrl(url)) {
       return { action: 'allow', overrideBrowserWindowOptions: { autoHideMenuBar: true, icon: path.join(__dirname, CONF.icon || 'build/icon.png') } };
     }
@@ -91,14 +147,16 @@ function createWindow() {
   // Navigation vers un autre domaine : ouvrir dans le navigateur par défaut.
   mainWindow.webContents.on('will-navigate', (event, url) => {
     if (url.startsWith('file:')) return; // page hors ligne locale
+    if (estFichierDeRelease(url)) { event.preventDefault(); telechargerMiseAJour(url); return; }
     if (!isSiteUrl(url)) {
       event.preventDefault();
       openExternal(url);
     }
   });
 
-  // Liens de téléchargement : laisser le navigateur gérer le fichier.
+  // Installateur de l'application : mise à jour intégrée. Autres téléchargements : le navigateur.
   mainWindow.webContents.session.on('will-download', (event, item) => {
+    if (INSTALLATEUR.test(item.getFilename())) { installerMiseAJour(item); return; }
     const url = item.getURL();
     event.preventDefault();
     if (/^https?:/i.test(url)) openExternal(url);

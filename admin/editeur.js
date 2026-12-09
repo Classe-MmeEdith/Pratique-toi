@@ -96,7 +96,7 @@ function dessiner(el){
       d.querySelectorAll('.q-ed').forEach((qd,qi)=>{s.questions[qi]=lireQ(qd,qd.dataset.t)})});
     cible.branche=$('#c-br').value;cible.dossier=$('#c-dos').value.trim().replace(/^\/+|\/+$/g,'');cible.nom=$('#c-nom').value.trim();
   };
-  const apercu=()=>{lire();$('#ap-t').textContent=fiche.titre;const p=problemes(fiche);$('#pb').innerHTML=p.length?`<p class="err">À corriger :</p><ul class="err">${p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="ok-msg">La fiche est prête ✓</p>';
+  const apercu=()=>{lire();$('#ap-t').textContent=fiche.titre;const p=problemes(fiche);$('#pb').innerHTML=p.length?`<p class="err">À corriger :</p><ul class="err">${p.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="ok-msg">La fiche est prête '+A.ICO.ok+'</p>';
     try{FicheMoteur.rendre($('#apercu'),fiche,{apercu:true})}catch(e){$('#apercu').textContent='Aperçu impossible : '+e.message}};
   const refaire=()=>{lire();dessiner(el)};
   apercu();
@@ -127,7 +127,7 @@ function dessiner(el){
     if(cible.chemin&&cible.chemin!==chemin&&confirm('Le nom ou le dossier a changé. Supprimer l’ancienne version ?'))ops.push({path:cible.chemin,del:1});
     A.occupe();await A.valider((cible.chemin?'Modification':'Nouvelle')+' fiche interactive : '+fiche.titre,ops,cible.branche);
     cible.chemin=chemin;cible.nom=nom;dessiner(el);
-    const ok=document.createElement('p');ok.className='ok-msg';ok.textContent='Fiche enregistrée ✓ Elle sera sur le site dans 1 à 2 minutes.';el.prepend(ok);scrollTo({top:0,behavior:'smooth'});
+    const ok=document.createElement('p');ok.className='ok-msg';ok.innerHTML='Fiche enregistrée '+A.ICO.ok+' Elle sera sur le site dans 1 à 2 minutes.';el.prepend(ok);scrollTo({top:0,behavior:'smooth'});
   })());
 }
 })();

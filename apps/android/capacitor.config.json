@@ -2,7 +2,7 @@
   "appId": "net.classemadameedith.pratiquetoi",
   "appName": "Pratique-toi",
   "webDir": "www",
-  "appendUserAgent": "PratiqueToiApp/1.0.0",
+  "appendUserAgent": "PratiqueToiApp/1.1.0",
   "backgroundColor": "#14213d",
   "server": {
     "url": "https://classemadameedith.net",

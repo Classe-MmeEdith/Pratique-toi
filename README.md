@@ -26,25 +26,32 @@ Quand vous téléversez un fichier dans une de ces branches, l’action **« Sit
 Connexion avec un jeton GitHub (autorisations *Contents* et *Actions* en lecture et écriture sur ce dépôt). Onglets :
 
 - **Tableau de bord** : taux de réussite et d’échec de chaque quiz et fiche, score moyen, questions et notions les plus ratées, résultats de chaque élève (tableau de couleurs), activité des 30 derniers jours, export CSV, impression. Filtres par matière et par période.
-- **Fichiers** : ajouter, renommer, supprimer des fichiers et des dossiers ; **masquer** un fichier ou un dossier (il reste dans GitHub mais disparaît du site) ; **programmer** la date de publication d’un fichier ; modifier une fiche interactive ; donner un quiz ou une fiche en devoir.
+- **Fichiers** : bouton **Téléverser ou créer des fichier(s)**, bouton **Téléverser un quiz** (un quiz en plusieurs fichiers : HTML, JS, CSS, images, sons… ; le suivi des résultats peut être ajouté automatiquement), recherche dans tous les dossiers, **dupliquer** un fichier ou le **déplacer** vers une autre matière ; ajouter, renommer, supprimer des fichiers et des dossiers ; **masquer** un fichier ou un dossier (il reste dans GitHub mais disparaît du site) ; **programmer** la date de publication d’un fichier ; modifier une fiche interactive ; donner un quiz ou une fiche en devoir.
 - **Élèves** : liste de la classe (prénom + initiale), mot de passe de la classe, seuil de réussite, affiche à imprimer, remise à zéro de fin d’année.
 - **Devoirs et annonces** : un devoir s’affiche dans « À faire » sur l’accueil jusqu’à sa date limite, avec le nombre d’élèves qui l’ont fait ; une annonce s’affiche entre deux dates.
 - **Matières** : créer une matière (la branche est créée automatiquement), changer le nom, la couleur, l’icône, l’ordre, masquer ou retirer une matière.
 - **Éditeur de fiches** : créer ou modifier une fiche interactive sans coder, avec un aperçu en direct.
+- **Éditeur de fichiers** : créer ou modifier un fichier texte (HTML, CSS, JS, JSON, Markdown, SVG…) directement dans une matière, avec un aperçu des pages HTML et des modèles prêts (quiz HTML relié au suivi des résultats, page, CSS, JS).
 
 ## Les fiches interactives
 
 Une fiche est un fichier `Nom.fiche.json` dans la branche d’une matière (l’éditeur les crée pour vous). L’élève répond, clique sur **Vérifier mes réponses**, voit ses corrections et peut **refaire ses erreurs**. Ses réponses sont gardées sur l’appareil s’il revient plus tard. Types de questions : texte à trous, choix multiple, vrai ou faux, cliquer sur les mots, associer, remettre en ordre, disposition rectangulaire, réponse libre. Le format est décrit en tête de `commun/fiche.js`.
 
-## Le mot de passe et les résultats des élèves
+## Le mot de passe, le profil et les résultats des élèves
 
-À l'ouverture du site, l'élève doit écrire le **mot de passe de la classe** (le code affiché dans l'onglet *Élèves*). S'il coche **« Se souvenir sur cet appareil »**, le navigateur le garde et il n'aura plus à l'écrire ; sans la case, il est redemandé à la prochaine visite. La vérification se fait auprès du serveur de la classe. Le même mot de passe est aussi demandé pour choisir son prénom avant d'envoyer un résultat.
+À l'ouverture du site, l'élève doit écrire le **mot de passe de la classe** (le code affiché dans l'onglet *Élèves*). S'il coche **« Se souvenir sur cet appareil »**, le navigateur le garde et il n'aura plus à l'écrire ; sans la case, il est redemandé à la prochaine visite. La vérification se fait auprès du serveur de la classe.
+
+Ensuite, l'élève **doit choisir son prénom** dans la liste de la classe : sans profil, pas d'accès aux fiches ni aux quiz. Le profil reste sur l'appareil ; le bouton **Changer** (en haut à droite) permet à un autre élève de prendre l'appareil. Les fiches déjà faites et les brouillons de fiches sont gardés **séparément pour chaque élève**. Si un élève est retiré de la liste, il doit rechoisir son prénom.
+
+**Mode aperçu** : si vous êtes connectée à l'espace enseignant dans le même navigateur, un bouton **Enseignante (aperçu)** apparaît dans la liste des prénoms. Vous pouvez alors tout essayer sans envoyer de résultat.
 
 Le score de chaque quiz et fiche est envoyé au serveur de la classe et apparaît dans le tableau de bord. Sans connexion, le résultat est gardé et renvoyé plus tard.
 
 > Le site est statique (GitHub Pages) : ce mot de passe cache le site et empêche l'accès normal, mais il ne chiffre pas les fichiers. Une personne qui connaîtrait l'adresse directe d'un PDF pourrait encore l'ouvrir. Pour un vrai contrôle d'accès, il faudrait servir les fichiers par le serveur de la classe.
 
 Le serveur de la classe est sur o2switch : `https://api.classemadameedith.net` (PHP + MySQL, base `rewo5703_pratique`). Son code est dans `api/`. Le fichier `api/config.php` (identifiants de la base) n’est **pas** dans GitHub : il existe seulement sur le serveur (modèle : `api/config.exemple.php`). Pour mettre l’API à jour, copiez les fichiers de `api/` dans le dossier `api.classemadameedith.net` du gestionnaire de fichiers cPanel ; les tables se créent ou se mettent à jour toutes seules à la connexion de l’enseignante (`installer.php`).
+
+Les quiz téléversés peuvent contenir plusieurs fichiers (HTML, JS, CSS, JSON, images, sons, vidéos, polices) : ils sont tous publiés. Les fichiers **PHP** sont gardés dans GitHub mais **ne s'exécutent pas** sur le site (GitHub Pages est statique).
 
 Pour envoyer leurs résultats, les quiz HTML incluent `<script src="/commun/suivi.js"></script>` et appellent `PratiqueSuivi.envoyer({...})` à la fin.
 
@@ -97,7 +104,11 @@ Le dossier `apps/` contient deux applications qui ouvrent le site en ligne (http
 
 **Clé de signature Android** : l’APK est signé avec `pratique-toi.jks`, gardé **hors du dépôt** (avec son fichier `keystore.properties`, à copier dans `apps/android/android/` pour construire). Gardez-en une copie de sauvegarde : sans cette clé, on ne peut plus publier de mise à jour installable par-dessus l’application.
 
-**Publier une version** : changez le numéro de version (`apps/desktop/package.json`, `apps/android/capacitor.config.json` → `appendUserAgent`, `apps/android/android/app/build.gradle` → `versionCode` + 1 et `versionName`), construisez, puis créez une *release* GitHub (`v1.0.1`, …) avec le `.apk` et le `.exe` en pièces jointes. La page d’accueil (`commun/application.js`) consulte la dernière release environ toutes les 7 minutes : les boutons de téléchargement apparaissent tout seuls, et les applications déjà installées affichent « Mise à jour disponible ».
+**Publier une version** : changez le numéro de version (`apps/desktop/package.json`, `apps/android/capacitor.config.json` → `appendUserAgent`, `apps/android/android/app/build.gradle` → `versionCode` + 1 et `versionName`), construisez, puis créez une *release* GitHub (`v1.0.1`, …) avec le `.apk` et le `.exe` en pièces jointes. La page d’accueil (`commun/application.js`) consulte la dernière release environ toutes les 6 minutes : les boutons de téléchargement apparaissent tout seuls, et les applications déjà installées affichent « Mise à jour disponible ».
+
+**Mise à jour intégrée** : dans les applications, le bouton **Installer la mise à jour** ne passe plus par le navigateur. L’application Windows télécharge le nouvel installateur (progression dans la barre des tâches), propose « Installer maintenant », lance l’installateur puis se ferme. L’application Android télécharge le nouvel APK et ouvre l’installateur d’Android ; la première fois, Android demande d’autoriser « Installer des applis inconnues » pour Pratique-toi. Les réglages (dont « Se souvenir sur cet appareil ») sont gardés. L’application enseignant vérifie aussi toutes les ~6 minutes (avec le jeton, car ses versions sont des brouillons) et affiche un bandeau en haut de l’espace enseignant.
+
+La page d’accueil relit aussi la liste des documents toutes les ~6 minutes : un nouveau document apparaît sans recharger la page.
 
 ### Les applications enseignant
 

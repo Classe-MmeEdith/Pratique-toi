@@ -69,3 +69,4 @@ h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.08;text-wrap:bala
 .fi-score .big{font:800 clamp(44px,8vw,72px)/1 "Baloo 2",sans-serif;color:var(--c)}
 .fi-vide{border:2px dashed var(--line);border-radius:16px;padding:20px;color:var(--muted)}
 @media print{.fi-fin,.fi-say,.fi-top a{display:none}.fi-top{background:none;color:#000}.fi-q{break-inside:avoid;box-shadow:none}}
+.fi-illu{display:block;width:110px;height:auto;margin:0 auto 6px}

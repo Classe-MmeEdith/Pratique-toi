@@ -15,6 +15,9 @@
 (()=>{
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+/* Illustrations du bilan */
+const TROPHEE='<svg class="fi-illu" viewBox="0 0 120 100" aria-hidden="true"><path d="M38 12h44v26a22 22 0 0 1-44 0z" fill="#f6c76b"/><path d="M38 18H24a14 14 0 0 0 16 22M82 18h14a14 14 0 0 1-16 22" fill="none" stroke="#f6c76b" stroke-width="6"/><rect x="54" y="58" width="12" height="14" fill="#d89e00"/><rect x="40" y="72" width="40" height="12" rx="3" fill="#8a5a2b"/><path d="M60 20l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#fff"/><circle cx="16" cy="20" r="3" fill="#9bc1f5"/><circle cx="106" cy="54" r="3" fill="#ff9d96"/><path d="M102 14l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#f6c76b"/></svg>';
+const CRAYON='<svg class="fi-illu" viewBox="0 0 120 100" aria-hidden="true"><rect x="22" y="14" width="58" height="74" rx="6" fill="#fff" stroke="#e4dfd3" stroke-width="3"/><path d="M32 32h38M32 46h30M32 60h34" stroke="#b2bacb" stroke-width="5" stroke-linecap="round"/><g transform="rotate(35 84 60)"><rect x="78" y="20" width="14" height="58" rx="2" fill="#f6c76b"/><path d="M78 78l7 14 7-14z" fill="#f3d9b1"/><rect x="78" y="14" width="14" height="8" rx="2" fill="#ff9d96"/></g></svg>';
 const melanger=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 
 /* Comparaison tolérante : majuscules, accents, espaces, ponctuation finale, virgule décimale. */
@@ -147,7 +150,8 @@ const TYPES={
 
 function rendre(racine,fiche,opt={}){
   opt=Object.assign({activite:'',apercu:false,quandFini:null},opt);
-  const cle='pt_fiche:'+opt.activite;
+  /* Brouillon séparé par élève : sur un appareil partagé, chacun retrouve ses propres réponses. */
+  const cle='pt_fiche:'+(window.PratiqueAcces?PratiqueAcces.cleEleve()+':':'')+opt.activite;
   const debut=Date.now();
   const liste=[];
   let h='';
@@ -197,7 +201,7 @@ function rendre(racine,fiche,opt={}){
     const pct=total?Math.round(score/total*100):0;
     const msg=pct>=90?'Excellent travail !':pct>=70?'Très bien ! Regarde les corrections en rouge.':pct>=50?'Bon effort ! Relis les explications et réessaie.':'Continue : relis ta leçon, puis refais la fiche.';
     const bilan=racine.querySelector('#fi-bilan');
-    bilan.innerHTML=`<div class="fi-score" role="status"><div class="big">${String(score).replace('.',',')} / ${total}</div><p><b>${pct} %</b> — ${msg}</p>
+    bilan.innerHTML=`<div class="fi-score" role="status">${pct>=70?TROPHEE:CRAYON}<div class="big">${String(score).replace('.',',')} / ${total}</div><p><b>${pct} %</b> — ${msg}</p>
       <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button type="button" class="fi-btn" id="fi-refaire">Refaire mes erreurs</button><button type="button" class="fi-btn alt" id="fi-tout">Tout recommencer</button></div></div>`;
     racine.querySelector('#fi-verif').disabled=true;
     bilan.scrollIntoView({behavior:'smooth',block:'center'});

@@ -24,6 +24,8 @@ function activiteCourante(){
 }
 const matiereDe=a=>{const s=a.split('/');return s[0]==='matieres'?s[1]||'':''};
 
+const PERSO='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="vertical-align:-3px;margin-right:6px"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M3.5 21c.8-4.6 4.2-7 8.5-7s7.7 2.4 8.5 7z" fill="currentColor"/></svg>';
+const COCHE='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="vertical-align:-3px;margin-right:8px"><circle cx="12" cy="12" r="11" fill="#2E7D32"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 /* ---------- styles de la fenêtre ---------- */
 const css=`.pts-dlg{width:min(520px,94vw);border:0;border-radius:20px;padding:0;background:var(--card,#fff);color:var(--ink,#14213d);font:17px/1.5 Nunito,system-ui,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.35)}
 .pts-dlg::backdrop{background:rgba(10,14,24,.6)}
@@ -38,11 +40,12 @@ const css=`.pts-dlg{width:min(520px,94vw);border:0;border-radius:20px;padding:0;
 .pts-dlg :focus-visible{outline:4px solid #1f6fb5;outline-offset:3px}
 .pts-toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;background:#14213d;color:#fff;border-radius:99px;padding:10px 20px;font:700 16px Nunito,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.3)}
 .pts-chip{position:fixed;right:12px;top:12px;z-index:40;display:flex;gap:6px;align-items:center;background:var(--card,#fff);color:var(--ink,#14213d);border:2px solid var(--line,#e4dfd3);border-radius:99px;padding:4px 6px 4px 14px;font:700 14px Nunito,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.pts-chip.apercu{background:#14213d;color:#fbf8f1;border-color:#14213d}.pts-chip.apercu button{color:#f6c76b}
 .pts-chip button{font:inherit;border:0;background:none;color:#1F5FBF;text-decoration:underline;cursor:pointer;min-height:36px;padding:0 8px}
 @media print{.pts-chip,.pts-toast{display:none}}`;
 function styles(){if(document.getElementById('pts-css'))return;const s=document.createElement('style');s.id='pts-css';s.textContent=css;document.head.appendChild(s)}
 
-function toast(t){styles();const d=document.createElement('div');d.className='pts-toast';d.setAttribute('role','status');d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}
+function toast(t,ok){styles();const d=document.createElement('div');d.className='pts-toast';d.setAttribute('role','status');d.textContent=t;if(ok)d.insertAdjacentHTML('afterbegin',COCHE);document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}
 
 /* ---------- choisir son prénom ---------- */
 function demanderIdentite(){
@@ -93,17 +96,22 @@ async function viderFile(){
   for(const r of f){try{await poster(r)}catch(e){if(!e.definitif)reste.push(r)}}
   ecrire(FILE,reste.length?reste.slice(-50):null);
 }
+/* Profil obligatoire : passe par le portail de commun/acces.js ; sinon (page sans acces.js), l'ancienne fenêtre. */
+const choisirProfil=m=>window.PratiqueAcces&&PratiqueAcces.choisirProfil?PratiqueAcces.choisirProfil(m).then(id=>{majPuce();return id}):demanderIdentite();
+/* Activités réussies, séparées par élève (appareils partagés). */
+const cleFaits=id=>'pt_faits:'+(id?(id.apercu?'apercu':'e'+id.eleve):'anonyme');
 async function envoyer(d){
   let id=lire(CLE);
-  if(!id)id=await demanderIdentite();
+  if(!id)id=await choisirProfil();
   if(!id){toast('Résultat non envoyé (pas de prénom choisi).');return false}
   const activite=d.activite||activiteCourante();
-  const faits=lire('pt_faits')||{};faits[activite]=Math.round((+d.score||0)/(+d.total||1)*100);ecrire('pt_faits',faits);
+  const faits=lire(cleFaits(id))||{};faits[activite]=Math.round((+d.score||0)/(+d.total||1)*100);ecrire(cleFaits(id),faits);
+  if(id.apercu){toast('Mode aperçu : résultat non envoyé.');return false}
   const r={code:id.code,eleve:id.eleve,activite,titre:d.titre||document.title,matiere:d.matiere||matiereDe(activite),type:d.type||'quiz',
     score:+d.score||0,total:+d.total||0,duree:Math.round(d.duree||0),reponses:(d.reponses||[]).slice(0,200)};
-  try{await poster(r);toast('Résultat envoyé à ton enseignante ✓');viderFile();return true}
+  try{await poster(r);toast('Résultat envoyé à ton enseignante',true);viderFile();return true}
   catch(e){
-    if(e.definitif){ecrire(CLE,null);majPuce();toast('Ton code ou ton prénom a changé. Choisis-le de nouveau.');return false}
+    if(e.definitif){ecrire(CLE,null);majPuce();toast('Ton code ou ton prénom a changé. Choisis-le de nouveau.');choisirProfil('Ton code ou ton prénom a changé. Choisis-le de nouveau.');return false}
     const f=lire(FILE)||[];f.push(r);ecrire(FILE,f.slice(-50));toast('Résultat gardé : il sera envoyé plus tard.');return false}
 }
 
@@ -113,13 +121,16 @@ function majPuce(){
   if(!document.body||window.PratiqueSuivi_sansPuce)return;
   styles();const id=lire(CLE);
   if(!puce){puce=document.createElement('div');puce.className='pts-chip';document.body.appendChild(puce)}
-  puce.innerHTML=id?`<span>👤 ${esc(id.nom)}</span><button type="button">Changer</button>`:`<span>Pas connecté</span><button type="button">Choisir mon prénom</button>`;
-  puce.querySelector('button').onclick=()=>demanderIdentite();
+  puce.classList.toggle('apercu',!!(id&&id.apercu));
+  puce.innerHTML=id?`<span>${PERSO}${id.apercu?'Aperçu enseignante':esc(id.nom)}</span><button type="button">Changer</button>`:`<span>Pas connecté</span><button type="button">Choisir mon prénom</button>`;
+  puce.querySelector('button').onclick=()=>choisirProfil();
 }
 
-window.PratiqueSuivi={API,envoyer,demanderIdentite,identite:()=>lire(CLE),activiteCourante,
+window.PratiqueSuivi={API,envoyer,demanderIdentite:choisirProfil,identite:()=>lire(CLE),activiteCourante,
+  faits:()=>lire(cleFaits(lire(CLE)))||{},
   deconnecter:()=>{ecrire(CLE,null);majPuce()}};
 const pret=()=>{majPuce();viderFile()};
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',pret):pret();
 addEventListener('online',viderFile);
+addEventListener('pt-identite',()=>majPuce());
 })();

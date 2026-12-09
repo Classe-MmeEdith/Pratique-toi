@@ -136,7 +136,7 @@ A.ajouterOnglet('devoirs','Devoirs et annonces',async(el,arg)=>{
   const actifs=etat.eleves.filter(e=>e.actif);
   el.innerHTML=`<h2>Devoirs et annonces</h2><div class="grille2">
   <div class="panneau form"><h3 style="margin-top:0">Donner un devoir</h3><p class="info">Le devoir s’affiche en haut de la page d’accueil, dans « À faire », jusqu’à la date limite.</p>
-   <label>Activité<select id="d-act">${A.cfg.matieres.map(m=>{const l=acts.filter(a=>a.matiere===m.id);return l.length?`<optgroup label="${esc(m.nom)}">${l.map(a=>`<option value="${esc(a.chemin)}" ${arg&&arg.activite===a.chemin?'selected':''}>${a.type==='fiche'?'📝 ':'🎮 '}${esc(a.titre)}</option>`).join('')}</optgroup>`:''}).join('')}</select></label>
+   <label>Activité<select id="d-act">${A.cfg.matieres.map(m=>{const l=acts.filter(a=>a.matiere===m.id);return l.length?`<optgroup label="${esc(m.nom)}">${l.map(a=>`<option value="${esc(a.chemin)}" ${arg&&arg.activite===a.chemin?'selected':''}>${a.type==='fiche'?'Fiche · ':'Quiz · '}${esc(a.titre)}</option>`).join('')}</optgroup>`:''}).join('')}</select></label>
    <div class="rang"><label>Pour le<input type="date" id="d-ech" value="${dans7}" min="${auj}"></label></div>
    <label>Consigne (facultatif)<input id="d-cons" maxlength="300" placeholder="Ex. : fais au moins 80 %"></label>
    <p><button class="btn" id="d-ok" type="button">Donner le devoir</button></p></div>

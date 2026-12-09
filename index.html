@@ -39,11 +39,19 @@ button,input,a.btn{font:inherit}
 .top h1{font-size:clamp(32px,5vw,52px)}
 .top p{margin:6px 0 0;color:#d4dbe8}
 .maj{font-size:14px;color:#b9c3d6;white-space:nowrap}
+.droite{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.deco{width:clamp(120px,16vw,200px);height:auto}
+@media(max-width:560px){.deco{display:none}}
 .demo{max-width:1180px;margin:0 auto 14px;background:#f6c76b;color:#14213d;border-radius:12px;padding:10px 16px;font-weight:700;font-size:15px}
 </style>
 <header class="top"><div class="in">
   <div><h1 id="titre">Le site de la classe</h1><p id="desc">Diaporamas, fiches, corrigés et quiz de la classe.</p></div>
-  <span class="maj" id="maj"></span>
+  <span class="droite"><svg class="deco" viewBox="0 0 220 120" aria-hidden="true">
+    <rect x="8" y="58" width="58" height="50" rx="8" fill="#C62828"/><rect x="8" y="58" width="58" height="14" rx="6" fill="#9e1f1f"/><path d="M24 58v-8a13 13 0 0 1 26 0v8" fill="none" stroke="#9e1f1f" stroke-width="6"/><rect x="26" y="80" width="22" height="16" rx="4" fill="#f6c76b"/>
+    <g transform="rotate(-12 120 80)"><rect x="80" y="70" width="90" height="16" rx="3" fill="#f6c76b"/><path d="M170 70l20 8-20 8z" fill="#f3d9b1"/><path d="M186 76.5l4 1.5-4 1.5z" fill="#14213d"/><rect x="74" y="70" width="12" height="16" rx="3" fill="#ff9d96"/><rect x="84" y="70" width="5" height="16" fill="#b2bacb"/></g>
+    <rect x="132" y="88" width="44" height="22" rx="3" fill="#1F5FBF"/><rect x="128" y="96" width="52" height="16" rx="3" fill="#2E7D32"/><rect x="140" y="80" width="36" height="10" rx="2" fill="#6A1B9A"/>
+    <path d="M196 20l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z" fill="#f6c76b"/><circle cx="104" cy="18" r="4" fill="#9bc1f5"/><circle cx="178" cy="54" r="3" fill="#9be3a6"/>
+  </svg><span class="maj" id="maj"></span></span>
 </div></header>
 
 <style>
@@ -91,6 +99,8 @@ input[type=search]{min-height:48px;width:min(300px,100%);border:2px solid var(--
 .btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
 .btn[aria-disabled=true]{opacity:.5;pointer-events:none}
 .vide{border:2px dashed var(--line);border-radius:16px;padding:20px;color:var(--muted)}
+.vide .illu{display:block;width:150px;height:auto;margin:0 auto 10px;color:var(--ink)}
+.mini{width:1.05em;height:1.05em;vertical-align:-.15em;flex:none}
 .vide code{background:var(--line);border-radius:6px;padding:1px 6px;color:var(--ink)}
 </style>
 <style>
@@ -150,6 +160,12 @@ const ICONES={
   coeur:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42S6 30 6 17a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 13-18 25-18 25z" fill="#fff"/></svg>',
   bulle:'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 8h32a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H20l-9 8v-8H8a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z" fill="#fff"/><path d="M15 15v12M15 21h7M22 15v12M29 19v8M29 15.5v.1" style="stroke:var(--c)" stroke-width="3.5" stroke-linecap="round"/></svg>'
 };
+/* Petites images SVG (remplacent les émojis) et illustrations des écrans vides. */
+const COCHE='<svg class="mini" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const MEGAPHONE='<svg class="mini" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4a1 1 0 0 0 1 1h2l4 4V5L6 9H4a1 1 0 0 0-1 1z" fill="currentColor"/><path d="M10 7l9-4v18l-9-4z" fill="currentColor" opacity=".75"/><path d="M21 9.5v5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const ILLU_VIDE='<svg class="illu" viewBox="0 0 160 110" aria-hidden="true"><ellipse cx="80" cy="102" rx="60" ry="6" fill="currentColor" opacity=".12"/><path d="M22 34a6 6 0 0 1 6-6h30l10 10h64a6 6 0 0 1 6 6v50a6 6 0 0 1-6 6H28a6 6 0 0 1-6-6z" style="fill:var(--c)" opacity=".9"/><path d="M30 46h100v44a4 4 0 0 1-4 4H34a4 4 0 0 1-4-4z" fill="#fff" opacity=".95"/><circle cx="66" cy="66" r="3.5" fill="#14213d"/><circle cx="94" cy="66" r="3.5" fill="#14213d"/><path d="M68 76q12 8 24 0" fill="none" stroke="#14213d" stroke-width="3" stroke-linecap="round"/><path d="M122 18l4 8 8 1-6 6 2 8-8-4-8 4 2-8-6-6 8-1z" fill="#f6c76b"/></svg>';
+const ILLU_LOUPE='<svg class="illu" viewBox="0 0 160 110" aria-hidden="true"><ellipse cx="80" cy="102" rx="54" ry="6" fill="currentColor" opacity=".12"/><rect x="30" y="16" width="64" height="80" rx="8" fill="#fff" stroke="currentColor" stroke-opacity=".25" stroke-width="3"/><path d="M42 34h40M42 48h30M42 62h36" stroke="currentColor" stroke-opacity=".3" stroke-width="5" stroke-linecap="round"/><circle cx="104" cy="58" r="22" fill="none" style="stroke:var(--c)" stroke-width="8"/><path d="M120 74l18 18" style="stroke:var(--c)" stroke-width="10" stroke-linecap="round"/></svg>';
+const ILLU_WIFI='<svg class="illu" viewBox="0 0 160 110" aria-hidden="true"><path d="M30 46a72 72 0 0 1 100 0M46 62a48 48 0 0 1 68 0M62 78a24 24 0 0 1 36 0" fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="9" stroke-linecap="round"/><circle cx="80" cy="92" r="7" fill="currentColor" opacity=".5"/><path d="M40 20l80 80" stroke="#C62828" stroke-width="9" stroke-linecap="round"/></svg>';
 const DOSSIER='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 8a2 2 0 0 1 2-2h7l3 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="currentColor"/></svg>';
 const TYPES={tout:'Tout',fiche:'Fiches interactives',pdf:'PDF',html:'Quiz et pages',image:'Images'};
 
@@ -179,7 +195,8 @@ const quand=d=>{const t=new Date(d);return isNaN(t)?'':t.toLocaleDateString('fr-
 const recent=d=>Date.now()-new Date(d)<7*864e5;
 const titreDe=f=>f.titre||joli(f.nom.replace(/\.fiche\.json$/i,''));
 const lienFiche=f=>'fiche.html?f='+encodeURIComponent(f.chemin);
-const faits=()=>{try{return JSON.parse(localStorage.getItem('pt_faits')||'{}')}catch(e){return {}}};
+/* Activités faites par l'élève choisi (profil obligatoire, voir commun/acces.js). */
+const faits=()=>window.PratiqueSuivi&&PratiqueSuivi.faits?PratiqueSuivi.faits():{};
 
 const casiers=document.getElementById('casiers'),panneau=document.getElementById('panneau'),visio=document.getElementById('visio');
 let data=null,cle='',filtre='tout',cherche='';
@@ -215,7 +232,7 @@ function carte(f,k){
     <div class="ttl"><div>${esc(joli(f.nom))}${nv}<div class="sub">${meta}</div></div></div>
     <div class="acts"><a class="btn alt" href="${esc(u)}" download ${demo?'aria-disabled="true"':''}>Télécharger</a></div></li>`;
   if(f.type==='fiche'){const ok=faits()[f.chemin];
-    return `<li class="doc"><div class="ttl">${icone(f)}<div>${esc(titreDe(f))}${nv}${ok?'<span class="nouv" style="background:#9be3a6">Fait ✓</span>':''}<div class="sub">${[f.questions?f.questions+' questions':'',quand(f.date)].filter(Boolean).join(' · ')}</div></div></div>
+    return `<li class="doc"><div class="ttl">${icone(f)}<div>${esc(titreDe(f))}${nv}${ok?'<span class="nouv" style="background:#9be3a6">Fait '+COCHE+'</span>':''}<div class="sub">${[f.questions?f.questions+' questions':'',quand(f.date)].filter(Boolean).join(' · ')}</div></div></div>
     <div class="acts"><a class="btn" href="${demo?'#':esc(lienFiche(f))}" ${demo?'aria-disabled="true"':''}>${ok?'Refaire la fiche':'Faire la fiche'}</a></div></li>`}
   const acts=f.type==='pdf'
     ?`<button class="btn" type="button" data-k="${k}" ${demo?'aria-disabled="true"':''}>Voir</button><a class="btn alt" href="${esc(u)}" download ${demo?'aria-disabled="true"':''}>Télécharger</a>`
@@ -228,9 +245,9 @@ function dessinerPanneau(){
   panneau.style.setProperty('--c',m.couleur);panneau.setAttribute('aria-labelledby','t-'+ID(m));
   let h=`<div class="tete"><h2>${esc(m.nom)}</h2>`;
   if(!m.present){
-    panneau.innerHTML=h+`</div><p class="vide">Cette section est prête. Pour la remplir, créez la branche <code>${esc(m.branche)}</code> dans le dépôt GitHub, à partir de <code>main</code>, et téléversez-y vos fichiers.</p>`;return;
+    panneau.innerHTML=h+`</div><p class="vide">${ILLU_VIDE}Cette section est prête. Pour la remplir, créez la branche <code>${esc(m.branche)}</code> dans le dépôt GitHub, à partir de <code>main</code>, et téléversez-y vos fichiers.</p>`;return;
   }
-  if(!m.fichiers.length){panneau.innerHTML=h+`</div><p class="vide">Aucun document pour le moment. Les fichiers PDF, les quiz HTML et les images téléversés dans la branche <code>${esc(m.branche)}</code> apparaîtront ici.</p>`;return}
+  if(!m.fichiers.length){panneau.innerHTML=h+`</div><p class="vide">${ILLU_VIDE}Aucun document pour le moment. Les fichiers PDF, les quiz HTML et les images téléversés dans la branche <code>${esc(m.branche)}</code> apparaîtront ici.</p>`;return}
   const types=['tout',...['fiche','pdf','html','image'].filter(t=>m.fichiers.some(f=>f.type===t))];
   h+=`<div class="outils"><input type="search" id="cherche" placeholder="Chercher un document" aria-label="Chercher un document dans ${esc(m.nom)}" value="${esc(cherche)}">
     ${types.length>2?`<div class="filtres" role="group" aria-label="Type de document">${types.map(t=>`<button class="filtre" type="button" data-t="${t}" aria-pressed="${t===filtre}">${TYPES[t]}</button>`).join('')}</div>`:''}</div></div>`;
@@ -242,7 +259,7 @@ function dessinerPanneau(){
   const noms=Object.keys(groupes).sort((a,b)=>a===''?-1:b===''?1:collator.compare(a,b));
   h+=noms.length?noms.map(d=>`<section class="dossier"><h3>${DOSSIER}${esc(d?d.split('/').join(' › '):'Général')} <small>${groupes[d].length}</small></h3>
     <ul class="grille">${groupes[d].sort((a,b)=>collator.compare(a.f.nom,b.f.nom)).map(({f,k})=>carte(f,k).replace('<li class="doc"',`<li class="doc" id="d-${k}"`)).join('')}</ul></section>`).join('')
-    :'<p class="vide">Aucun document ne correspond à ta recherche.</p>';
+    :'<p class="vide">'+ILLU_LOUPE+'Aucun document ne correspond à ta recherche.</p>';
   panneau.innerHTML=h;
   const s=document.getElementById('cherche');
   s.oninput=()=>{cherche=s.value;const pos=s.selectionStart;dessinerPanneau();const n=document.getElementById('cherche');n.focus();n.setSelectionRange(pos,pos)};
@@ -278,11 +295,26 @@ function demarrer(d){
   const h=location.hash.slice(1);
   choisir(d.matieres.some(m=>ID(m)===h)?h:ID(d.matieres[0]));
 }
+/* Changement d'élève : badges « Fait » et devoirs de ce profil. */
+addEventListener('pt-identite',()=>{if(data){dessinerPanneau();tableauClasse()}});
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(data&&h!==cle&&data.matieres.some(m=>ID(m)===h))choisir(h)});
 
 /* Sans Internet (page gardée en cache, surtout dans l'application) : pas d'exemples trompeurs, un message clair. */
-const horsLigne=()=>{panneau.innerHTML='<p class="vide">Pas de connexion Internet. Vérifie le Wi-Fi, puis <a href="" onclick="location.reload();return false">réessaie</a>.</p>'};
+const horsLigne=()=>{panneau.innerHTML='<p class="vide">'+ILLU_WIFI+'Pas de connexion Internet. Vérifie le Wi-Fi, puis <a href="" onclick="location.reload();return false">réessaie</a>.</p>'};
 window.addEventListener('online',()=>{if(!data)location.reload()});
+/* Nouveaux documents sans recharger la page : contenu.json est relu toutes les ~6 minutes (onglet visible). */
+async function rafraichir(){
+  if(document.hidden||!data||data.demo)return;
+  let d;try{const r=await fetch('contenu.json',{cache:'no-store'});if(!r.ok)return;d=await r.json()}catch(e){return}
+  if(!d||d.genere===data.genere)return;
+  data=d;
+  if(d.genere)document.getElementById('maj').textContent='Mis à jour le '+quand(d.genere);
+  if(!d.matieres.some(m=>ID(m)===cle))cle=ID(d.matieres[0]);
+  const garde=cherche,f=filtre;dessinerCasiers();dessinerPanneau();cherche=garde;filtre=f;
+  tableauClasse();
+}
+setInterval(rafraichir,6*60*1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)rafraichir()});
 fetch('contenu.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(demarrer).catch(()=>navigator.onLine===false?horsLigne():demarrer(DEMO)).then(tableauClasse);
 
 /* Annonces et devoirs de l'enseignante (API o2switch). Rien ne s'affiche si l'API ne répond pas. */
@@ -292,11 +324,11 @@ async function tableauClasse(){
   const tous=data?data.matieres.flatMap(m=>m.fichiers.map(f=>Object.assign({m},f))):[];
   const fait=faits(),auj=new Date().toISOString().slice(0,10);
   let h='';
-  (d.annonces||[]).forEach(a=>{h+=`<div class="annonce" role="note"><b>📣 Message de ton enseignante</b><p>${esc(a.texte)}</p></div>`});
+  (d.annonces||[]).forEach(a=>{h+=`<div class="annonce" role="note"><b>${MEGAPHONE} Message de ton enseignante</b><p>${esc(a.texte)}</p></div>`});
   const dv=(d.devoirs||[]).filter(x=>x.echeance>=auj);
   if(dv.length)h+=`<div class="afaire"><h3>À faire</h3><ul>${dv.map(x=>{const f=tous.find(t=>t.chemin===x.activite);const href=!f?'#':f.type==='fiche'?lienFiche(f):urlDe(f.chemin);
     const jours=Math.round((new Date(x.echeance+'T12:00')-new Date(auj+'T12:00'))/864e5);
-    return `<li class="${fait[x.activite]?'fait':''}"><a class="btn" href="${esc(href)}" style="--c:${esc(f?f.m.couleur:'#14213d')}">${fait[x.activite]?'✓ ':''}${esc(x.titre)}</a>
+    return `<li class="${fait[x.activite]?'fait':''}"><a class="btn" href="${esc(href)}" style="--c:${esc(f?f.m.couleur:'#14213d')}">${fait[x.activite]?COCHE:''}${esc(x.titre)}</a>
     <span>${f?esc(f.m.nom)+' · ':''}${jours<=0?'<b>aujourd’hui</b>':jours===1?'<b>demain</b>':'pour le '+quand(x.echeance+'T12:00')}${x.consigne?' — '+esc(x.consigne):''}</span></li>`}).join('')}</ul></div>`;
   zone.innerHTML=h;zone.hidden=!h;
 }
