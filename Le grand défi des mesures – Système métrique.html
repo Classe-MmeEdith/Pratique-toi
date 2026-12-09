@@ -103,6 +103,7 @@ dialog.viewer::backdrop{background:rgba(10,14,24,.6)}
 .viewer iframe{display:block;width:100%;height:calc(100% - 66px);border:0;background:#525659}
 @media(max-width:600px){.answers{grid-template-columns:minmax(0,1fr)}.ans{min-height:58px;font-size:17px}.fig{height:96px}.pic svg{width:120px;height:120px}.numf input,.unit{font-size:26px}}
 </style>
+<script src="/commun/suivi.js"></script>
 </head>
 <body>
 <header class="top">
@@ -211,22 +212,25 @@ const ro=new ResizeObserver(drawTrack);ro.observe(svg);
 
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 
+/* Profil élève (commun/acces.js) : si un profil est choisi, on affiche son nom au lieu du champ prénom. */
+function joueur(){try{const id=window.PratiqueSuivi&&PratiqueSuivi.identite();return id&&id.nom?String(id.nom):''}catch(e){return ''}}
 function start(){
   app.dataset.v='start';
+  const jn=joueur();
   app.innerHTML=`<h2 style="font-size:32px">${esc(TXT.start)}</h2>
   <p>${Q.length} questions sur ${esc(TXT.theme)}. Chaque bonne réponse te fait avancer ! Certaines questions te demandent de <strong>cliquer sur une unité</strong> ou d’<strong>écrire le nombre</strong> toi-même.</p>
-  <label for="nom">Ton prénom</label><br><input type="text" id="nom" value="${esc(st.name)}" autocomplete="off" placeholder="Ex. : Amina">
+  ${jn?`<p class="joueur">Joueur : <strong>${esc(jn)}</strong></p>`:`<label for="nom">Ton prénom</label><br><input type="text" id="nom" value="${esc(st.name)}" autocomplete="off" placeholder="Ex. : Amina">`}
   <div class="opts"><label><input type="checkbox" id="mel" ${st.shuffle?'checked':''}> Mélanger les questions</label>
   <label><input type="checkbox" id="chr" ${st.chrono?'checked':''}> Mode chrono (30 secondes par question)</label></div>
   <div class="row"><button class="btn" id="go">${esc(TXT.go)}</button></div>`;
   document.getElementById('go').onclick=()=>{
-    st.name=document.getElementById('nom').value.trim();try{localStorage.setItem('quizNom',st.name)}catch(e){}
+    if(jn)st.name=jn;else{st.name=document.getElementById('nom').value.trim();try{localStorage.setItem('quizNom',st.name)}catch(e){}}
     st.shuffle=document.getElementById('mel').checked;st.chrono=document.getElementById('chr').checked;
     begin([...Q.keys()]);
   };
   drawTrack();
 }
-function begin(ids){st.order=st.shuffle?shuffle(ids):ids;st.i=0;st.score=0;st.res=[];show()}
+function begin(ids){st.t0=Date.now();st.envoye=false;st.order=st.shuffle?shuffle(ids):ids;st.i=0;st.score=0;st.res=[];show()}
 
 function show(){
   clearInterval(st.t);st.locked=false;app.dataset.v='q';
@@ -281,7 +285,7 @@ function answer(k,val){
   const last=st.i===st.order.length-1;
   fb.className='fb show '+(ok?'ok':'no');
   fb.innerHTML=`<b>${ok?'Bravo, bonne réponse !':(k===-1?'Temps écoulé !':'Pas tout à fait…')}</b><br>${ok?'':'La bonne réponse : <strong>'+esc(bonneReponse(q))+'</strong>. '}${esc(q.e)}
-  <div class="row"><button class="btn" id="nx">${last?'Voir mon résultat':'Question suivante'}</button></div>`;
+  <div class="row"><button class="btn" id="nx">${last?'Terminer':'Question suivante'}</button></div>`;
   const nx=document.getElementById('nx');nx.onclick=()=>{st.i++;last?end():show()};nx.focus({preventScroll:true});
   app.querySelector('.meta span:last-child').textContent='Points : '+st.score;
 }
@@ -299,6 +303,10 @@ function end(){
   const msg=pct>=80?'Bravo ! Tu maîtrises très bien les mesures.':pct>=70?'Très bon travail ! Revois les questions manquées.':pct>=50?'Bon effort ! Relis tes repères et ton escalier des préfixes, puis réessaie.':'Continue ! Relis ta routine en 4 étapes, puis refais le quiz.';
   const by={};st.res.forEach(r=>{const s=Q[r.n].c;by[s]=by[s]||[0,0];by[s][1]++;if(r.ok)by[s][0]++});
   const miss=st.res.filter(r=>!r.ok);
+  /* Résultat envoyé au tableau de bord de l'enseignante (quiz complet seulement, une fois). */
+  if(window.PratiqueSuivi&&st.order.length===Q.length&&!st.envoye){st.envoye=true;
+    PratiqueSuivi.envoyer({titre:document.title,type:'quiz',score:st.score,total:tot,duree:(Date.now()-(st.t0||Date.now()))/1000,
+      reponses:st.res.map(r=>{const q=Q[r.n];return {n:r.n,notion:NAMES[q.c]||q.c||'',enonce:(String(q.q||'')+(Array.isArray(q.w)?' « '+q.w.join(' ')+' »':'')).slice(0,290),ok:!!r.ok}})})}
   app.innerHTML=`<h2 style="font-size:30px">${st.name?esc(st.name)+', tu as':'Tu as'} ${esc(TXT.goal)} !</h2>
   <p class="big">${st.score} / ${tot}</p><p style="margin-top:0"><strong>${pct} %</strong> – ${msg}</p>
   <table><thead><tr><th>Notion</th><th style="text-align:right">Réussi</th></tr></thead><tbody>
@@ -314,6 +322,7 @@ function end(){
 
 document.addEventListener('keydown',ev=>{if(app.dataset.v!=='q'||st.locked||document.getElementById('viewer').open)return;if(ev.target.tagName==='INPUT')return;const n=st.order[st.i];if(Q[n].t!=='qcm')return;const k='1234'.indexOf(ev.key);if(k>=0&&k<Q[n].o.length)answer(k)});
 start();
+{const re=()=>{if(app.dataset.v==='start')start()};addEventListener('load',re);addEventListener('pt-identite',re);}
 
 /* =========================================================
    DOCUMENTS PDF – comme dans les autres quiz : sur GitHub Pages,
