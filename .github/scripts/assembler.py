@@ -90,12 +90,31 @@ def est_masque(cle, masques, progs, aujourdhui):
     return bool(des and des > aujourdhui)
 
 
+PAGES_VERSIONNEES = ('index.html', 'fiche.html', 'admin/index.html', 'admin/apercu.html')
+
+
+def versionner_scripts():
+    """Ajoute ?v=<commit> aux scripts et styles du site (pas aux adresses externes).
+    GitHub Pages laisse les navigateurs garder les fichiers 10 minutes : sans ce numéro, une page
+    pouvait mélanger un nouveau index.html et un ancien admin.js après une mise à jour."""
+    v = git('rev-parse', '--short', 'HEAD').strip()
+    for page in PAGES_VERSIONNEES:
+        chemin = os.path.join(SITE, page)
+        if not os.path.exists(chemin):
+            continue
+        texte = open(chemin, encoding='utf-8').read()
+        texte = re.sub(r'((?:src|href)=")([^":?#]+\.(?:js|css))(")', lambda m: f'{m.group(1)}{m.group(2)}?v={v}{m.group(3)}', texte)
+        with open(chemin, 'w', encoding='utf-8', newline='') as f:
+            f.write(texte)
+
+
 def main():
     cfg = json.load(open('matieres.json', encoding='utf-8'))
     masques, progs = lire_masques()
     aujourdhui = datetime.now(timezone.utc).date().isoformat()
     shutil.rmtree(SITE, ignore_errors=True)
     shutil.copytree('.', SITE, ignore=shutil.ignore_patterns('.git', '.github', SITE, 'api', 'apps', 'node_modules', 'masques.json', '.gitignore', '__pycache__'))
+    versionner_scripts()
 
     contenu = {
         'classe': cfg.get('classe', ''),
