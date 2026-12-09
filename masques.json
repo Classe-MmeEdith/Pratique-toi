@@ -1,4 +1,6 @@
 {
- "masques": [],
+ "masques": [
+  "aide-securite-or-help-security/admin/"
+ ],
  "programmes": []
 }
