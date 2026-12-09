@@ -163,16 +163,19 @@ const ro=new ResizeObserver(drawTrack);ro.observe(svg);
 
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 
+/* Profil élève (commun/acces.js) : si un profil est choisi, on affiche son nom au lieu du champ prénom. */
+function joueur(){try{const id=window.PratiqueSuivi&&PratiqueSuivi.identite();return id&&id.nom?String(id.nom):''}catch(e){return ''}}
 function start(){
   app.dataset.v='start';
+  const jn=joueur();
   app.innerHTML=`<h2 style="font-size:32px">${esc(TXT.start)}</h2>
   <p>${Q.length} questions sur ${esc(TXT.theme)}. Chaque bonne réponse te fait avancer ! Certaines questions te demandent de <strong>cliquer sur un mot</strong> dans la phrase.</p>
-  <label for="nom">Ton prénom</label><br><input type="text" id="nom" value="${esc(st.name)}" autocomplete="off" placeholder="Ex. : Amina">
+  ${jn?`<p class="joueur">Joueur : <strong>${esc(jn)}</strong></p>`:`<label for="nom">Ton prénom</label><br><input type="text" id="nom" value="${esc(st.name)}" autocomplete="off" placeholder="Ex. : Amina">`}
   <div class="opts"><label><input type="checkbox" id="mel" ${st.shuffle?'checked':''}> Mélanger les questions</label>
   <label><input type="checkbox" id="chr" ${st.chrono?'checked':''}> Mode chrono (30 secondes par question)</label></div>
   <div class="row"><button class="btn" id="go">${esc(TXT.go)}</button></div>`;
   document.getElementById('go').onclick=()=>{
-    st.name=document.getElementById('nom').value.trim();try{localStorage.setItem('quizNom',st.name)}catch(e){}
+    if(jn)st.name=jn;else{st.name=document.getElementById('nom').value.trim();try{localStorage.setItem('quizNom',st.name)}catch(e){}}
     st.shuffle=document.getElementById('mel').checked;st.chrono=document.getElementById('chr').checked;
     begin([...Q.keys()]);
   };
@@ -218,7 +221,7 @@ function answer(k){
   const last=st.i===st.order.length-1;
   fb.className='fb show '+(ok?'ok':'no');
   fb.innerHTML=`<b>${ok?'Bravo, bonne réponse !':(k<0?'Temps écoulé !':'Pas tout à fait…')}</b><br>${ok?'':'La bonne réponse : <strong>'+esc(bonneReponse(q))+'</strong>. '}${esc(q.e)}
-  <div class="row"><button class="btn" id="nx">${last?'Voir mon résultat':'Question suivante'}</button></div>`;
+  <div class="row"><button class="btn" id="nx">${last?'Terminer':'Question suivante'}</button></div>`;
   const nx=document.getElementById('nx');nx.onclick=()=>{st.i++;last?end():show()};nx.focus({preventScroll:true});
   app.querySelector('.meta span:last-child').textContent='Points : '+st.score;
 }
@@ -254,6 +257,7 @@ function end(){
 
 document.addEventListener('keydown',ev=>{if(app.dataset.v!=='q'||st.locked||document.getElementById('viewer').open)return;if(ev.target.tagName==='INPUT')return;const n=st.order[st.i];if(Q[n].t==='clic')return;const k='1234'.indexOf(ev.key);if(k>=0&&k<Q[n].o.length)answer(k)});
 start();
+{const re=()=>{if(app.dataset.v==='start')start()};addEventListener('load',re);addEventListener('pt-identite',re);}
 
 const docs=document.getElementById('docs'),zone=document.getElementById('dzone'),dlg=document.getElementById('viewer');
 function joli(p){const f=p.split('/').pop().replace(/\.pdf$/i,'');return f.replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim().replace(/^./,c=>c.toUpperCase())}
