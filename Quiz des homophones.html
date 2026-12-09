@@ -28,6 +28,7 @@ button:focus-visible{outline:3px solid var(--c2);outline-offset:3px}
 .hide{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script src="/commun/suivi.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -225,7 +226,7 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random(
 const store={get(k,d){try{const v=localStorage.getItem("homo-"+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem("homo-"+k,JSON.stringify(v))}catch(e){}}};
 
 let nb=store.get("nb",15), sel=new Set(store.get("sel",FAM.map(f=>f[0])));
-let list=[],i=0,pts=0,errs=[],done=false;
+let list=[],i=0,pts=0,errs=[],done=false,res=[],t0=0,aEnvoyer=false;
 
 const NBS=[[10,"10"],[15,"15"],[20,"20"],[0,"Toutes"]];
 function drawSetup(){
@@ -239,8 +240,8 @@ $("all").onclick=()=>{sel=new Set(FAM.map(f=>f[0]));store.set("sel",[...sel]);dr
 $("none").onclick=()=>{sel.clear();store.set("sel",[]);drawSetup()};
 
 function show(id){for(const s of["start","game","end"])$(s).classList.toggle("hide",s!==id);$("stat").classList.toggle("hide",id!=="game")}
-function start(qs){list=qs;i=0;pts=0;errs=[];$("qt").textContent=list.length;show("game");ask()}
-$("play").onclick=()=>{if(!sel.size)return;const pool=shuffle(Q.filter(q=>sel.has(q.f)));start(nb?pool.slice(0,nb):pool)};
+function start(qs,envoi){list=qs;i=0;pts=0;errs=[];res=[];t0=Date.now();aEnvoyer=!!envoi;$("qt").textContent=list.length;show("game");ask()}
+$("play").onclick=()=>{if(!sel.size)return;const pool=shuffle(Q.filter(q=>sel.has(q.f)));start(nb?pool.slice(0,nb):pool,true)};
 
 function ask(){
   done=false;const q=list[i],f=famOf(q.f),k=FAM.indexOf(f)%4;
@@ -255,12 +256,13 @@ function ask(){
 function answer(o){
   if(done)return;done=true;const q=list[i],good=o===q.r;
   if(good)pts++;else errs.push({q,o});
+  res.push({q,ok:good});
   $("pts").textContent=pts;
   for(const b of $("opts").children){b.disabled=true;if(b.dataset.o===q.r)b.classList.add("right");else if(b.dataset.o===o)b.classList.add("wrong")}
   const bl=$("blank");bl.textContent=fill(q.r);bl.className="blank "+(good?"ok":"ko");
   $("msg").innerHTML=`<b>${good?"Bravo !":"Oups ! C'était « "+esc(q.r)+" »"}</b>Truc : ${esc(nbsp(q.t))}`;
   $("fb").className="fb "+(good?"ok":"ko");
-  $("next").textContent=i+1<list.length?"Suivante →":"Voir mon score";$("next").focus();
+  $("next").textContent=i+1<list.length?"Suivante →":"Terminer";$("next").focus();
 }
 $("opts").onclick=e=>{const b=e.target.closest(".opt");if(b)answer(b.dataset.o)};
 $("next").onclick=()=>{i++;i<list.length?ask():finish()};
@@ -269,6 +271,10 @@ $("quit").onclick=()=>{show("start");drawSetup()};
 function finish(){
   $("bar").style.width="100%";show("end");
   const n=list.length,p=pts/n;
+  /* Résultat envoyé au tableau de bord de l'enseignante (une partie complète ; pas « Refaire mes erreurs »). */
+  if(aEnvoyer&&window.PratiqueSuivi){aEnvoyer=false;
+    PratiqueSuivi.envoyer({titre:document.title,type:'quiz',score:pts,total:n,duree:(Date.now()-t0)/1000,
+      reponses:res.map((r,k)=>({n:k,notion:(famOf(r.q.f)||[])[1]||r.q.f,enonce:String(r.q.p).slice(0,290),ok:r.ok}))})}
   $("score").textContent=`${pts}/${n}`;
   $("stars").textContent="★".repeat(p>=.9?3:p>=.7?2:p>=.4?1:0)+"☆".repeat(3-(p>=.9?3:p>=.7?2:p>=.4?1:0));
   $("bravo").textContent=p===1?"Parfait ! Tu es un as des homophones !":p>=.7?"Très bien joué !":p>=.4?"Bon effort, continue !":"On se pratique encore un peu !";
