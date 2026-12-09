@@ -12,7 +12,7 @@ const tri=(a,b)=>a.localeCompare(b,'fr',{numeric:true,sensitivity:'base'});
 const AFFICHE=/(\.(pdf|html?|png|jpe?g|gif|webp|svg)|\.fiche\.json)$/i;
 /* Ressources copiées sur le site sans être listées (scripts, styles, sons… des quiz) ; fichiers texte modifiables dans l'éditeur. */
 const RESSOURCE=/\.(m?js|css|json|txt|mp3|wav|ogg|m4a|mp4|webm|woff2?|ttf|otf)$/i,TEXTE=/\.(html?|css|m?js|json|md|txt|svg|php)$/i;
-constRACINE=/^(index\.html|matieres\.json|contenu\.json|masques\.json|fiche\.html)$/i;
+const RACINE=/^(index\.html|matieres\.json|contenu\.json|masques\.json|fiche\.html)$/i;
 const b64txt=s=>{const o=new TextEncoder().encode(s);let b='';for(let i=0;i<o.length;i+=8192)b+=String.fromCharCode(...o.subarray(i,i+8192));return btoa(b)};
 const txtb64=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g,'')),c=>c.charCodeAt(0)));
 const b64=f=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=ko;r.readAsDataURL(f)});
