@@ -42,7 +42,8 @@
    "id": "aide-securite-or-help-security",
    "nom": "Aide / Sécurité OR Help / Security",
    "couleur": "#FAFAFA",
-   "icone": "livre"
+   "icone": "livre",
+   "masquee": true
   }
  ]
 }
