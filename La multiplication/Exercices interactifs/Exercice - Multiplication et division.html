@@ -27,9 +27,12 @@ button.alt{background:#7a8899}
 .vf button{min-width:90px}
 svg text{font-size:13px}
 .fin{text-align:center;font-size:1.3em}
+.ico{display:inline-block;vertical-align:-4px;margin-right:4px}
+.op{display:inline-block;background:#fff;color:var(--b);border-radius:50%;width:1.3em;height:1.3em;line-height:1.3em;font-weight:bold;margin:0 6px}
+.nav button .ico{margin:0 4px}
 </style>
 <script src="/commun/suivi.js"></script></head><body>
-<header><h1>✖️ Multiplication et division ➗</h1><div>Groupes égaux · droite numérique · propriétés</div></header>
+<header><h1><span class="op" aria-hidden="true">×</span> Multiplication et division <span class="op" aria-hidden="true">÷</span></h1><div>Groupes égaux · droite numérique · propriétés</div></header>
 <div class="wrap">
 <div class="prog" id="prog"></div>
 
@@ -41,7 +44,7 @@ svg text{font-size:13px}
 <div class="eq">4 groupes de <input class="n" data-a="2"> = 8</div>
 <div class="eq">4 × <input class="n" data-a="2"> = 8</div>
 <div class="eq"><input class="n" data-a="2"> + <input class="n" data-a="2"> + <input class="n" data-a="2"> + <input class="n" data-a="2"> = 8</div>
-<div class="hint">💡 Partage les pions un à un dans chaque groupe, comme une distribution de cartes.</div>
+<div class="hint"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4.2 12.6c.7.6 1.2 1.4 1.2 2.4h6c0-1 .5-1.8 1.2-2.4A7 7 0 0 0 12 2z" fill="#f4b400" stroke="#b07f00" stroke-width="1.2"/><rect x="9" y="18" width="6" height="1.8" rx=".9" fill="#7a8899"/><rect x="9.8" y="20.6" width="4.4" height="1.6" rx=".8" fill="#7a8899"/></svg>Partage les pions un à un dans chaque groupe, comme une distribution de cartes.</div>
 <button onclick="check(this)">Vérifier</button><div class="fb"></div></div>
 
 <!-- 2 -->
@@ -52,26 +55,26 @@ svg text{font-size:13px}
 <div class="eq">12 répartis en 3 groupes égaux = <input class="n" data-a="4"> dans chaque groupe</div>
 <div class="eq">12 ÷ 3 = <input class="n" data-a="4"> &nbsp;&nbsp; et &nbsp;&nbsp; 12 ÷ <input class="n" data-a="4"> = 3</div>
 <div class="eq">12 − <input class="n" data-a="4"> − <input class="n" data-a="4"> − <input class="n" data-a="4"> = 0</div>
-<div class="hint">💡 La division, c’est aussi enlever le même nombre plusieurs fois jusqu’à 0.</div>
+<div class="hint"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4.2 12.6c.7.6 1.2 1.4 1.2 2.4h6c0-1 .5-1.8 1.2-2.4A7 7 0 0 0 12 2z" fill="#f4b400" stroke="#b07f00" stroke-width="1.2"/><rect x="9" y="18" width="6" height="1.8" rx=".9" fill="#7a8899"/><rect x="9.8" y="20.6" width="4.4" height="1.6" rx=".8" fill="#7a8899"/></svg>La division, c’est aussi enlever le même nombre plusieurs fois jusqu’à 0.</div>
 <button onclick="check(this)">Vérifier</button><div class="fb"></div></div>
 
 <!-- 3 -->
 <div class="card" data-k="3"><h2>3. Compter par sauts sur la droite numérique</h2>
-<p>Clique sur <b>Sauter +6</b> pour faire avancer la grenouille 🐸.</p>
+<p>Clique sur <b>Sauter +6</b> pour faire avancer la grenouille.</p>
 <svg id="dn" viewBox="0 0 640 110" width="100%"></svg>
 <button onclick="saut()">Sauter +6</button><button class="alt" onclick="resetSaut()">Recommencer</button>
 <div class="eq">1 groupe de 6 = <input class="n" data-a="1"> × <input class="n" data-a="6"> = <input class="n" data-a="6"></div>
 <div class="eq">2 groupes de 6 = <input class="n" data-a="2"> × <input class="n" data-a="6"> = <input class="n" data-a="12"></div>
 <div class="eq">3 groupes de 6 = <input class="n" data-a="3"> × <input class="n" data-a="6"> = <input class="n" data-a="18"></div>
 <div class="eq">4 groupes de 6 = <input class="n" data-a="4"> × <input class="n" data-a="6"> = <input class="n" data-a="24"></div>
-<div class="hint">💡 Chaque saut = 1 groupe de 6. Compte les sauts, regarde où la grenouille arrive.</div>
+<div class="hint"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4.2 12.6c.7.6 1.2 1.4 1.2 2.4h6c0-1 .5-1.8 1.2-2.4A7 7 0 0 0 12 2z" fill="#f4b400" stroke="#b07f00" stroke-width="1.2"/><rect x="9" y="18" width="6" height="1.8" rx=".9" fill="#7a8899"/><rect x="9.8" y="20.6" width="4.4" height="1.6" rx=".8" fill="#7a8899"/></svg>Chaque saut = 1 groupe de 6. Compte les sauts, regarde où la grenouille arrive.</div>
 <button onclick="check(this)">Vérifier</button><div class="fb"></div></div>
 
 <!-- 4 -->
 <div class="card" data-k="4"><h2>4. La propriété commutative</h2>
 <p>Voici une disposition rectangulaire. Clique sur <b>Tourner</b> pour la faire pivoter.</p>
 <div style="text-align:center;min-height:150px"><div class="arr" id="arr"></div></div>
-<button onclick="tourner()">🔄 Tourner</button>
+<button onclick="tourner()"><svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.1-5" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M18.5 2.5v5h-5" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Tourner</button>
 <div class="eq">Avant : <input class="n" data-a="3"> rangées de <input class="n" data-a="4"> → 3 × 4 = <input class="n" data-a="12"></div>
 <div class="eq">Après : <input class="n" data-a="4"> rangées de <input class="n" data-a="3"> → 4 × 3 = <input class="n" data-a="12"></div>
 <p><b>Qu’est-ce qui ne change pas quand on tourne?</b></p>
@@ -79,7 +82,7 @@ svg text{font-size:13px}
 <button class="alt" data-v="0" onclick="choix(this)">Le nombre de rangées</button>
 <button class="alt" data-v="1" onclick="choix(this)">Le nombre total de carrés</button>
 <button class="alt" data-v="0" onclick="choix(this)">L’orientation</button></div>
-<div class="hint">💡 Compte tous les carrés avant et après. Le rectangle a seulement tourné!</div>
+<div class="hint"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4.2 12.6c.7.6 1.2 1.4 1.2 2.4h6c0-1 .5-1.8 1.2-2.4A7 7 0 0 0 12 2z" fill="#f4b400" stroke="#b07f00" stroke-width="1.2"/><rect x="9" y="18" width="6" height="1.8" rx=".9" fill="#7a8899"/><rect x="9.8" y="20.6" width="4.4" height="1.6" rx=".8" fill="#7a8899"/></svg>Compte tous les carrés avant et après. Le rectangle a seulement tourné!</div>
 <button onclick="check(this)">Vérifier</button><div class="fb"></div></div>
 
 <!-- 5 -->
@@ -93,7 +96,7 @@ svg text{font-size:13px}
 <div class="eq">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= <input class="n" data-a="42"></div>
 <p><b>À toi :</b> 8 × 6 = (8 × 5) + (8 × 1)</p>
 <div class="eq">= <input class="n" data-a="40"> + <input class="n" data-a="8"> = <input class="n" data-a="48"></div>
-<div class="hint">💡 Calcule l’aire de chaque petit rectangle, puis additionne.</div>
+<div class="hint"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4.2 12.6c.7.6 1.2 1.4 1.2 2.4h6c0-1 .5-1.8 1.2-2.4A7 7 0 0 0 12 2z" fill="#f4b400" stroke="#b07f00" stroke-width="1.2"/><rect x="9" y="18" width="6" height="1.8" rx=".9" fill="#7a8899"/><rect x="9.8" y="20.6" width="4.4" height="1.6" rx=".8" fill="#7a8899"/></svg>Calcule l’aire de chaque petit rectangle, puis additionne.</div>
 <button onclick="check(this)">Vérifier</button><div class="fb"></div></div>
 
 <!-- 6 -->
@@ -103,40 +106,52 @@ svg text{font-size:13px}
 <div class="eq">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= 4 × <input class="n" data-a="10"> = <input class="n" data-a="40"></div>
 <div class="eq">12 × 5 = 6 × <input class="n" data-a="2"> × 5</div>
 <div class="eq">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= 6 × <input class="n" data-a="10"> = <input class="n" data-a="60"></div>
-<div class="hint">💡 2 × 5 = 10. Décompose le premier nombre pour faire apparaître un 2.</div>
+<div class="hint"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4.2 12.6c.7.6 1.2 1.4 1.2 2.4h6c0-1 .5-1.8 1.2-2.4A7 7 0 0 0 12 2z" fill="#f4b400" stroke="#b07f00" stroke-width="1.2"/><rect x="9" y="18" width="6" height="1.8" rx=".9" fill="#7a8899"/><rect x="9.8" y="20.6" width="4.4" height="1.6" rx=".8" fill="#7a8899"/></svg>2 × 5 = 10. Décompose le premier nombre pour faire apparaître un 2.</div>
 <button onclick="check(this)">Vérifier</button><div class="fb"></div></div>
 
 <!-- 7 -->
 <div class="card" data-k="7"><h2>7. Multiplier et diviser par 1</h2>
-<p>🚗 Josie dit : « 8 × 1 = 9. J’ai 8 petites voitures et je les multiplie par 1, il y en a maintenant 9. »</p>
+<p><svg class="ico" viewBox="0 0 32 20" width="30" height="19" aria-hidden="true"><path d="M3 13v-3l3-1 4-5h10l5 5 4 1v3z" fill="#c0392b"/><path d="M11 5h4v4H8zM17 5h3l3 4h-6z" fill="#cfe8ff"/><circle cx="9" cy="14" r="3" fill="#333"/><circle cx="24" cy="14" r="3" fill="#333"/><circle cx="9" cy="14" r="1.2" fill="#ccc"/><circle cx="24" cy="14" r="1.2" fill="#ccc"/></svg>Josie dit : « 8 × 1 = 9. J’ai 8 petites voitures et je les multiplie par 1, il y en a maintenant 9. »</p>
 <div class="vf" data-q="j"><button class="alt" data-v="0" onclick="choix(this)">Josie a raison</button><button class="alt" data-v="1" onclick="choix(this)">Josie a tort</button></div>
 <div class="eq">8 × 1 = <input class="n" data-a="8"> (1 groupe de 8)</div>
-<p>🍎 Micah dit : « 5 ÷ 1 = 4. Si je mets mes 5 pommes dans 1 panier, il n’y a que 4 pommes. »</p>
+<p><svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 7c-2-1.5-7-1.5-7.5 4S8 22 10 21.5c1-.3 1.5-.5 2-.5s1 .2 2 .5c2 .5 6-5 5.5-10.5S14 5.5 12 7z" fill="#d63a2f"/><path d="M12 7c0-2 .5-3.5 2-4.5" stroke="#6b3e1d" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M13 4.5c2-1.8 4.5-1.5 5-1-1 2-3 2.5-5 1z" fill="#2d8a4e"/></svg>Micah dit : « 5 ÷ 1 = 4. Si je mets mes 5 pommes dans 1 panier, il n’y a que 4 pommes. »</p>
 <div class="vf" data-q="m"><button class="alt" data-v="0" onclick="choix(this)">Micah a raison</button><button class="alt" data-v="1" onclick="choix(this)">Micah a tort</button></div>
 <div class="eq">5 ÷ 1 = <input class="n" data-a="5"> (toutes les pommes sont dans le panier)</div>
-<div class="hint">💡 Multiplier ou diviser par 1 ne change pas le nombre : 1 seul groupe contient tout.</div>
+<div class="hint"><svg class="ico" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4.2 12.6c.7.6 1.2 1.4 1.2 2.4h6c0-1 .5-1.8 1.2-2.4A7 7 0 0 0 12 2z" fill="#f4b400" stroke="#b07f00" stroke-width="1.2"/><rect x="9" y="18" width="6" height="1.8" rx=".9" fill="#7a8899"/><rect x="9.8" y="20.6" width="4.4" height="1.6" rx=".8" fill="#7a8899"/></svg>Multiplier ou diviser par 1 ne change pas le nombre : 1 seul groupe contient tout.</div>
 <button onclick="check(this)">Vérifier</button><div class="fb"></div></div>
 
 <div class="card" data-k="8"><div class="fin" id="fin"></div></div>
 
-<div style="text-align:center;margin-top:12px"><button class="alt" onclick="go(cur-1)">◀ Précédent</button><button onclick="go(cur+1)">Suivant ▶</button></div>
+<div class="nav" style="text-align:center;margin-top:12px"><button class="alt" id="prec" onclick="go(cur-1)"></button><button id="suiv" onclick="go(cur+1)"></button><button id="recom" onclick="recommencer()" style="display:none"></button></div>
 </div>
 <script>
+const ICO={
+ok:'<svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#2d8a4e"/><path d="M6.5 12.5l3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ko:'<svg class="ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#c0392b"/><path d="M8 8l8 8M16 8l-8 8" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></svg>',
+g:'<svg class="ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M11 2L4 8l7 6z" fill="currentColor"/></svg>',
+d:'<svg class="ico" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M5 2l7 6-7 6z" fill="currentColor"/></svg>',
+recom:'<svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.1-5" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M5.5 2.5v5h5" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+etoile:'<svg class="ico" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z" fill="#f4b400" stroke="#b07f00" stroke-width="1"/></svg>',
+trophee:'<svg viewBox="0 0 160 120" width="190" height="142" role="img" aria-label="Trophée"><g fill="#f4b400" opacity=".9"><path d="M20 30l3 7 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/><path d="M140 22l2.5 5.5 6 .7-4.4 4 1.2 6L140 35l-5.3 3.2 1.2-6-4.4-4 6-.7z"/></g><g fill="#4a90d9"><rect x="30" y="70" width="6" height="6" rx="1" transform="rotate(20 33 73)"/><rect x="124" y="64" width="6" height="6" rx="1" transform="rotate(-25 127 67)"/></g><g fill="#e74c3c"><circle cx="44" cy="18" r="3"/><circle cx="118" cy="90" r="3"/><circle cx="22" cy="96" r="2.5"/></g><path d="M58 20h44v22c0 14-10 24-22 24S58 56 58 42z" fill="#f4b400" stroke="#b07f00" stroke-width="2"/><path d="M58 26H46c0 14 6 20 14 21M102 26h12c0 14-6 20-14 21" fill="none" stroke="#b07f00" stroke-width="3"/><rect x="74" y="66" width="12" height="14" fill="#d9a000"/><rect x="62" y="80" width="36" height="10" rx="2" fill="#b07f00"/><rect x="56" y="90" width="48" height="12" rx="3" fill="#1b4f8a"/><path d="M80 28l3.5 7 7.5 1-5.5 5 1.3 7.5L80 45l-6.8 3.5 1.3-7.5-5.5-5 7.5-1z" fill="#fff" opacity=".85"/></svg>'};
 const cards=[...document.querySelectorAll('.card')],N=7;let cur=0;const done={};
 /* Suivi : réussite au premier « Vérifier » de chaque activité, envoyée une fois à l'écran final. */
-const premier={},debut=Date.now();let envoye=false;
+const premier={};let debut=Date.now(),envoye=false;
 const prog=document.getElementById('prog');
 for(let i=0;i<N;i++){const s=document.createElement('span');s.textContent=i+1;s.onclick=()=>go(i);prog.appendChild(s)}
 function go(i){if(i<0||i>N)return;cur=i;cards.forEach((c,k)=>c.classList.toggle('on',k===i));
+const P=document.getElementById('prec'),S=document.getElementById('suiv'),R=document.getElementById('recom');
+P.style.display=i===0?'none':'';P.innerHTML=i===N?'Revoir mes activités':ICO.g+'Précédent';
+S.style.display=i===N?'none':'';S.innerHTML=i===N-1?'Terminer':'Suivant'+ICO.d;
+R.style.display=i===N?'':'none';R.innerHTML=ICO.recom+'Recommencer';
 [...prog.children].forEach((s,k)=>{s.classList.toggle('on',k===i);s.classList.toggle('ok',!!done[k])});
 if(i===N&&!envoye&&window.PratiqueSuivi){envoye=true;const r=cards.slice(0,N).map((c,k)=>({n:k+1,notion:c.querySelector('h2').textContent.replace(/^\d+\.\s*/,''),enonce:c.querySelector('h2').textContent,ok:premier[k]===true}));
 PratiqueSuivi.envoyer({titre:'Exercice – Multiplication et division',score:r.filter(x=>x.ok).length,total:N,duree:(Date.now()-debut)/1000,reponses:r})}
-if(i===N){const n=Object.keys(done).length;document.getElementById('fin').innerHTML=`🎉 Bravo!<br>Tu as réussi <b>${n} / ${N}</b> activités.<br>${n===N?'Tu es un(e) champion(ne) de la multiplication! ⭐':'Retourne aux numéros gris pour terminer.'}`}}
+if(i===N){const n=Object.keys(done).length;document.getElementById('fin').innerHTML=`${ICO.trophee}<br>Bravo!<br>Tu as réussi <b>${n} / ${N}</b> activités.<br>${n===N?'Tu es un(e) champion(ne) de la multiplication! '+ICO.etoile:'Retourne aux numéros gris pour terminer.'}`}}
 function check(btn){const c=btn.closest('.card'),k=+c.dataset.k-1;let ok=true;
 c.querySelectorAll('input.n').forEach(x=>{const g=x.value.trim()===x.dataset.a;x.classList.toggle('ok',g);x.classList.toggle('ko',!g);if(!g)ok=false});
 c.querySelectorAll('.vf').forEach(v=>{const s=v.querySelector('.sel');if(!s||s.dataset.v!=='1')ok=false});
 const fb=c.querySelector('.fb');fb.className='fb '+(ok?'ok':'ko');
-fb.textContent=ok?'✅ Excellent! Tout est juste.':'❌ Presque! Corrige les cases rouges. Lis l’indice 💡';
+fb.innerHTML=ok?ICO.ok+'Excellent! Tout est juste.':ICO.ko+'Presque! Corrige les cases rouges. Lis l’indice.';
 if(!(k in premier))premier[k]=ok;c.querySelector('.hint').style.display=ok?'none':'block';if(ok)done[k]=1;go(cur)}
 function choix(b){b.parentNode.querySelectorAll('button').forEach(x=>{x.classList.remove('sel');x.classList.add('alt');x.style.background=''});b.classList.add('sel');b.classList.remove('alt');b.style.background='#f4b400'}
 function pions(rid,zid,n,g){const r=document.getElementById(rid),z=document.getElementById(zid);r.innerHTML='';z.innerHTML='';
@@ -147,9 +162,17 @@ let pos=0;const svg=document.getElementById('dn');
 function drawDN(){let h='<line x1="20" y1="80" x2="620" y2="80" stroke="#000" stroke-width="2"/>';
 for(let i=0;i<=24;i++){const x=20+i*25;h+=`<line x1="${x}" y1="${i%6?75:70}" x2="${x}" y2="${i%6?85:90}" stroke="#000"/>`;if(i%6===0)h+=`<text x="${x}" y="105" text-anchor="middle">${i}</text>`}
 for(let s=0;s<pos;s++){const a=20+s*150,b=a+150;h+=`<path d="M${a},70 Q${a+75},10 ${b},70" fill="none" stroke="#2d8a4e" stroke-width="3"/><text x="${a+75}" y="35" text-anchor="middle" fill="#2d8a4e">+6</text>`}
-h+=`<text x="${20+pos*150}" y="68" text-anchor="middle" font-size="22">🐸</text>`;svg.innerHTML=h}
+h+=grenouille(20+pos*150);svg.innerHTML=h}
+/* Grenouille dessinée en SVG, centrée en x, posée sur la droite (y≈70). */
+function grenouille(x){return `<g transform="translate(${x},52)" aria-label="grenouille"><ellipse cx="0" cy="8" rx="13" ry="9" fill="#3cae5a" stroke="#1f6e36" stroke-width="1.5"/><ellipse cx="-10" cy="15" rx="5" ry="2.5" fill="#3cae5a" stroke="#1f6e36"/><ellipse cx="10" cy="15" rx="5" ry="2.5" fill="#3cae5a" stroke="#1f6e36"/><circle cx="-6" cy="-2" r="5" fill="#3cae5a" stroke="#1f6e36" stroke-width="1.5"/><circle cx="6" cy="-2" r="5" fill="#3cae5a" stroke="#1f6e36" stroke-width="1.5"/><circle cx="-6" cy="-2" r="2.6" fill="#fff"/><circle cx="6" cy="-2" r="2.6" fill="#fff"/><circle cx="-5.5" cy="-1.5" r="1.3" fill="#000"/><circle cx="6.5" cy="-1.5" r="1.3" fill="#000"/><path d="M-5 9q5 4 10 0" fill="none" stroke="#1f6e36" stroke-width="1.5" stroke-linecap="round"/></g>`}
 function saut(){if(pos<4){pos++;drawDN()}}function resetSaut(){pos=0;drawDN()}
 let rot=false;function drawArr(){const a=document.getElementById('arr'),r=rot?4:3,c=rot?3:4;a.style.gridTemplateColumns=`repeat(${c},24px)`;a.innerHTML='<div></div>'.repeat(r*c)}
 function tourner(){const a=document.getElementById('arr');a.style.transform='rotate(90deg)';setTimeout(()=>{rot=!rot;a.style.transition='none';a.style.transform='';drawArr();setTimeout(()=>a.style.transition='',50)},600)}
+/* Recommencer : remet toutes les activités et le suivi à zéro. */
+function recommencer(){document.querySelectorAll('input.n').forEach(x=>{x.value='';x.classList.remove('ok','ko')});
+document.querySelectorAll('.vf button').forEach(x=>{x.classList.remove('sel');x.classList.add('alt');x.style.background=''});
+document.querySelectorAll('.fb').forEach(x=>{x.className='fb';x.innerHTML=''});document.querySelectorAll('.hint').forEach(x=>x.style.display='none');
+for(const k in done)delete done[k];for(const k in premier)delete premier[k];envoye=false;debut=Date.now();
+reset1();reset2();pos=0;drawDN();rot=false;drawArr();go(0);scrollTo(0,0)}
 reset1();reset2();drawDN();drawArr();go(0);
 </script></body></html>
