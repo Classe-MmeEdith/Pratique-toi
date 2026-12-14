@@ -28,7 +28,8 @@
    "id": "enseignement-religieux",
    "nom": "Enseignement religieux",
    "couleur": "#6A1B9A",
-   "icone": "bougie"
+   "icone": "bougie",
+   "masquee": true
   },
   {
    "branche": "Anglais",
