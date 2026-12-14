@@ -1,0 +1,79 @@
+{
+  "titre": "Fiche 1 — L'Avent, on se prépare",
+  "consigne": "Réponds aux questions sur l'Avent, le temps où l'on se prépare à accueillir Jésus.",
+  "couleur": "#B3202E",
+  "sections": [
+    {
+      "titre": "La couronne de l'Avent",
+      "consigne": "Choisis la bonne réponse.",
+      "questions": [
+        {
+          "t": "qcm",
+          "q": "Combien de bougies y a-t-il autour de la couronne de l'Avent?",
+          "o": ["2 bougies", "4 bougies", "7 bougies"],
+          "a": 1,
+          "e": "Il y a 4 bougies, une pour chacun des 4 dimanches de l'Avent.",
+          "notion": "La couronne de l'Avent"
+        },
+        {
+          "t": "vf",
+          "q": "L'Avent commence 4 dimanches avant Noël.",
+          "a": true,
+          "e": "Oui! Le premier dimanche de l'Avent commence aussi la nouvelle année liturgique.",
+          "notion": "Le temps de l'Avent"
+        },
+        {
+          "t": "qcm",
+          "q": "De quelle couleur est la bougie du 3e dimanche?",
+          "o": ["Violette", "Rose", "Verte"],
+          "a": 1,
+          "e": "La 3e bougie est rose : elle rappelle la joie de vivre avec Dieu.",
+          "notion": "La couronne de l'Avent"
+        },
+        {
+          "t": "qcm",
+          "q": "Que représente le grand cierge blanc au milieu de la couronne?",
+          "o": ["Le sapin de Noël", "Jésus", "Les cadeaux"],
+          "a": 1,
+          "e": "Le grand cierge blanc représente Jésus, la lumière du monde.",
+          "notion": "La couronne de l'Avent"
+        },
+        {
+          "t": "qcm",
+          "q": "Quelle est la couleur de l'Avent? (Le prêtre porte cette couleur à la messe.)",
+          "o": ["Violet", "Rouge", "Jaune"],
+          "a": 0,
+          "e": "Pendant l'Avent, la couleur liturgique est le violet.",
+          "notion": "Le temps de l'Avent"
+        },
+        {
+          "t": "ordre",
+          "q": "Remets les 4 dimanches de l'Avent 2026 dans l'ordre.",
+          "items": ["29 novembre", "6 décembre", "13 décembre", "20 décembre"],
+          "e": "On allume une nouvelle bougie chaque dimanche, du 29 novembre au 20 décembre.",
+          "notion": "Le temps de l'Avent"
+        }
+      ]
+    },
+    {
+      "titre": "Je prépare mon cœur",
+      "consigne": "Pendant l'Avent, on prépare son cœur comme on prépare la maison.",
+      "questions": [
+        {
+          "t": "clic",
+          "q": "Clique sur les 4 gestes qu'on peut faire pendant l'Avent.",
+          "w": ["Pendant", "l'Avent,", "je", "peux", "prier,", "partager,", "aider", "et", "pardonner."],
+          "ok": [4, 5, 6, 8],
+          "e": "Prier, partager, aider et pardonner : ce sont de petits pas vers la crèche.",
+          "notion": "Se préparer à Noël"
+        },
+        {
+          "t": "libre",
+          "q": "Quel geste vas-tu faire cette semaine pour préparer ton cœur à Noël?",
+          "modele": "Cette semaine, je vais aider mon petit frère à ranger ses jouets.",
+          "notion": "Se préparer à Noël"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "titre": "Fiche 3 — Pourquoi fêtons-nous Noël?",
+  "consigne": "Découvre ce que la naissance de Jésus veut dire pour les chrétiens.",
+  "couleur": "#B3202E",
+  "sections": [
+    {
+      "titre": "Jésus, le plus beau cadeau",
+      "consigne": "Complète chaque phrase. Mots à utiliser : lumière, Sauveur, paix, avec nous, aime.",
+      "questions": [
+        {
+          "t": "trous",
+          "q": "Les beaux noms de Jésus.",
+          "texte": "Jésus est l'Emmanuel : cela veut dire « Dieu [[avec nous]] ».\nL'ange dit aux bergers : « Un [[Sauveur]] vous est né. »\nJésus est la [[lumière]] du monde.\nJésus est le Prince de la [[paix]].\nÀ Noël, Dieu nous montre qu'il nous [[aime]] tous.",
+          "e": "Pour les chrétiens, Jésus est le cadeau de Dieu à tous les humains.",
+          "notion": "Le sens de Noël"
+        },
+        {
+          "t": "qcm",
+          "q": "Le 25 décembre, les chrétiens fêtent…",
+          "o": ["l'arrivée de l'hiver", "la naissance de Jésus", "le dernier jour de l'école"],
+          "a": 1,
+          "e": "À Noël, on fête la naissance de Jésus.",
+          "notion": "Le sens de Noël"
+        },
+        {
+          "t": "qcm",
+          "q": "Le prophète Isaïe avait annoncé : « Le peuple qui marchait dans la nuit a vu se lever… »",
+          "o": ["une grande lumière", "un grand orage", "un grand château"],
+          "a": 0,
+          "e": "Pour les chrétiens, cette grande lumière, c'est Jésus (Isaïe 9, 1).",
+          "notion": "La promesse d'Isaïe"
+        }
+      ]
+    },
+    {
+      "titre": "Les symboles de Noël",
+      "consigne": "Que veulent dire nos décorations?",
+      "questions": [
+        {
+          "t": "associer",
+          "q": "Associe chaque symbole à ce qu'il nous rappelle.",
+          "paires": [
+            ["L'étoile", "Elle a guidé les mages jusqu'à Jésus."],
+            ["Les bougies", "Jésus est la lumière du monde."],
+            ["La crèche", "Elle montre la naissance de Jésus."],
+            ["La couronne de l'Avent", "Elle nous aide à attendre Noël."]
+          ],
+          "notion": "Les symboles de Noël"
+        },
+        {
+          "t": "qcm",
+          "q": "Quels cadeaux les mages ont-ils apportés à Jésus?",
+          "o": ["Des jouets et des bonbons", "De l'or, de l'encens et de la myrrhe", "Du pain et du lait"],
+          "a": 1,
+          "e": "Les mages ont offert de l'or, de l'encens et de la myrrhe (Matthieu 2, 11).",
+          "notion": "Les mages"
+        },
+        {
+          "t": "vf",
+          "q": "Les mages étaient des étrangers venus de loin.",
+          "a": true,
+          "e": "Oui! Les mages venaient d'Orient : Jésus est venu pour tous les peuples.",
+          "notion": "Les mages"
+        },
+        {
+          "t": "libre",
+          "q": "Comment peux-tu être une petite lumière pour quelqu'un à Noël?",
+          "modele": "Je peux faire un dessin à une personne seule, partager mes jouets ou consoler un ami.",
+          "notion": "Être une lumière"
+        }
+      ]
+    }
+  ]
+}

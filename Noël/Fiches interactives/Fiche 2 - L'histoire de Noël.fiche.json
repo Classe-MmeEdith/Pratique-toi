@@ -1,0 +1,74 @@
+{
+  "titre": "Fiche 2 — L'histoire de Noël",
+  "consigne": "Montre ce que tu sais de l'histoire des bergers et de la crèche (Luc 2, 8-14).",
+  "couleur": "#B3202E",
+  "sections": [
+    {
+      "titre": "L'histoire des bergers",
+      "consigne": "Lis bien chaque question.",
+      "questions": [
+        {
+          "t": "ordre",
+          "q": "Remets l'histoire de Noël dans le bon ordre.",
+          "items": [
+            "Marie et Joseph partent pour Bethléem.",
+            "Jésus naît et Marie le couche dans une mangeoire.",
+            "Un ange annonce aux bergers qu'un Sauveur est né.",
+            "Les bergers viennent voir le bébé Jésus."
+          ],
+          "e": "Jésus naît d'abord à Bethléem, puis l'ange annonce la bonne nouvelle aux bergers, qui courent le voir.",
+          "notion": "Le récit de Noël"
+        },
+        {
+          "t": "trous",
+          "q": "Complète l'histoire.",
+          "texte": "La nuit, des [[bergers]] gardent leurs moutons.\nUn [[ange]] leur dit : « Un [[Sauveur]] vous est né! »\nIls trouvent le bébé couché dans une [[mangeoire|crèche]].",
+          "e": "Le signe donné aux bergers : un nouveau-né couché dans une mangeoire.",
+          "notion": "Le récit de Noël"
+        },
+        {
+          "t": "qcm",
+          "q": "Que chantent les anges?",
+          "o": ["« Joyeux anniversaire! »", "« Gloire à Dieu et paix sur la terre! »", "« Le roi est arrivé! »"],
+          "a": 1,
+          "e": "Les anges louent Dieu et souhaitent la paix sur la terre (Luc 2, 14).",
+          "notion": "Le récit de Noël"
+        },
+        {
+          "t": "vf",
+          "q": "Dans le récit de Luc, il y a un bœuf et un âne près de Jésus.",
+          "a": false,
+          "e": "Le bœuf et l'âne ne sont pas dans le récit de Luc : on les a ajoutés plus tard dans nos crèches.",
+          "notion": "Le récit de Noël"
+        }
+      ]
+    },
+    {
+      "titre": "Qui est à la crèche?",
+      "consigne": "Associe chaque personnage à ce qu'il fait.",
+      "questions": [
+        {
+          "t": "associer",
+          "q": "Qui fait quoi dans l'histoire de Noël?",
+          "paires": [
+            ["Marie", "C'est la maman de Jésus."],
+            ["Joseph", "Il prend soin de Marie et de Jésus."],
+            ["L'ange", "Il annonce la bonne nouvelle aux bergers."],
+            ["Les bergers", "Ils gardent leurs moutons et courent voir Jésus."],
+            ["L'étoile", "Elle guide les mages jusqu'à Jésus."],
+            ["Les mages", "Ils viennent de loin et apportent des cadeaux."]
+          ],
+          "notion": "Les personnages de la crèche"
+        },
+        {
+          "t": "qcm",
+          "q": "Qui a fait la première crèche vivante, en 1223?",
+          "o": ["Saint François d'Assise", "Le roi David", "Saint Pierre"],
+          "a": 0,
+          "e": "Saint François d'Assise a fait une crèche vivante avec un bœuf et un âne, dans un petit village d'Italie.",
+          "notion": "Les symboles de Noël"
+        }
+      ]
+    }
+  ]
+}
