@@ -1,0 +1,164 @@
+{
+ "titre": "Fiche 1 — L’indice du détective",
+ "consigne": "Lis bien chaque consigne. Utilise les 3 questions du détective : l’indice (le déterminant), la finale du nom, la règle !",
+ "couleur": "#2B2D6E",
+ "sections": [
+  {
+   "titre": "A. Trouve l’indice",
+   "consigne": "En français, on n’entend presque jamais le pluriel. Le déterminant est ton premier indice.",
+   "questions": [
+    {
+     "t": "clic",
+     "q": "Clique sur tous les déterminants au pluriel.",
+     "w": [
+      "les",
+      "un",
+      "des",
+      "ma",
+      "ces",
+      "mes",
+      "le",
+      "deux",
+      "cette",
+      "nos"
+     ],
+     "ok": [
+      0,
+      2,
+      4,
+      5,
+      7,
+      9
+     ],
+     "e": "Les, des, ces, mes, deux et nos annoncent plusieurs choses. Un, ma, le et cette annoncent une seule chose.",
+     "notion": "L’indice du déterminant"
+    },
+    {
+     "t": "qcm",
+     "q": "« les souris » est…",
+     "o": [
+      "au singulier",
+      "au pluriel"
+     ],
+     "a": 1,
+     "e": "L’indice « les » montre le pluriel, même si « souris » ne change pas.",
+     "notion": "L’indice du déterminant"
+    },
+    {
+     "t": "vf",
+     "q": "Dans « des chats », on entend le s à la fin de « chats ».",
+     "a": false,
+     "e": "Le s du pluriel est muet en français. En anglais, on l’entend (cats), mais pas en français !",
+     "notion": "L’indice du déterminant"
+    },
+    {
+     "t": "qcm",
+     "q": "Dans « des nez », comment sais-tu que « nez » est au pluriel ?",
+     "o": [
+      "Grâce au déterminant « des »",
+      "Grâce au z à la fin",
+      "On ne peut pas le savoir"
+     ],
+     "a": 0,
+     "e": "Nez s’écrit pareil au singulier et au pluriel. C’est le déterminant « des » qui donne l’indice.",
+     "notion": "L’indice du déterminant"
+    }
+   ]
+  },
+  {
+   "titre": "B. La règle générale : + s",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Écris le nom au pluriel.",
+     "texte": "un castor → des [[castors]]\nune tuque → des [[tuques]]\nun canot → des [[canots]]\nune feuille → des [[feuilles]]\nun ami → des [[amis]]\nune pomme → des [[pommes]]",
+     "e": "La plupart des noms prennent un s au pluriel. On ne l’entend pas, mais on l’écrit !",
+     "notion": "Règle générale (+ s)"
+    },
+    {
+     "t": "trous",
+     "q": "Écris le nom entre parenthèses au pluriel.",
+     "texte": "Les [[élèves]] (élève) mangent des [[biscuits]] (biscuit) et des [[pommes]] (pomme) à la récréation.",
+     "e": "Les, des : le déterminant est au pluriel, donc j’ajoute un s au nom.",
+     "notion": "Règle générale (+ s)"
+    }
+   ]
+  },
+  {
+   "titre": "C. Les noms en -s, -x, -z",
+   "consigne": "S, X, Z, je suis déjà prêt !",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "Quels noms ne changent pas au pluriel ? (Plusieurs réponses)",
+     "o": [
+      "une souris",
+      "un tapis",
+      "un crayon",
+      "une voix",
+      "un nez",
+      "une tuque"
+     ],
+     "a": [
+      0,
+      1,
+      3,
+      4
+     ],
+     "e": "Souris, tapis, voix et nez finissent déjà par s, x ou z : ils ne changent pas.",
+     "notion": "Noms en -s, -x, -z"
+    },
+    {
+     "t": "trous",
+     "q": "Écris le nom au pluriel.",
+     "texte": "un bras → des [[bras]]\nune croix → des [[croix]]\nun prix → des [[prix]]\nun gaz → des [[gaz]]",
+     "e": "Le nom finit déjà par s, x ou z : il reste pareil. C’est le déterminant qui montre le pluriel.",
+     "notion": "Noms en -s, -x, -z"
+    },
+    {
+     "t": "associer",
+     "q": "Choisis la règle de chaque nom.",
+     "paires": [
+      [
+       "un lapin",
+       "+ s"
+      ],
+      [
+       "un tapis",
+       "ne change pas"
+      ],
+      [
+       "une noix",
+       "ne change pas"
+      ],
+      [
+       "un crayon",
+       "+ s"
+      ],
+      [
+       "un nez",
+       "ne change pas"
+      ],
+      [
+       "une tuque",
+       "+ s"
+      ]
+     ],
+     "e": "Lapin, crayon, tuque : + s. Tapis, noix, nez : déjà un s, un x ou un z, donc ils ne changent pas.",
+     "notion": "Noms en -s, -x, -z"
+    }
+   ]
+  },
+  {
+   "titre": "★ Défi",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Écris une phrase avec deux noms au pluriel. Écris aussi leurs déterminants.",
+     "modele": "Mes amis ont mangé des pommes. (mes, des = déterminants au pluriel)",
+     "notion": "Écrire au pluriel"
+    }
+   ]
+  }
+ ]
+}

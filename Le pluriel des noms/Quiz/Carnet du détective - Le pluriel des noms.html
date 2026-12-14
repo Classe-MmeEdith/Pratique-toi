@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carnet du détective : le pluriel des noms</title>
+<meta name="claude:search" content="Fiche interactive de français pour la 4e année sur le pluriel des noms, sous forme de carnet d'enquête de détective. L'élève réussit quatre missions : repérer le pluriel grâce au déterminant, écrire des noms au pluriel, trier des noms selon leur règle et corriger un message. Correction immédiate, indices, lecture à voix haute et écran de résultats final.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: joyeux et clair, pour des élèves de 9-10 ans, consignes courtes.
+   IDEA: le carnet d'enquête d'un détective : chaque partie est une « mission » à cocher.
+   PICTURE: une grande loupe qui grossit « des castors », déterminant surligné en jaune, s en rouge.
+   COLOUR and TYPE: encre violette dominante, jaune surligneur (déterminant), rouge (marque du pluriel); Fredoka + Atkinson Hyperlegible.
+   LAYOUT: bandeau-titre avec la loupe et la progression, puis les missions en une colonne, écran de résultats à la fin. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15162e);--card:light-dark(#f4f3fb,#20224a);--ink:light-dark(#1c1d3a,#eeeefb);--soft:light-dark(#5a5c7e,#b6b8da);--ink2:#2b2d6e;--yel:#f6c026;--red:light-dark(#d7263d,#ff6b7d);--ok:light-dark(#18804a,#5fd394);--line:light-dark(#d9d8ea,#3a3d72)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:900px;margin:0 auto}
+button,input{font:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.hl{background:var(--yel);color:#1c1d3a;padding:0 .2em;border-radius:4px;font-weight:700}.pl{color:var(--red);font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--ink2);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero h1{font-size:clamp(32px,5vw,50px)}.hero p{color:#dcdcf5;margin:12px 0 18px;max-width:46ch}
+.who{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.who label{font-weight:700}
+.who input{background:#fff;color:#1c1d3a;border:0;border-radius:10px;padding:10px 12px;min-height:44px;width:min(260px,100%);font-size:16px}
+.prog{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}.prog span{background:rgba(255,255,255,.12);border-radius:999px;padding:6px 12px;font-size:14px}
+.prog span.done{background:var(--yel);color:#1c1d3a;font-weight:700}
+.loupe{width:100%;max-width:380px;justify-self:center}
+@media(max-width:640px){.hero .wrap{grid-template-columns:1fr}.loupe{max-width:260px;order:-1}}
+</style>
+<header class="hero band">
+ <div class="wrap">
+  <div>
+   <h1>Carnet d'enquête : le pluriel des noms</h1>
+   <p>Réussis les 4 missions pour devenir <strong>Détective certifié</strong>. Rappel : 1. l'<span class="hl">indice</span> (le déterminant), 2. la finale du nom, 3. la règle.</p>
+   <div class="who"><label for="nom">Mon nom de détective :</label><input id="nom" autocomplete="off" placeholder="Écris ton prénom"></div>
+   <div class="prog" id="prog"></div>
+  </div>
+  <svg class="loupe" viewBox="0 0 360 300" role="img" aria-label="Une loupe grossit les mots des castors">
+   <defs><clipPath id="lens"><circle cx="150" cy="130" r="96"/></clipPath></defs>
+   <rect x="250" y="200" width="30" height="110" rx="14" transform="rotate(-45 265 255)" fill="#7a4b2a"/>
+   <rect x="250" y="200" width="12" height="110" rx="6" transform="rotate(-45 265 255)" fill="#a26a3f"/>
+   <circle cx="150" cy="130" r="112" fill="#d9dbe9"/><circle cx="150" cy="130" r="104" fill="#9fa3c4"/>
+   <circle cx="150" cy="130" r="96" fill="#fff"/>
+   <g clip-path="url(#lens)">
+    <rect x="58" y="100" width="94" height="58" rx="8" fill="#f6c026"/>
+    <text x="105" y="143" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="40" fill="#1c1d3a">des</text>
+    <text x="70" y="205" font-family="Fredoka,sans-serif" font-weight="600" font-size="40" fill="#1c1d3a">castor<tspan fill="#d7263d" font-weight="700">s</tspan></text>
+    <ellipse cx="110" cy="70" rx="60" ry="22" fill="#fff" opacity=".55" transform="rotate(-25 110 70)"/>
+   </g>
+  </svg>
+ </div>
+</header>
+
+<style>
+.mission{border-top:1px solid var(--line)}
+.mhead{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px}
+.num{flex:none;width:48px;height:48px;border-radius:50%;background:var(--yel);color:#1c1d3a;display:grid;place-items:center;font:700 22px Fredoka,sans-serif}
+.mhead h2{font-size:clamp(24px,3.4vw,32px)}.mhead p{margin:4px 0 0;color:var(--soft)}
+.score{margin-left:auto;flex:none;font:600 18px Fredoka,sans-serif;background:var(--card);border-radius:999px;padding:8px 14px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.card{background:var(--card);border:2px solid transparent;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.card.good{border-color:var(--ok)}.card.bad{border-color:var(--red)}
+.word{font:600 22px Fredoka,sans-serif;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.say{border:0;background:transparent;color:var(--soft);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
+.say:hover{background:var(--line)}.say svg{width:22px;height:22px}
+.btns{display:flex;gap:8px}.btn{flex:1;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700}
+.btn:hover{border-color:var(--ink2)}.btn.main{background:var(--ink2);border-color:var(--ink2);color:#fff;flex:none;padding:0 20px}
+.fb{font-size:15px;min-height:1.4em}.fb.good{color:var(--ok)}.fb.bad{color:var(--red)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row input{flex:1;min-width:120px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 10px;font-size:18px}
+.pre{font:600 18px Fredoka,sans-serif;color:var(--soft)}
+</style>
+<main>
+<section class="mission band" id="m1">
+ <div class="wrap">
+  <div class="mhead"><div class="num">1</div><div><h2>L'indice du détective</h2><p>Regarde le déterminant. Le groupe du nom est-il au singulier ou au pluriel?</p></div><div class="score" id="s1">0 / 8</div></div>
+  <div class="grid" id="g1"></div>
+ </div>
+</section>
+
+<section class="mission band" id="m2">
+ <div class="wrap">
+  <div class="mhead"><div class="num">2</div><div><h2>La machine à pluriels</h2><p>Écris le nom au pluriel, puis appuie sur « Vérifier ». Tu as droit à 2 essais.</p></div><div class="score" id="s2">0 / 10</div></div>
+  <div class="grid" id="g2"></div>
+ </div>
+</section>
+
+<style>
+.pool{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;min-height:56px}
+.chip{min-height:44px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:6px 16px;font:600 18px Fredoka,sans-serif}
+.chip.sel{background:var(--yel);border-color:var(--yel);color:#1c1d3a}
+.chip.good{border-color:var(--ok);color:var(--ok)}.chip.bad{border-color:var(--red);color:var(--red)}
+.bins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.bin{background:var(--card);border:2px dashed var(--line);border-radius:14px;padding:12px;min-height:150px;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.bin h3{font-size:19px}.bin small{color:var(--soft);font-size:14px}.bin.ready{border-color:var(--ink2);border-style:solid}
+@media(max-width:720px){.bins{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="mission band" id="m3">
+ <div class="wrap">
+  <div class="mhead"><div class="num">3</div><div><h2>Le grand tri</h2><p>Touche un mot, puis touche la boîte de sa règle. Touche un mot déjà classé pour le remettre en jeu.</p></div><div class="score" id="s3">0 / 10</div></div>
+  <div class="pool" id="pool"></div>
+  <div class="bins" id="bins"></div>
+  <div class="row" style="margin-top:14px"><button class="btn main" id="c3">Vérifier mon tri</button><span class="fb" id="f3"></span></div>
+ </div>
+</section>
+
+<style>
+.msg{background:var(--card);border-radius:14px;padding:18px;font-size:21px;line-height:2.1}
+.tok{border:0;background:transparent;color:var(--ink);font:inherit;padding:2px 4px;border-radius:6px;min-height:40px}
+.tok:hover{background:var(--line)}.tok.on{background:var(--yel);color:#1c1d3a}
+.tok.good{background:var(--ok);color:#fff}.tok.miss{outline:3px solid var(--red)}.tok.wrong{text-decoration:line-through;color:var(--red)}
+.fix{color:var(--ok);font-weight:700;margin-left:4px}
+</style>
+<section class="mission band" id="m4">
+ <div class="wrap">
+  <div class="mhead"><div class="num">4</div><div><h2>Le message à corriger</h2><p>Un espion a laissé <strong>6 erreurs</strong> de pluriel. Touche les mots mal écrits, puis vérifie.</p></div><div class="score" id="s4">0 / 6</div></div>
+  <div class="msg" id="msg"></div>
+  <div class="row" style="margin-top:14px"><button class="btn main" id="c4">Vérifier</button><span class="fb" id="f4"></span></div>
+ </div>
+</section>
+
+<style>
+.end{background:var(--ink2);color:#fff}.end .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.badge{width:150px;height:150px}.end h2{font-size:clamp(28px,4vw,42px)}.end p{color:#dcdcf5}
+.big{font:700 clamp(40px,7vw,64px) Fredoka,sans-serif;color:var(--yel)}
+.end .btns{flex-wrap:wrap;margin-top:12px}.end .btn{flex:none;padding:0 18px;background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.end .btn.y{background:var(--yel);color:#1c1d3a;border-color:var(--yel)}
+details{margin-top:18px;background:var(--card);border-radius:14px;padding:12px 16px}summary{font-weight:700;cursor:pointer;min-height:32px}
+details ul{margin:8px 0 4px;padding-left:20px}
+@media(max-width:600px){.end .wrap{grid-template-columns:1fr}.badge{width:110px;height:110px}}
+</style>
+<section class="band">
+ <div class="wrap">
+  <details><summary>Besoin d'aide? Les règles du détective</summary>
+   <ul>
+    <li>La plupart des noms : <strong>+ s</strong> (un castor → des castor<span class="pl">s</span>).</li>
+    <li>Les noms en <strong>-s, -x, -z</strong> ne changent pas (une souris → des souris).</li>
+    <li>Les noms en <strong>-eau, -au, -eu</strong> : <strong>+ x</strong> (un jeu → des jeu<span class="pl">x</span>), sauf <em>pneu</em> et <em>bleu</em> : + s.</li>
+    <li>Les noms en <strong>-al</strong> deviennent <strong>-aux</strong> (un cheval → des chev<span class="pl">aux</span>), sauf <em>bal, festival, carnaval</em>.</li>
+    <li>Les noms en <strong>-ou</strong> : + s, sauf les 7 en x : bijou, caillou, chou, genou, hibou, joujou, pou.</li>
+   </ul>
+  </details>
+ </div>
+</section>
+<section class="end band" id="end">
+ <div class="wrap">
+  <svg class="badge" viewBox="0 0 150 150" role="img" aria-label="Insigne de détective">
+   <polygon points="75,6 93,28 121,22 124,51 146,69 128,92 133,121 104,124 88,146 75,130 62,146 46,124 17,121 22,92 4,69 26,51 29,22 57,28" fill="#f6c026"/>
+   <circle cx="75" cy="72" r="42" fill="#2b2d6e"/>
+   <circle cx="70" cy="66" r="17" fill="none" stroke="#fff" stroke-width="6"/><rect x="82" y="78" width="8" height="22" rx="4" transform="rotate(-45 86 89)" fill="#fff"/>
+  </svg>
+  <div>
+   <h2 id="endT">Mon résultat</h2>
+   <div class="big" id="tot">0 / 34</div>
+   <p id="endP">Termine les missions pour voir ton insigne. Montre cet écran à ton enseignante ou ton enseignant.</p>
+   <div class="btns"><button class="btn y" id="copy">Copier mon résultat</button><button class="btn" id="reset">Recommencer</button></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<script src="/commun/suivi.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const strip=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/\s+/g," ").trim();
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="fr-CA";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const sc={1:0,2:0,3:0,4:0},done={1:0,2:0,3:0,4:0},MAX={1:8,2:10,3:10,4:6};
+const NAMES={1:"Indice",2:"Machine",3:"Tri",4:"Message"};
+const rep=[],t0=Date.now();let envoye=false;const noter=(notion,enonce,ok)=>rep.push({n:rep.length,notion,enonce:String(enonce).slice(0,290),ok:!!ok});
+const NOT2=["Règle générale (+ s)","Noms en -eau, -au, -eu","Noms en -al","Noms en -ou","Noms en -s, -x, -z","Noms en -eau, -au, -eu","Noms en -ou","Exceptions","Noms en -al","Noms en -s, -x, -z"];
+function upd(){for(const k in sc)$("s"+k).textContent=sc[k]+" / "+MAX[k];
+ $("prog").innerHTML=Object.keys(NAMES).map(k=>`<span class="${done[k]?"done":""}">${done[k]?"✓ ":""}Mission ${k} · ${NAMES[k]}</span>`).join("");
+ const t=sc[1]+sc[2]+sc[3]+sc[4];$("tot").textContent=t+" / 34";
+ const all=done[1]&&done[2]&&done[3]&&done[4],n=$("nom").value.trim();
+ if(all){$("endT").textContent=(t>=29?"Mission accomplie, détective":"Mission terminée")+(n?", "+n:"")+"!";
+  if(!envoye&&window.PratiqueSuivi){envoye=true;try{PratiqueSuivi.envoyer({titre:document.title,type:'quiz',score:t,total:34,duree:(Date.now()-t0)/1000,reponses:rep})}catch(e){}}
+  $("endP").textContent=t>=29?"Tu maîtrises les règles du pluriel. Montre cet écran à ton enseignante ou ton enseignant.":"Relis les règles du détective et recommence les missions où tu as fait des erreurs.";}
+}
+
+// Mission 1
+const M1=[["les","tuques","P"],["un","tapis","S"],["des","nez","P"],["ce","bras","S"],["mes","jeux","P"],["la","croix","S"],["deux","souris","P"],["le","gâteau","S"]];
+let a1=0;
+$("g1").innerHTML=M1.map((m,i)=>`<div class="card" id="c1-${i}"><div class="word"><span>${m[0]} ${m[1]}</span><button class="say" data-say="${m[0]} ${m[1]}" aria-label="Écouter">${SPK}</button></div><div class="btns"><button class="btn" data-i="${i}" data-v="S">Singulier</button><button class="btn" data-i="${i}" data-v="P">Pluriel</button></div><div class="fb" id="f1-${i}"></div></div>`).join("");
+$("g1").addEventListener("click",e=>{const b=e.target.closest(".btn");if(!b)return;const i=+b.dataset.i,m=M1[i],c=$("c1-"+i);if(c.dataset.done)return;
+ c.dataset.done=1;a1++;const ok=b.dataset.v===m[2];if(ok)sc[1]++;noter("L’indice du déterminant",m[0]+" "+m[1]+" : singulier ou pluriel ?",ok);c.classList.add(ok?"good":"bad");
+ const f=$("f1-"+i);f.className="fb "+(ok?"good":"bad");f.innerHTML=(ok?"Bravo! ":"Oups! ")+`L'indice <span class="hl">${m[0]}</span> est au ${m[2]==="P"?"pluriel":"singulier"}.`;
+ c.querySelectorAll(".btn").forEach(x=>x.disabled=true);if(a1===M1.length)done[1]=1;upd();});
+
+// Mission 2
+const M2=[["un lapin","lapins","+ s : c'est la règle générale."],["un chapeau","chapeaux","Les noms en -eau prennent un x."],["un hôpital","hôpitaux","Les noms en -al deviennent -aux."],["un kangourou","kangourous","Les noms en -ou prennent un s, sauf les 7."],["un nez","nez","Les noms en -z ne changent pas."],["un neveu","neveux","Les noms en -eu prennent un x."],["un bijou","bijoux","Bijou est un des 7 noms en -ou qui prennent un x."],["un bleu","bleus","Exception : bleu prend un s."],["un canal","canaux","Les noms en -al deviennent -aux."],["un tapis","tapis","Les noms en -s ne changent pas."]];
+const tries={};let a2=0;
+$("g2").innerHTML=M2.map((m,i)=>`<div class="card" id="c2-${i}"><div class="word"><span>${m[0]}</span><button class="say" data-say="${m[0]}" aria-label="Écouter">${SPK}</button></div><div class="row"><span class="pre">des</span><input id="i2-${i}" aria-label="Pluriel de ${m[0]}" autocomplete="off" autocapitalize="off" spellcheck="false"></div><div class="btns"><button class="btn" data-k="${i}">Vérifier</button></div><div class="fb" id="f2-${i}"></div></div>`).join("");
+function check2(i){const c=$("c2-"+i);if(c.dataset.done)return;const m=M2[i],inp=$("i2-"+i),v=inp.value.replace(/^des\s+/i,"").trim();if(!v)return;
+ const f=$("f2-"+i);tries[i]=(tries[i]||0)+1;const exact=v.toLowerCase()===m[1],near=strip(v)===strip(m[1]);
+ if(exact||near){sc[2]++;noter(NOT2[i],m[0]+" → des "+m[1],true);c.dataset.done=1;c.classList.add("good");f.className="fb good";f.textContent="Bravo! "+m[2]+(exact?"":" N'oublie pas l'accent : des "+m[1]+".");}
+ else if(tries[i]<2){f.className="fb bad";f.textContent="Essaie encore! Regarde la finale du nom.";return;}
+ else{noter(NOT2[i],m[0]+" → des "+m[1],false);c.dataset.done=1;c.classList.add("bad");f.className="fb bad";f.textContent="La réponse : des "+m[1]+". "+m[2];}
+ inp.disabled=true;c.querySelector(".btn").disabled=true;a2++;if(a2===M2.length)done[2]=1;upd();}
+$("g2").addEventListener("click",e=>{const b=e.target.closest(".btn");if(b)check2(+b.dataset.k)});
+$("g2").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id.startsWith("i2-"))check2(+e.target.id.slice(3))});
+
+// Mission 3
+const BINS=[["s","+ s","la règle générale"],["n","Ne change pas","-s, -x, -z"],["x","+ x","-eau, -au, -eu et les 7 en -ou"],["a","-al → -aux","cheval → chevaux"]];
+const M3=[["un oiseau","x"],["une tuque","s"],["un tapis","n"],["un cheval","a"],["un clou","s"],["un caillou","x"],["une noix","n"],["un journal","a"],["un drapeau","x"],["un ami","s"]];
+let place={},sel=null,checked3=false;
+function draw3(){
+ $("pool").innerHTML=M3.map((m,i)=>place[i]?"":`<button class="chip${sel===i?" sel":""}" data-w="${i}">${m[0]}</button>`).join("")||'<span class="fb">Tous les mots sont classés. Vérifie ton tri!</span>';
+ $("bins").innerHTML=BINS.map(b=>`<button class="bin${sel!==null?" ready":""}" data-b="${b[0]}"><h3>${b[1]}</h3><small>${b[2]}</small>${M3.map((m,i)=>place[i]===b[0]?`<span class="chip ${checked3?(m[1]===b[0]?"good":"bad"):""}" data-w="${i}" role="button" tabindex="0">${m[0]}</span>`:"").join("")}</button>`).join("");}
+document.getElementById("m3").addEventListener("click",e=>{if(checked3)return;const w=e.target.closest("[data-w]"),b=e.target.closest("[data-b]");
+ if(b&&sel!==null){place[sel]=b.dataset.b;sel=null;draw3();return;}
+ if(w){const i=+w.dataset.w;if(place[i]){delete place[i];sel=null}else sel=sel===i?null:i;draw3();}});
+$("c3").addEventListener("click",()=>{if(checked3)return;const n=Object.keys(place).length;
+ if(n<M3.length){$("f3").className="fb bad";$("f3").textContent="Classe d'abord les "+(M3.length-n)+" mots qui restent.";return;}
+ checked3=true;sc[3]=M3.filter((m,i)=>place[i]===m[1]).length;M3.forEach((m,i)=>noter("Classer selon la règle","Trier : "+m[0]+" ("+BINS.find(b=>b[0]===m[1])[1]+")",place[i]===m[1]));done[3]=1;draw3();
+ $("f3").className="fb "+(sc[3]===10?"good":"bad");$("f3").textContent=sc[3]===10?"Tri parfait!":"Les mots en rouge sont dans la mauvaise boîte. Astuce : caillou est un des 7 noms en -ou.";$("c3").disabled=true;upd();});
+
+// Mission 4
+const TXT="Pendant la sortie, les |élève|élèves| ont vu des |castor|castors| et trois |cheval|chevaux|. Les guides portaient des chapeaux et des |manteau|manteaux|. Deux |hibou|hiboux| dormaient. Nous avons ramassé des |caillou|cailloux| et des feuilles près des trous.";
+const parts=TXT.split("|");let toks=[];
+for(let k=0;k<parts.length;k++){if(k%3===1){toks.push({w:parts[k],fix:parts[k+1]});k++;}else parts[k].split(/(\s+)/).forEach(s=>{if(!s)return;if(/^\s+$/.test(s))toks.push({sp:s});else toks.push({w:s})});}
+$("msg").innerHTML=toks.map((t,i)=>t.sp?t.sp:`<button class="tok" data-t="${i}">${esc(t.w)}</button>`).join("");
+let checked4=false;
+$("msg").addEventListener("click",e=>{const b=e.target.closest(".tok");if(!b||checked4)return;b.classList.toggle("on")});
+$("c4").addEventListener("click",()=>{if(checked4)return;checked4=true;let ok=0,extra=0;
+ document.querySelectorAll(".tok").forEach(b=>{const t=toks[+b.dataset.t],on=b.classList.contains("on");b.classList.remove("on");
+  if(t.fix){noter("Correction de texte","Corriger « "+t.w+" » → "+t.fix,on);if(on){ok++;b.classList.add("good")}else b.classList.add("miss");b.insertAdjacentHTML("afterend",`<span class="fix">→ ${esc(t.fix)}</span>`)}
+  else if(on){extra++;b.classList.add("wrong")}});
+ sc[4]=Math.max(0,ok-extra);done[4]=1;$("c4").disabled=true;
+ $("f4").className="fb "+(ok===6&&!extra?"good":"bad");$("f4").textContent=`Tu as trouvé ${ok} erreur${ok>1?"s":""} sur 6`+(extra?` et touché ${extra} mot${extra>1?"s":""} bien écrit${extra>1?"s":""} (−${extra}).`:".");upd();});
+
+document.addEventListener("click",e=>{const s=e.target.closest(".say");if(s)say(s.dataset.say)});
+$("nom").addEventListener("input",upd);
+$("copy").addEventListener("click",async()=>{const n=$("nom").value.trim()||"Élève";const t=`${n} – Carnet d'enquête : le pluriel des noms – ${sc[1]+sc[2]+sc[3]+sc[4]}/34 (Indice ${sc[1]}/8, Machine ${sc[2]}/10, Tri ${sc[3]}/10, Message ${sc[4]}/6)`;
+ try{await navigator.clipboard.writeText(t);$("copy").textContent="Copié!"}catch(e){$("endP").textContent=t}});
+$("reset").addEventListener("click",()=>{location.hash="";location.reload()});
+try{const id=window.PratiqueSuivi&&PratiqueSuivi.identite();if(id&&id.nom&&!$("nom").value)$("nom").value=String(id.nom)}catch(e){}
+draw3();upd();
+}
+</script>
+</body>
+</html>

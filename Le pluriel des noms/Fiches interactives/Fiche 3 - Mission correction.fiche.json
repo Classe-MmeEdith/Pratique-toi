@@ -1,0 +1,125 @@
+{
+ "titre": "Fiche 3 — Mission correction",
+ "consigne": "Lis bien chaque consigne. Utilise les 3 questions du détective : l’indice (le déterminant), la finale du nom, la règle !",
+ "couleur": "#2B2D6E",
+ "sections": [
+  {
+   "titre": "A. Trouve les erreurs",
+   "consigne": "Un espion a fait des erreurs de pluriel. Clique sur les mots mal écrits.",
+   "questions": [
+    {
+     "t": "clic",
+     "q": "Clique sur les noms mal écrits.",
+     "w": [
+      "Au",
+      "parc,",
+      "j’ai",
+      "vu",
+      "deux",
+      "hibou,",
+      "trois",
+      "oiseau",
+      "et",
+      "des",
+      "cheval."
+     ],
+     "ok": [
+      5,
+      7,
+      10
+     ],
+     "e": "Il fallait écrire : deux hiboux (un des 7), trois oiseaux (-eau + x), des chevaux (-al → -aux).",
+     "notion": "Correction de texte"
+    },
+    {
+     "t": "clic",
+     "q": "Clique sur les noms mal écrits.",
+     "w": [
+      "Les",
+      "enfant",
+      "jouent",
+      "avec",
+      "des",
+      "caillou",
+      "près",
+      "des",
+      "bateaux."
+     ],
+     "ok": [
+      1,
+      5
+     ],
+     "e": "Les enfants (+ s) et des cailloux (un des 7). « Bateaux » était bien écrit.",
+     "notion": "Correction de texte"
+    },
+    {
+     "t": "clic",
+     "q": "Clique sur les noms mal écrits.",
+     "w": [
+      "Mes",
+      "amis",
+      "ont",
+      "acheté",
+      "des",
+      "gâteaus",
+      "et",
+      "des",
+      "journaux."
+     ],
+     "ok": [
+      5
+     ],
+     "e": "Des gâteaux : les noms en -eau prennent un x. Amis et journaux étaient bien écrits.",
+     "notion": "Correction de texte"
+    }
+   ]
+  },
+  {
+   "titre": "B. Une sortie à la cabane à sucre",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Écris le nom entre parenthèses au pluriel.",
+     "texte": "À la cabane à sucre, les [[enfants]] (enfant) ont vu des [[érables]] (érable), trois [[chevaux]] (cheval) et des [[oiseaux]] (oiseau).\nIls ont mangé des [[crêpes]] (crêpe) et ont trouvé des [[cailloux]] (caillou) près des [[trous]] (trou).",
+     "e": "Enfants, érables, crêpes, trous : + s. Chevaux : -al → -aux. Oiseaux : -eau + x. Cailloux : un des 7.",
+     "notion": "Correction de texte"
+    }
+   ]
+  },
+  {
+   "titre": "C. Je pense comme un détective",
+   "questions": [
+    {
+     "t": "ordre",
+     "q": "Remets les étapes du détective dans l’ordre.",
+     "items": [
+      "Je regarde le déterminant (l’indice).",
+      "Je regarde la finale du nom.",
+      "J’applique la règle.",
+      "Je relis mon pluriel."
+     ],
+     "e": "Indice, finale, règle… et je me relis !",
+     "notion": "Stratégie du détective"
+    },
+    {
+     "t": "qcm",
+     "q": "Léa a écrit « des souriss ». Quelle est son erreur ?",
+     "o": [
+      "Les noms en -s ne changent pas au pluriel.",
+      "Il fallait écrire « des sourix ».",
+      "Il manque un e à la fin."
+     ],
+     "a": 0,
+     "e": "Souris finit déjà par un s : on écrit des souris.",
+     "notion": "Noms en -s, -x, -z"
+    },
+    {
+     "t": "libre",
+     "q": "Explique pourquoi on écrit « des chevaux », mais « des festivals ».",
+     "modele": "Normalement, les noms en -al deviennent -aux (des chevaux), mais festival est une exception qui prend un s, comme bal et carnaval.",
+     "notion": "Exceptions"
+    }
+   ]
+  }
+ ]
+}

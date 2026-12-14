@@ -1,0 +1,158 @@
+{
+ "titre": "Fiche 2 — Les finales spéciales",
+ "consigne": "Lis bien chaque consigne. Utilise les 3 questions du détective : l’indice (le déterminant), la finale du nom, la règle !",
+ "couleur": "#2B2D6E",
+ "sections": [
+  {
+   "titre": "A. Les noms en -eau, -au, -eu",
+   "consigne": "Ces noms prennent un x au pluriel.",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Écris le nom au pluriel.",
+     "texte": "un chapeau → des [[chapeaux]]\nun tuyau → des [[tuyaux]]\nun jeu → des [[jeux]]\nun feu → des [[feux]]\nun bateau → des [[bateaux]]\nun cheveu → des [[cheveux]]",
+     "e": "Les noms en -eau, -au et -eu prennent un x au pluriel.",
+     "notion": "Noms en -eau, -au, -eu"
+    },
+    {
+     "t": "qcm",
+     "q": "Attention, exception ! un pneu → des…",
+     "o": [
+      "pneux",
+      "pneus",
+      "pneaux"
+     ],
+     "a": 1,
+     "e": "Pneu et bleu sont des exceptions : ils prennent un s. « Le pneu bleu prend un s ! »",
+     "notion": "Exceptions"
+    },
+    {
+     "t": "vf",
+     "q": "« des bleus » s’écrit avec un s.",
+     "a": true,
+     "e": "Oui ! Bleu est une exception, comme pneu : des bleus, des pneus.",
+     "notion": "Exceptions"
+    }
+   ]
+  },
+  {
+   "titre": "B. Les noms en -al",
+   "consigne": "-al devient -aux.",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Écris le nom au pluriel.",
+     "texte": "un cheval → des [[chevaux]]\nun journal → des [[journaux]]\nun animal → des [[animaux]]\nun hôpital → des [[hôpitaux]]\nun canal → des [[canaux]]",
+     "e": "Les noms en -al deviennent -aux au pluriel. Pour une fois, on entend le pluriel !",
+     "notion": "Noms en -al"
+    },
+    {
+     "t": "qcm",
+     "q": "Quel nom en -al prend seulement un s au pluriel ?",
+     "o": [
+      "un cheval",
+      "un festival",
+      "un journal",
+      "un animal"
+     ],
+     "a": 1,
+     "e": "Bal, festival et carnaval sont des exceptions : des festivals. « Au bal du festival et du carnaval, on garde le s ! »",
+     "notion": "Exceptions"
+    },
+    {
+     "t": "trous",
+     "q": "Écris le nom entre parenthèses au pluriel.",
+     "texte": "Cet hiver, il y a eu deux [[festivals]] (festival) et trois [[carnavals]] (carnaval) dans ma ville.",
+     "e": "Festival et carnaval sont des exceptions : ils prennent un s.",
+     "notion": "Exceptions"
+    }
+   ]
+  },
+  {
+   "titre": "C. Les noms en -ou",
+   "consigne": "La plupart prennent un s… sauf 7 noms qui prennent un x.",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "Lesquels font partie des 7 noms en -ou qui prennent un x ? (Plusieurs réponses)",
+     "o": [
+      "bijou",
+      "clou",
+      "hibou",
+      "trou",
+      "genou",
+      "kangourou",
+      "caillou"
+     ],
+     "a": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "e": "Les 7 : bijou, caillou, chou, genou, hibou, joujou, pou. Clou, trou et kangourou prennent un s.",
+     "notion": "Noms en -ou"
+    },
+    {
+     "t": "trous",
+     "q": "Écris le nom au pluriel.",
+     "texte": "un trou → des [[trous]]\nun hibou → des [[hiboux]]\nun clou → des [[clous]]\nun genou → des [[genoux]]\nun kangourou → des [[kangourous]]\nun chou → des [[choux]]",
+     "e": "Trou, clou, kangourou : + s. Hibou, genou, chou font partie des 7 : + x.",
+     "notion": "Noms en -ou"
+    },
+    {
+     "t": "ordre",
+     "q": "Remets la phrase magique dans l’ordre.",
+     "items": [
+      "Viens, mon chou,",
+      "mon bijou,",
+      "mon joujou,",
+      "sur mes genoux,",
+      "et jette des cailloux",
+      "à ce hibou",
+      "plein de poux !"
+     ],
+     "e": "Cette phrase contient les 7 noms en -ou qui prennent un x.",
+     "notion": "Noms en -ou"
+    }
+   ]
+  },
+  {
+   "titre": "D. Récapitulons",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Associe chaque nom à sa règle.",
+     "paires": [
+      [
+       "un oiseau",
+       "+ x"
+      ],
+      [
+       "un cheval",
+       "-al devient -aux"
+      ],
+      [
+       "un trou",
+       "+ s"
+      ],
+      [
+       "une souris",
+       "ne change pas"
+      ],
+      [
+       "un caillou",
+       "+ x"
+      ],
+      [
+       "un lapin",
+       "+ s"
+      ]
+     ],
+     "e": "Oiseau (-eau) et caillou (un des 7) : + x. Cheval : -aux. Trou et lapin : + s. Souris : ne change pas.",
+     "notion": "Récapitulation"
+    }
+   ]
+  }
+ ]
+}
