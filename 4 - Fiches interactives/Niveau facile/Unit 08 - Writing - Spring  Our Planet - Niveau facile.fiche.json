@@ -1,0 +1,112 @@
+{
+ "titre": "Unit 8 · Writing — Nouns/Pronouns 3-4 · Synonyms 3-4 (Niveau facile)",
+ "consigne": "I can use common and proper nouns and opposites (antonyms). · Je peux utiliser les noms communs et propres et les antonymes.",
+ "couleur": "#D1553A",
+ "sections": [
+  {
+   "titre": "Common or proper noun?",
+   "consigne": "💡 Nouns/Pronouns 3-4 · Synonyms 3-4\n• A noun names a person, a place or a thing. a, an, the help find nouns. — e.g. a pizza, the ball, an orange\n• A common noun does not start with a capital letter. — e.g. a boy, a street, the lake\n• A proper noun names a particular person, place or thing. It starts with a capital. — e.g. Paul, Ottawa, CN Tower, Friday\n\n— Nom commun ou nom propre?",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "girl",
+     "o": [
+      "common",
+      "proper"
+     ],
+     "a": 0,
+     "e": "Answer · Réponse : common.",
+     "notion": "Nouns/Pronouns 3-4 · Synonyms 3-4"
+    },
+    {
+     "t": "qcm",
+     "q": "Canada",
+     "o": [
+      "common",
+      "proper"
+     ],
+     "a": 1,
+     "e": "Answer · Réponse : proper.",
+     "notion": "Nouns/Pronouns 3-4 · Synonyms 3-4"
+    },
+    {
+     "t": "qcm",
+     "q": "Friday",
+     "o": [
+      "common",
+      "proper"
+     ],
+     "a": 1,
+     "e": "Answer · Réponse : proper.",
+     "notion": "Nouns/Pronouns 3-4 · Synonyms 3-4"
+    },
+    {
+     "t": "qcm",
+     "q": "lake",
+     "o": [
+      "common",
+      "proper"
+     ],
+     "a": 0,
+     "e": "Answer · Réponse : common.",
+     "notion": "Nouns/Pronouns 3-4 · Synonyms 3-4"
+    }
+   ]
+  },
+  {
+   "titre": "Match the opposites.",
+   "consigne": "Relie les contraires.",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Match the pairs. · Associe les paires.",
+     "paires": [
+      [
+       "big",
+       "small"
+      ],
+      [
+       "hot",
+       "cold"
+      ],
+      [
+       "day",
+       "night"
+      ],
+      [
+       "happy",
+       "sad"
+      ]
+     ],
+     "e": "big = small · hot = cold · day = night · happy = sad",
+     "notion": "Nouns/Pronouns 3-4 · Synonyms 3-4"
+    }
+   ]
+  },
+  {
+   "titre": "My spring poster",
+   "consigne": "Mon affiche du printemps",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Make a poster for Earth Day. Write 3 sentences. · Fais une affiche pour le Jour de la Terre. Écris 3 phrases.",
+     "modele": "Plant a ______________. Turn off the ______________. Don't leave ______________ on the ground!",
+     "notion": "Nouns/Pronouns 3-4 · Synonyms 3-4"
+    }
+   ]
+  },
+  {
+   "titre": "Model text · Texte modèle",
+   "consigne": "Our Planet Promise\nMy name is Noah and I live in Timmins. On Earth Day, I will turn off the lights when I leave a room. I will use a small amount of water, not a big amount. I will walk to school, not drive. Our planet is not ugly — it is beautiful!",
+   "questions": [
+    {
+     "t": "vf",
+     "q": "The model text starts with a capital letter and ends with punctuation. · Le texte modèle commence par une majuscule et finit par un signe de ponctuation.",
+     "a": true,
+     "e": "Yes! Every sentence starts with a capital and ends with . ? or ! · Oui!",
+     "notion": "Majuscule et ponctuation"
+    }
+   ]
+  }
+ ]
+}

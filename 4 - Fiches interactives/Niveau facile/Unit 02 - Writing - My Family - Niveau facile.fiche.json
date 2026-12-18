@@ -1,0 +1,100 @@
+{
+ "titre": "Unit 2 · Writing — Describing people: is / has (Niveau facile)",
+ "consigne": "I can describe a family member with He is / She is / He has / She has. · Je peux décrire un membre de ma famille avec He is / She is / He has / She has.",
+ "couleur": "#D1553A",
+ "sections": [
+  {
+   "titre": "Write He or She.",
+   "consigne": "💡 Describing people: is / has\n• Names always start with a capital letter. — e.g. Emma, Ben, Grandma Rose\n• He = a boy or a man. She = a girl or a woman. — e.g. Ben → He   Emma → She\n• Use is to say how someone is. — e.g. She is tall. He is funny.\n\n— Écris He ou She.",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.  (He / She)",
+     "texte": "(Dad) [[He]] is tall.",
+     "e": "Answer · Réponse : He",
+     "notion": "Describing people: is / has"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.  (He / She)",
+     "texte": "(Mom) [[She]] is kind.",
+     "e": "Answer · Réponse : She",
+     "notion": "Describing people: is / has"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.  (He / She)",
+     "texte": "(my sister) [[She]] has a cat.",
+     "e": "Answer · Réponse : She",
+     "notion": "Describing people: is / has"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.  (He / She)",
+     "texte": "(Grandpa) [[He]] has a dog.",
+     "e": "Answer · Réponse : He",
+     "notion": "Describing people: is / has"
+    }
+   ]
+  },
+  {
+   "titre": "Write is or has.",
+   "consigne": "Écris is ou has.",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.  (is / has)",
+     "texte": "My mom [[has]] a pen.",
+     "e": "Answer · Réponse : has",
+     "notion": "Describing people: is / has"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.  (is / has)",
+     "texte": "My dad [[is]] tall.",
+     "e": "Answer · Réponse : is",
+     "notion": "Describing people: is / has"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.  (is / has)",
+     "texte": "Emma [[is]] happy.",
+     "e": "Answer · Réponse : is",
+     "notion": "Describing people: is / has"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.  (is / has)",
+     "texte": "Ben [[has]] a box.",
+     "e": "Answer · Réponse : has",
+     "notion": "Describing people: is / has"
+    }
+   ]
+  },
+  {
+   "titre": "My family",
+   "consigne": "Ma famille",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Draw a family member. Complete the sentences. · Dessine un membre de ta famille. Complète les phrases.",
+     "modele": "This is my ______________. His / Her name is ______________. He / She is ______________. He / She has ______________.",
+     "notion": "Describing people: is / has"
+    }
+   ]
+  },
+  {
+   "titre": "Model text · Texte modèle",
+   "consigne": "My Brother\nThis is my brother. His name is Max. He is 6 years old. He is funny. He has a frog and a red belt. I love my brother!",
+   "questions": [
+    {
+     "t": "vf",
+     "q": "The model text starts with a capital letter and ends with punctuation. · Le texte modèle commence par une majuscule et finit par un signe de ponctuation.",
+     "a": true,
+     "e": "Yes! Every sentence starts with a capital and ends with . ? or ! · Oui!",
+     "notion": "Majuscule et ponctuation"
+    }
+   ]
+  }
+ ]
+}

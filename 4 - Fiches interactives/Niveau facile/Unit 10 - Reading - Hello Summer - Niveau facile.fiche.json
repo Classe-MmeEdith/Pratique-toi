@@ -1,0 +1,174 @@
+{
+ "titre": "Unit 10 · Reading — Summer at the Farm (Niveau facile)",
+ "consigne": "I can use all my reading strategies to understand a text. · Je peux utiliser toutes mes stratégies de lecture pour comprendre un texte.  Read the text first, then answer. · Lis d'abord le texte, puis réponds.",
+ "couleur": "#0B7A75",
+ "sections": [
+  {
+   "titre": "Read and circle.",
+   "consigne": "📖 Summer at the Farm\n\nIt is summer!\nCarla is at the farm.\nShe sees a red barn and a big cart.\nA turtle walks in the garden.\nThe farmer gives Carla a flower.\nAt night, Carla looks at the stars.\nShe loves summer!\n\n— Lis et encercle la bonne réponse.",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "Where is Carla?",
+     "o": [
+      "at the beach",
+      "at the farm",
+      "at school"
+     ],
+     "a": 1,
+     "e": "Answer · Réponse : at the farm. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "What colour is the barn?",
+     "o": [
+      "red",
+      "blue",
+      "green"
+     ],
+     "a": 0,
+     "e": "Answer · Réponse : red. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "Who gives Carla a flower?",
+     "o": [
+      "her mom",
+      "the farmer",
+      "a turtle"
+     ],
+     "a": 1,
+     "e": "Answer · Réponse : the farmer. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "What is the main idea?",
+     "o": [
+      "Carla has fun at the farm in summer.",
+      "A turtle walks.",
+      "The barn is red."
+     ],
+     "a": 0,
+     "e": "Answer · Réponse : Carla has fun at the farm in summer.. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Sort the words by sound.",
+   "consigne": "Classe les mots selon leur son.",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Which sound? Sort the words. · Quel son? Classe les mots.",
+     "paires": [
+      [
+       "barn",
+       "ar"
+      ],
+      [
+       "farmer",
+       "er"
+      ],
+      [
+       "turtle",
+       "ur"
+      ],
+      [
+       "cart",
+       "ar"
+      ],
+      [
+       "flower",
+       "er"
+      ],
+      [
+       "turn",
+       "ur"
+      ],
+      [
+       "star",
+       "ar"
+      ],
+      [
+       "summer",
+       "er"
+      ],
+      [
+       "turkey",
+       "ur"
+      ]
+     ],
+     "e": "ar: barn, cart, star | er: farmer, flower, summer | ur: turtle, turn, turkey",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Phonics",
+   "consigne": "Read the words aloud, then click. · Lis les mots à voix haute, puis clique.",
+   "questions": [
+    {
+     "t": "clic",
+     "q": "Click on the words with the “ar” sound. · Clique sur les mots avec le son « ar ».",
+     "w": [
+      "car",
+      "dart",
+      "farmer",
+      "ruler",
+      "flower",
+      "star"
+     ],
+     "ok": [
+      0,
+      1,
+      5
+     ],
+     "e": "“ar”: car, star, dart",
+     "notion": "Phonics 22 – ar"
+    },
+    {
+     "t": "clic",
+     "q": "Click on the words with the “er” sound. · Clique sur les mots avec le son « er ».",
+     "w": [
+      "dart",
+      "flower",
+      "card",
+      "ruler",
+      "car",
+      "hammer"
+     ],
+     "ok": [
+      1,
+      3,
+      5
+     ],
+     "e": "“er”: ruler, hammer, flower",
+     "notion": "Phonics 23 – er"
+    },
+    {
+     "t": "clic",
+     "q": "Click on the words with the “ur” sound. · Clique sur les mots avec le son « ur ».",
+     "w": [
+      "car",
+      "card",
+      "turtle",
+      "turkey",
+      "church",
+      "dart"
+     ],
+     "ok": [
+      2,
+      3,
+      4
+     ],
+     "e": "“ur”: church, turtle, turkey",
+     "notion": "Phonics 24 – ur"
+    }
+   ]
+  }
+ ]
+}

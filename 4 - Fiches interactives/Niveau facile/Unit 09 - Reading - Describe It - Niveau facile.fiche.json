@@ -1,0 +1,192 @@
+{
+ "titre": "Unit 9 · Reading — Three Chicks (Niveau facile)",
+ "consigne": "I can make inferences using clues in a text. · Je peux faire des inférences à l'aide d'indices dans le texte.  Read the text first, then answer. · Lis d'abord le texte, puis réponds.",
+ "couleur": "#0B7A75",
+ "sections": [
+  {
+   "titre": "Read and circle.",
+   "consigne": "📖 Three Chicks\n\nThree little chicks live on a farm.\nThey have soft yellow feathers.\nOne day, the chicks see a big brown dog.\nThe chicks run under the porch!\nThe dog wags its tail and smiles.\nThe chicks come out. Now they are friends!\n\n— Lis et encercle la bonne réponse.",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "How many chicks are there?",
+     "o": [
+      "two",
+      "three",
+      "five"
+     ],
+     "a": 1,
+     "e": "Answer · Réponse : three. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "What colour are the feathers?",
+     "o": [
+      "yellow",
+      "brown",
+      "white"
+     ],
+     "a": 0,
+     "e": "Answer · Réponse : yellow. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "Where do the chicks run?",
+     "o": [
+      "under the porch",
+      "in the church",
+      "in the bath"
+     ],
+     "a": 0,
+     "e": "Answer · Réponse : under the porch. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Be a detective!",
+   "consigne": "Sois détective!",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "The dog wags its tail and smiles. The dog is…",
+     "o": [
+      "angry",
+      "friendly",
+      "sick"
+     ],
+     "a": 1,
+     "e": "Answer · Réponse : friendly. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "Why do the chicks run?",
+     "o": [
+      "They are scared.",
+      "They are hungry.",
+      "They are cold."
+     ],
+     "a": 0,
+     "e": "Answer · Réponse : They are scared.. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Sort the words by sound.",
+   "consigne": "Classe les mots selon leur son.",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Which sound? Sort the words. · Quel son? Classe les mots.",
+     "paires": [
+      [
+       "three",
+       "th"
+      ],
+      [
+       "chick",
+       "ch"
+      ],
+      [
+       "baby",
+       "y"
+      ],
+      [
+       "tooth",
+       "th"
+      ],
+      [
+       "cheese",
+       "ch"
+      ],
+      [
+       "lady",
+       "y"
+      ],
+      [
+       "thumb",
+       "th"
+      ],
+      [
+       "porch",
+       "ch"
+      ],
+      [
+       "family",
+       "y"
+      ]
+     ],
+     "e": "th: three, tooth, thumb | ch: chick, cheese, porch | y: baby, lady, family",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Phonics",
+   "consigne": "Read the words aloud, then click. · Lis les mots à voix haute, puis clique.",
+   "questions": [
+    {
+     "t": "clic",
+     "q": "Click on the words with the “th” sound. · Clique sur les mots avec le son « th ».",
+     "w": [
+      "child",
+      "church",
+      "bath",
+      "throat",
+      "chick",
+      "cloth"
+     ],
+     "ok": [
+      2,
+      3,
+      5
+     ],
+     "e": "“th”: bath, cloth, throat",
+     "notion": "Phonics 19 – th"
+    },
+    {
+     "t": "clic",
+     "q": "Click on the words with the “ch” sound. · Clique sur les mots avec le son « ch ».",
+     "w": [
+      "bath",
+      "porch",
+      "church",
+      "tooth",
+      "chick",
+      "throat"
+     ],
+     "ok": [
+      1,
+      2,
+      4
+     ],
+     "e": "“ch”: chick, porch, church",
+     "notion": "Phonics 20 – ch"
+    },
+    {
+     "t": "clic",
+     "q": "Click on the words with the “y (= ee)” sound. · Clique sur les mots avec le son « y (= ee) ».",
+     "w": [
+      "bath",
+      "baby",
+      "tooth",
+      "throat",
+      "lady",
+      "family"
+     ],
+     "ok": [
+      1,
+      4,
+      5
+     ],
+     "e": "“y (= ee)”: lady, baby, family",
+     "notion": "Phonics 21 – y (= ee)"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,96 @@
+{
+ "titre": "Unit 3 · Writing — Describing animals: It is / It has / It can (Niveau facile)",
+ "consigne": "I can describe an animal with It is / It has / It can. · Je peux décrire un animal avec It is / It has / It can.",
+ "couleur": "#D1553A",
+ "sections": [
+  {
+   "titre": "Write is, has or can.",
+   "consigne": "💡 Describing animals: It is / It has / It can\n• It is + a describing word (size, colour…) — e.g. It is big. It is brown.\n• It has + a body part — e.g. It has four legs. It has a long tail.\n• It can + an action — e.g. It can run. It can fly.\n\n— Écris is, has ou can.",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.  (is / has / can)",
+     "texte": "A frog [[is]] green.",
+     "e": "Answer · Réponse : is",
+     "notion": "Describing animals: It is / It has / It can"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.  (is / has / can)",
+     "texte": "A bird [[can]] fly.",
+     "e": "Answer · Réponse : can",
+     "notion": "Describing animals: It is / It has / It can"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.  (is / has / can)",
+     "texte": "A cat [[has]] four legs.",
+     "e": "Answer · Réponse : has",
+     "notion": "Describing animals: It is / It has / It can"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.  (is / has / can)",
+     "texte": "A mule [[is]] big.",
+     "e": "Answer · Réponse : is",
+     "notion": "Describing animals: It is / It has / It can"
+    }
+   ]
+  },
+  {
+   "titre": "Match the animal and the action.",
+   "consigne": "Relie l'animal et l'action.",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Match the pairs. · Associe les paires.",
+     "paires": [
+      [
+       "A fish",
+       "can swim."
+      ],
+      [
+       "A bird",
+       "can fly."
+      ],
+      [
+       "A frog",
+       "can jump."
+      ],
+      [
+       "A dog",
+       "can run."
+      ]
+     ],
+     "e": "A fish = can swim. · A bird = can fly. · A frog = can jump. · A dog = can run.",
+     "notion": "Describing animals: It is / It has / It can"
+    }
+   ]
+  },
+  {
+   "titre": "My animal riddle",
+   "consigne": "Ma devinette",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Write a riddle. Draw the answer under the flap. · Écris une devinette. Dessine la réponse.",
+     "modele": "I am ______________. I have ______________. I can ______________. What am I?",
+     "notion": "Describing animals: It is / It has / It can"
+    }
+   ]
+  },
+  {
+   "titre": "Model text · Texte modèle",
+   "consigne": "Riddle: What am I?\nI am big. I am grey. I have a long nose and big ears. I can spray water. I can't fly. What am I? (an elephant)",
+   "questions": [
+    {
+     "t": "vf",
+     "q": "The model text starts with a capital letter and ends with punctuation. · Le texte modèle commence par une majuscule et finit par un signe de ponctuation.",
+     "a": true,
+     "e": "Yes! Every sentence starts with a capital and ends with . ? or ! · Oui!",
+     "notion": "Majuscule et ponctuation"
+    }
+   ]
+  }
+ ]
+}

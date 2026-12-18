@@ -1,0 +1,146 @@
+{
+ "titre": "Unit 6 · Speaking — My Day (Niveau facile)",
+ "consigne": "I can tell the time and talk about my daily routine. · Je peux dire l'heure et parler de ma routine quotidienne.",
+ "couleur": "#6A4C93",
+ "sections": [
+  {
+   "titre": "What does it mean? · Que veut dire…?",
+   "consigne": "Say each phrase aloud before you match. · Dis chaque expression à voix haute avant d'associer.",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Match the English and the French. · Associe l'anglais et le français.",
+     "paires": [
+      [
+       "What time is it?",
+       "Quelle heure est-il?"
+      ],
+      [
+       "It's 7 o'clock. / It's half past 3.",
+       "Il est 7 h. / Il est 3 h 30."
+      ],
+      [
+       "What time do you wake up?",
+       "À quelle heure te réveilles-tu?"
+      ],
+      [
+       "I wake up at 7 o'clock.",
+       "Je me réveille à 7 h."
+      ]
+     ],
+     "e": "What time is it? = Quelle heure est-il? · It's 7 o'clock. / It's half past 3. = Il est 7 h. / Il est 3 h 30. · What time do you wake up? = À quelle heure te réveilles-tu? · I wake up at 7 o'clock. = Je me réveille à 7 h.",
+     "notion": "Expressions utiles"
+    },
+    {
+     "t": "associer",
+     "q": "Match the words. · Associe les mots.",
+     "paires": [
+      [
+       "wake up – get dressed",
+       "se réveiller – s'habiller"
+      ],
+      [
+       "eat breakfast – brush my teeth",
+       "déjeuner – se brosser les dents"
+      ],
+      [
+       "go to school – eat lunch",
+       "aller à l'école – dîner"
+      ],
+      [
+       "play – go to bed",
+       "jouer – se coucher"
+      ]
+     ],
+     "e": "Word bank · Banque de mots",
+     "notion": "Vocabulaire"
+    }
+   ]
+  },
+  {
+   "titre": "Dialogue",
+   "consigne": "Read the dialogue with a partner after. · Lis ensuite le dialogue avec un partenaire.",
+   "questions": [
+    {
+     "t": "ordre",
+     "q": "Put the dialogue in order. · Remets le dialogue en ordre.",
+     "items": [
+      "A: What time do you wake up?",
+      "B: I wake up at 7 o'clock.",
+      "A: What do you eat for breakfast?",
+      "B: I eat cereal. And you?"
+     ],
+     "e": "A: What time do you wake up? / B: I wake up at 7 o'clock. / A: What do you eat for breakfast? / B: I eat cereal. And you?",
+     "notion": "Dialogue"
+    },
+    {
+     "t": "trous",
+     "q": "Complete the dialogue line. · Complète la réplique.",
+     "texte": "A: What time do you wake up?\nB: I [[wake]] up at 7 o'clock.",
+     "e": "B: I wake up at 7 o'clock.",
+     "notion": "Dialogue"
+    }
+   ]
+  },
+  {
+   "titre": "What do you say? · Que dis-tu?",
+   "consigne": "Choose the right phrase. · Choisis la bonne expression.",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "How do you say « Quelle heure est-il? » in English? · Comment dit-on « Quelle heure est-il? » en anglais?",
+     "o": [
+      "I do my homework.",
+      "What time is it?",
+      "I go to school."
+     ],
+     "a": 1,
+     "e": "What time is it?",
+     "notion": "Expressions utiles"
+    },
+    {
+     "t": "qcm",
+     "q": "How do you say « Il est 7 h. / Il est 3 h 30. » in English? · Comment dit-on « Il est 7 h. / Il est 3 h 30. » en anglais?",
+     "o": [
+      "I go to school.",
+      "It's 7 o'clock. / It's half past 3.",
+      "What time is it?"
+     ],
+     "a": 1,
+     "e": "It's 7 o'clock. / It's half past 3.",
+     "notion": "Expressions utiles"
+    },
+    {
+     "t": "qcm",
+     "q": "How do you say « À quelle heure te réveilles-tu? » in English? · Comment dit-on « À quelle heure te réveilles-tu? » en anglais?",
+     "o": [
+      "I brush my teeth.",
+      "What time is it?",
+      "What time do you wake up?"
+     ],
+     "a": 2,
+     "e": "What time do you wake up?",
+     "notion": "Expressions utiles"
+    }
+   ]
+  },
+  {
+   "titre": "Read aloud · Lecture à voix haute",
+   "consigne": "Tick, tock, look at the clock,\nWake up, wake up, put on your sock!\nTick, tock, it's eight at night,\nBrush your teeth and say good night!",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Read the chant 3 times. Then write your favourite line. · Lis la comptine 3 fois. Écris ta ligne préférée.",
+     "modele": "Tick, tock, look at the clock,",
+     "notion": "Lecture à voix haute"
+    },
+    {
+     "t": "libre",
+     "q": "My speaking task · Ma tâche orale : Tell your routine with 4 pictures: “I wake up at …”  Write what you will say. · Écris ce que tu vas dire.",
+     "modele": "A: What time do you wake up? B: I wake up at 7 o'clock. A: What do you eat for breakfast?",
+     "notion": "Préparer ma présentation"
+    }
+   ]
+  }
+ ]
+}

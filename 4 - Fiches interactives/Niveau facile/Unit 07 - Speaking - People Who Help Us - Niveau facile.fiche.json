@@ -1,0 +1,146 @@
+{
+ "titre": "Unit 7 · Speaking — People Who Help Us (Niveau facile)",
+ "consigne": "I can ask and answer questions about jobs. · Je peux poser des questions et y répondre au sujet des métiers.",
+ "couleur": "#6A4C93",
+ "sections": [
+  {
+   "titre": "What does it mean? · Que veut dire…?",
+   "consigne": "Say each phrase aloud before you match. · Dis chaque expression à voix haute avant d'associer.",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Match the English and the French. · Associe l'anglais et le français.",
+     "paires": [
+      [
+       "What do you do?",
+       "Que fais-tu (comme métier)?"
+      ],
+      [
+       "I am a doctor / a cook.",
+       "Je suis médecin / cuisinier."
+      ],
+      [
+       "Where do you work?",
+       "Où travailles-tu?"
+      ],
+      [
+       "I work at a hospital / a school.",
+       "Je travaille à l'hôpital / à l'école."
+      ]
+     ],
+     "e": "What do you do? = Que fais-tu (comme métier)? · I am a doctor / a cook. = Je suis médecin / cuisinier. · Where do you work? = Où travailles-tu? · I work at a hospital / a school. = Je travaille à l'hôpital / à l'école.",
+     "notion": "Expressions utiles"
+    },
+    {
+     "t": "associer",
+     "q": "Match the words. · Associe les mots.",
+     "paires": [
+      [
+       "a doctor, a nurse, a vet",
+       "un médecin, une infirmière, un vétérinaire"
+      ],
+      [
+       "a teacher, a cook, a farmer",
+       "un enseignant, un cuisinier, un fermier"
+      ],
+      [
+       "a firefighter, a police officer",
+       "un pompier, un policier"
+      ],
+      [
+       "a bus driver, a mail carrier",
+       "un chauffeur d'autobus, un facteur"
+      ]
+     ],
+     "e": "Word bank · Banque de mots",
+     "notion": "Vocabulaire"
+    }
+   ]
+  },
+  {
+   "titre": "Dialogue",
+   "consigne": "Read the dialogue with a partner after. · Lis ensuite le dialogue avec un partenaire.",
+   "questions": [
+    {
+     "t": "ordre",
+     "q": "Put the dialogue in order. · Remets le dialogue en ordre.",
+     "items": [
+      "Reporter: Hello! What do you do?",
+      "Worker: I am a vet.",
+      "Reporter: Where do you work?",
+      "Worker: I work at an animal clinic."
+     ],
+     "e": "Reporter: Hello! What do you do? / Worker: I am a vet. / Reporter: Where do you work? / Worker: I work at an animal clinic.",
+     "notion": "Dialogue"
+    },
+    {
+     "t": "trous",
+     "q": "Complete the dialogue line. · Complète la réplique.",
+     "texte": "Reporter: Hello! What do you do?\nWorker: [[I]] am a vet.",
+     "e": "Worker: I am a vet.",
+     "notion": "Dialogue"
+    }
+   ]
+  },
+  {
+   "titre": "What do you say? · Que dis-tu?",
+   "consigne": "Choose the right phrase. · Choisis la bonne expression.",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "How do you say « Que fais-tu (comme métier)? » in English? · Comment dit-on « Que fais-tu (comme métier)? » en anglais?",
+     "o": [
+      "What do you do?",
+      "Why?",
+      "Where do you work?"
+     ],
+     "a": 0,
+     "e": "What do you do?",
+     "notion": "Expressions utiles"
+    },
+    {
+     "t": "qcm",
+     "q": "How do you say « Je suis médecin / cuisinier. » in English? · Comment dit-on « Je suis médecin / cuisinier. » en anglais?",
+     "o": [
+      "I am a doctor / a cook.",
+      "I want to be a vet.",
+      "Because I love animals."
+     ],
+     "a": 0,
+     "e": "I am a doctor / a cook.",
+     "notion": "Expressions utiles"
+    },
+    {
+     "t": "qcm",
+     "q": "How do you say « Où travailles-tu? » in English? · Comment dit-on « Où travailles-tu? » en anglais?",
+     "o": [
+      "I work at a hospital / a school.",
+      "Where do you work?",
+      "What do you want to be?"
+     ],
+     "a": 1,
+     "e": "Where do you work?",
+     "notion": "Expressions utiles"
+    }
+   ]
+  },
+  {
+   "titre": "Read aloud · Lecture à voix haute",
+   "consigne": "Doctor, nurse, teacher too,\nThey all help me, they help you!\nFirefighter, farmer, cook,\nCome and see them, come and look!",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Read the chant 3 times. Then write your favourite line. · Lis la comptine 3 fois. Écris ta ligne préférée.",
+     "modele": "Doctor, nurse, teacher too,",
+     "notion": "Lecture à voix haute"
+    },
+    {
+     "t": "libre",
+     "q": "My speaking task · Ma tâche orale : Say what you want to be and why: “I want to be a … because …”  Write what you will say. · Écris ce que tu vas dire.",
+     "modele": "Reporter: Hello! What do you do? Worker: I am a vet. Reporter: Where do you work?",
+     "notion": "Préparer ma présentation"
+    }
+   ]
+  }
+ ]
+}

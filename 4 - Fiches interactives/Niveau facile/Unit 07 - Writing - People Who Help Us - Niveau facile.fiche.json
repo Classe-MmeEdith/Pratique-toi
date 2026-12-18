@@ -1,0 +1,86 @@
+{
+ "titre": "Unit 7 · Writing — Nouns/Pronouns 1-2 · Verbs 6-8 · Synonyms 1-2 (Niveau facile)",
+ "consigne": "I can use pronouns, question words and the verbs to be and to have. · Je peux utiliser les pronoms, les mots interrogatifs et les verbes to be et to have.",
+ "couleur": "#D1553A",
+ "sections": [
+  {
+   "titre": "Choose the pronoun.",
+   "consigne": "💡 Nouns/Pronouns 1-2 · Verbs 6-8 · Synonyms 1-2\n• A pronoun replaces a noun: I, you, he, she, it, we, they. — e.g. Ann and Jill painted a mural. → They painted a mural.\n• Question words: Who, What, Where, When, Why, Which, How. — e.g. Where is the fire station?\n• To be: I am, you are, he/she/it is, we/they are (was/were, will be). — e.g. She is a nurse. They were tired.\n\n— Choisis le pronom.",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.  (He / She / They)",
+     "texte": "Mrs. Levac made a cake. → [[She]] made a cake.",
+     "e": "Answer · Réponse : She",
+     "notion": "Nouns/Pronouns 1-2 · Verbs 6-8 · Synonyms 1-2"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.  (He / She / It)",
+     "texte": "John put butter on his popcorn. → [[He]] put butter…",
+     "e": "Answer · Réponse : He",
+     "notion": "Nouns/Pronouns 1-2 · Verbs 6-8 · Synonyms 1-2"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.  (We / They / It)",
+     "texte": "Leo and Pam are here. → [[They]] are here.",
+     "e": "Answer · Réponse : They",
+     "notion": "Nouns/Pronouns 1-2 · Verbs 6-8 · Synonyms 1-2"
+    }
+   ]
+  },
+  {
+   "titre": "Write is or has.",
+   "consigne": "Écris is ou has.",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.  (is / has)",
+     "texte": "Katrina [[is]] happy.",
+     "e": "Answer · Réponse : is",
+     "notion": "Nouns/Pronouns 1-2 · Verbs 6-8 · Synonyms 1-2"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.  (is / has)",
+     "texte": "He [[has]] two new books.",
+     "e": "Answer · Réponse : has",
+     "notion": "Nouns/Pronouns 1-2 · Verbs 6-8 · Synonyms 1-2"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.  (is / has)",
+     "texte": "The doctor [[is]] kind.",
+     "e": "Answer · Réponse : is",
+     "notion": "Nouns/Pronouns 1-2 · Verbs 6-8 · Synonyms 1-2"
+    }
+   ]
+  },
+  {
+   "titre": "When I grow up",
+   "consigne": "Quand je serai grand(e)",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Draw yourself at work. Complete the sentences. · Dessine-toi au travail. Complète les phrases.",
+     "modele": "When I grow up, I will be a ______________. I will have ______________. I will help ______________.",
+     "notion": "Nouns/Pronouns 1-2 · Verbs 6-8 · Synonyms 1-2"
+    }
+   ]
+  },
+  {
+   "titre": "Model text · Texte modèle",
+   "consigne": "When I Grow Up\nWhen I grow up, I will be a vet. I will have a big clinic. Animals are my friends. They will be happy and healthy. My job will be great — no, fantastic!",
+   "questions": [
+    {
+     "t": "vf",
+     "q": "The model text starts with a capital letter and ends with punctuation. · Le texte modèle commence par une majuscule et finit par un signe de ponctuation.",
+     "a": true,
+     "e": "Yes! Every sentence starts with a capital and ends with . ? or ! · Oui!",
+     "notion": "Majuscule et ponctuation"
+    }
+   ]
+  }
+ ]
+}

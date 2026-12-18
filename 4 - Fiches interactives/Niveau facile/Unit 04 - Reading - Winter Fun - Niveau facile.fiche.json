@@ -1,0 +1,186 @@
+{
+ "titre": "Unit 4 · Reading — Duck in the Snow (Niveau facile)",
+ "consigne": "I can tell what happens at the beginning, middle and end of a story. · Je peux dire ce qui arrive au début, au milieu et à la fin d'une histoire.  Read the text first, then answer. · Lis d'abord le texte, puis réponds.",
+ "couleur": "#0B7A75",
+ "sections": [
+  {
+   "titre": "Read and circle.",
+   "consigne": "📖 Duck in the Snow\n\nIt is winter.\nDuck has a red sock on his head.\nHe walks on the road.\nOh no! Duck falls on a rock.\nGoat helps Duck.\nThey eat toast by the fire.\nDuck is happy.\n\n— Lis et encercle la bonne réponse.",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "What does Duck have on his head?",
+     "o": [
+      "a hat",
+      "a red sock",
+      "a shell"
+     ],
+     "a": 1,
+     "e": "Answer · Réponse : a red sock. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "Where does Duck fall?",
+     "o": [
+      "on a rock",
+      "in a boat",
+      "on a ship"
+     ],
+     "a": 0,
+     "e": "Answer · Réponse : on a rock. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "Who helps Duck?",
+     "o": [
+      "Fish",
+      "Goat",
+      "Dog"
+     ],
+     "a": 1,
+     "e": "Answer · Réponse : Goat. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "What do they eat?",
+     "o": [
+      "toast",
+      "cake",
+      "fish"
+     ],
+     "a": 0,
+     "e": "Answer · Réponse : toast. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Number the events 1, 2, 3.",
+   "consigne": "Numérote les événements 1, 2, 3.",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "___ Goat helps Duck.   ___ Duck walks on the road.   ___ They eat toast by the fire.",
+     "modele": "2 – 1 – 3",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Sort the words by sound.",
+   "consigne": "Classe les mots selon leur son.",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Which sound? Sort the words. · Quel son? Classe les mots.",
+     "paires": [
+      [
+       "duck",
+       "ck"
+      ],
+      [
+       "ship",
+       "sh"
+      ],
+      [
+       "boat",
+       "oa"
+      ],
+      [
+       "sock",
+       "ck"
+      ],
+      [
+       "fish",
+       "sh"
+      ],
+      [
+       "goat",
+       "oa"
+      ],
+      [
+       "rock",
+       "ck"
+      ],
+      [
+       "shell",
+       "sh"
+      ],
+      [
+       "toast",
+       "oa"
+      ]
+     ],
+     "e": "ck: duck, sock, rock | sh: ship, fish, shell | oa: boat, goat, toast",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Phonics",
+   "consigne": "Read the words aloud, then click. · Lis les mots à voix haute, puis clique.",
+   "questions": [
+    {
+     "t": "clic",
+     "q": "Click on the words with the “ck” sound. · Clique sur les mots avec le son « ck ».",
+     "w": [
+      "shelf",
+      "sock",
+      "lash",
+      "ship",
+      "block",
+      "tack"
+     ],
+     "ok": [
+      1,
+      4,
+      5
+     ],
+     "e": "“ck”: block, sock, tack",
+     "notion": "Phonics 10 – ck"
+    },
+    {
+     "t": "clic",
+     "q": "Click on the words with the “sh” sound. · Clique sur les mots avec le son « sh ».",
+     "w": [
+      "ship",
+      "dish",
+      "block",
+      "duck",
+      "shelf",
+      "tack"
+     ],
+     "ok": [
+      0,
+      1,
+      4
+     ],
+     "e": "“sh”: ship, dish, shelf",
+     "notion": "Phonics 11 – sh"
+    },
+    {
+     "t": "clic",
+     "q": "Click on the words with the “oa” sound. · Clique sur les mots avec le son « oa ».",
+     "w": [
+      "boat",
+      "duck",
+      "load",
+      "road",
+      "tack",
+      "block"
+     ],
+     "ok": [
+      0,
+      2,
+      3
+     ],
+     "e": "“oa”: road, load, boat",
+     "notion": "Phonics 12 – oa"
+    }
+   ]
+  }
+ ]
+}

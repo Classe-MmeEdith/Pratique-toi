@@ -1,0 +1,89 @@
+{
+ "titre": "Unit 6 · Writing — Verbs 3-5 · Sentences 3-5 · Punctuation 3-5 (Niveau facile)",
+ "consigne": "I can write about my day with verbs in the past, present and future. · Je peux écrire sur ma journée avec des verbes au passé, au présent et au futur.",
+ "couleur": "#D1553A",
+ "sections": [
+  {
+   "titre": "Add -ed (past).",
+   "consigne": "💡 Verbs 3-5 · Sentences 3-5 · Punctuation 3-5\n• Present: I play / He plays (now) — e.g. She walks to school every day.\n• Past: add -ed (yesterday) — e.g. Yesterday, I played hockey.\n• Future: will + verb (tomorrow) — e.g. Tomorrow, I will visit Sara.\n\n— Ajoute -ed (passé).",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.",
+     "texte": "Yesterday, I (play) [[played]] outside.",
+     "e": "Answer · Réponse : played",
+     "notion": "Verbs 3-5 · Sentences 3-5 · Punctuation 3-5"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.",
+     "texte": "Yesterday, I (jump) [[jumped]] on the bed.",
+     "e": "Answer · Réponse : jumped",
+     "notion": "Verbs 3-5 · Sentences 3-5 · Punctuation 3-5"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.",
+     "texte": "Yesterday, we (walk) [[walked]] to school.",
+     "e": "Answer · Réponse : walked",
+     "notion": "Verbs 3-5 · Sentences 3-5 · Punctuation 3-5"
+    }
+   ]
+  },
+  {
+   "titre": "Match the contraction.",
+   "consigne": "Relie la contraction.",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Match the pairs. · Associe les paires.",
+     "paires": [
+      [
+       "I am",
+       "I'm"
+      ],
+      [
+       "do not",
+       "don't"
+      ],
+      [
+       "it is",
+       "it's"
+      ],
+      [
+       "can not",
+       "can't"
+      ]
+     ],
+     "e": "I am = I'm · do not = don't · it is = it's · can not = can't",
+     "notion": "Verbs 3-5 · Sentences 3-5 · Punctuation 3-5"
+    }
+   ]
+  },
+  {
+   "titre": "My day (comic strip)",
+   "consigne": "Ma journée (bande dessinée)",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Draw 4 pictures of your day. Write one sentence for each. · Dessine 4 images de ta journée. Écris une phrase pour chacune.",
+     "modele": "1. I wake up at ______. 2. I eat ______________. 3. I go to ______________. 4. I play ______________.",
+     "notion": "Verbs 3-5 · Sentences 3-5 · Punctuation 3-5"
+    }
+   ]
+  },
+  {
+   "titre": "Model text · Texte modèle",
+   "consigne": "My Diary\nYesterday, I played with my cousin and we watched a movie. Today, I'm at school, but I'm tired! Tomorrow, I will skate with my dad. I can't wait!",
+   "questions": [
+    {
+     "t": "vf",
+     "q": "The model text starts with a capital letter and ends with punctuation. · Le texte modèle commence par une majuscule et finit par un signe de ponctuation.",
+     "a": true,
+     "e": "Yes! Every sentence starts with a capital and ends with . ? or ! · Oui!",
+     "notion": "Majuscule et ponctuation"
+    }
+   ]
+  }
+ ]
+}
