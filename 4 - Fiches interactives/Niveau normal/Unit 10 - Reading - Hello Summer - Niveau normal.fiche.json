@@ -1,0 +1,169 @@
+{
+ "titre": "Unit 10 · Reading — A Postcard from Camp (Niveau normal)",
+ "consigne": "I can use all my reading strategies to understand a text. · Je peux utiliser toutes mes stratégies de lecture pour comprendre un texte.  Read the text first, then answer. · Lis d'abord le texte, puis réponds.",
+ "couleur": "#0B7A75",
+ "sections": [
+  {
+   "titre": "Read and circle.",
+   "consigne": "📖 A Postcard from Camp\n\nJuly 10, 2027 — Dear Grandpa,\n\nGreetings from Camp Turtle Lake! I arrived on Monday. My cabin is small, but it's cozy. I share it with three other girls. We sleep in bunk beds, and I'm on the top bunk!\n\nEvery morning, we swim in the lake. Yesterday, we played soccer and my team won. Tonight, we will sit around the campfire and look at the stars. The counsellor says we will see a shooting star if we're lucky!\n\nI miss you and Grandma. I will tell you everything when I come home on Saturday. — Love, Carla\n\n— Lis et encercle la bonne réponse.",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "Who is the postcard for?",
+     "o": [
+      "Grandma",
+      "Grandpa",
+      "the counsellor"
+     ],
+     "a": 1,
+     "e": "Answer · Réponse : Grandpa. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "When did Carla arrive?",
+     "o": [
+      "on Monday",
+      "on Saturday",
+      "on July 1"
+     ],
+     "a": 0,
+     "e": "Answer · Réponse : on Monday. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "What will they do tonight?",
+     "o": [
+      "swim in the lake",
+      "sit around the campfire",
+      "play soccer"
+     ],
+     "a": 1,
+     "e": "Answer · Réponse : sit around the campfire. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Past, present or future?",
+   "consigne": "Passé, présent ou futur?",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "My team won.",
+     "o": [
+      "past",
+      "present",
+      "future"
+     ],
+     "a": 0,
+     "e": "Answer · Réponse : past. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "I will tell you everything.",
+     "o": [
+      "past",
+      "present",
+      "future"
+     ],
+     "a": 2,
+     "e": "Answer · Réponse : future. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Think!",
+   "consigne": "Réfléchis!",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "How does Carla feel at camp? Give a clue from the text.",
+     "modele": "She is happy / she likes camp: “it's cozy”, “my team won”, exclamation marks.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "libre",
+     "q": "Why does Carla write “I miss you”?",
+     "modele": "Because she is far from her grandparents.",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Phonics",
+   "consigne": "Read the words aloud, then click. · Lis les mots à voix haute, puis clique.",
+   "questions": [
+    {
+     "t": "clic",
+     "q": "Click on the words with the “ar” sound. · Clique sur les mots avec le son « ar ».",
+     "w": [
+      "farmer",
+      "dart",
+      "soccer",
+      "car",
+      "flower",
+      "farm",
+      "star",
+      "ruler"
+     ],
+     "ok": [
+      1,
+      3,
+      5,
+      6
+     ],
+     "e": "“ar”: car, star, dart, farm",
+     "notion": "Phonics 22 – ar"
+    },
+    {
+     "t": "clic",
+     "q": "Click on the words with the “er” sound. · Clique sur les mots avec le son « er ».",
+     "w": [
+      "card",
+      "hammer",
+      "feather",
+      "ruler",
+      "dart",
+      "car",
+      "flower",
+      "cart"
+     ],
+     "ok": [
+      1,
+      2,
+      3,
+      6
+     ],
+     "e": "“er”: ruler, hammer, flower, feather",
+     "notion": "Phonics 23 – er"
+    },
+    {
+     "t": "clic",
+     "q": "Click on the words with the “ur” sound. · Clique sur les mots avec le son « ur ».",
+     "w": [
+      "church",
+      "cart",
+      "card",
+      "turkey",
+      "turtle",
+      "dart",
+      "burn",
+      "car"
+     ],
+     "ok": [
+      0,
+      3,
+      4,
+      6
+     ],
+     "e": "“ur”: church, turtle, turkey, burn",
+     "notion": "Phonics 24 – ur"
+    }
+   ]
+  }
+ ]
+}

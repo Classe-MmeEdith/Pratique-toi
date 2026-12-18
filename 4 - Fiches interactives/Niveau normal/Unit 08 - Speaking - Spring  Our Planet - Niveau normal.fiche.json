@@ -1,0 +1,188 @@
+{
+ "titre": "Unit 8 · Speaking — Spring & Our Planet (Niveau normal)",
+ "consigne": "I can give instructions in order. · Je peux donner des consignes dans l'ordre.",
+ "couleur": "#6A4C93",
+ "sections": [
+  {
+   "titre": "What does it mean? · Que veut dire…?",
+   "consigne": "Say each phrase aloud before you match. · Dis chaque expression à voix haute avant d'associer.",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Match the English and the French. · Associe l'anglais et le français.",
+     "paires": [
+      [
+       "First, take a pot.",
+       "D'abord, prends un pot."
+      ],
+      [
+       "Next, put soil in the pot.",
+       "Ensuite, mets de la terre dans le pot."
+      ],
+      [
+       "Then, plant the seed.",
+       "Puis, plante la graine."
+      ],
+      [
+       "Finally, water it.",
+       "Enfin, arrose-la."
+      ],
+      [
+       "Put it in the sun.",
+       "Mets-le au soleil."
+      ],
+      [
+       "Don't forget to…",
+       "N'oublie pas de…"
+      ]
+     ],
+     "e": "First, take a pot. = D'abord, prends un pot. · Next, put soil in the pot. = Ensuite, mets de la terre dans le pot. · Then, plant the seed. = Puis, plante la graine. · Finally, water it. = Enfin, arrose-la. · Put it in the sun. = Mets-le au soleil. · Don't forget to… = N'oublie pas de…",
+     "notion": "Expressions utiles"
+    },
+    {
+     "t": "associer",
+     "q": "Match the words. · Associe les mots.",
+     "paires": [
+      [
+       "big ↔ small",
+       "grand ↔ petit"
+      ],
+      [
+       "hot ↔ cold",
+       "chaud ↔ froid"
+      ],
+      [
+       "up ↔ down",
+       "en haut ↔ en bas"
+      ],
+      [
+       "open ↔ close",
+       "ouvrir ↔ fermer"
+      ],
+      [
+       "fast ↔ slow",
+       "vite ↔ lentement"
+      ],
+      [
+       "wet ↔ dry",
+       "mouillé ↔ sec"
+      ]
+     ],
+     "e": "Word bank · Banque de mots",
+     "notion": "Vocabulaire"
+    }
+   ]
+  },
+  {
+   "titre": "Dialogue",
+   "consigne": "Read the dialogue with a partner after. · Lis ensuite le dialogue avec un partenaire.",
+   "questions": [
+    {
+     "t": "ordre",
+     "q": "Put the dialogue in order. · Remets le dialogue en ordre.",
+     "items": [
+      "A: How do I plant a bean?",
+      "B: First, take a pot.",
+      "A: OK. Next?",
+      "B: Next, put soil in the pot. Then, plant the bean.",
+      "A: And finally?",
+      "B: Finally, water it and put it in the sun!"
+     ],
+     "e": "A: How do I plant a bean? / B: First, take a pot. / A: OK. Next? / B: Next, put soil in the pot. Then, plant the bean. / A: And finally? / B: Finally, water it and put it in the sun!",
+     "notion": "Dialogue"
+    },
+    {
+     "t": "trous",
+     "q": "Complete the dialogue line. · Complète la réplique.",
+     "texte": "A: How do I plant a bean?\nB: [[First]], take a pot.",
+     "e": "B: First, take a pot.",
+     "notion": "Dialogue"
+    }
+   ]
+  },
+  {
+   "titre": "What do you say? · Que dis-tu?",
+   "consigne": "Choose the right phrase. · Choisis la bonne expression.",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "How do you say « D'abord, prends un pot. » in English? · Comment dit-on « D'abord, prends un pot. » en anglais?",
+     "o": [
+      "First, take a pot.",
+      "Next, put soil in the pot.",
+      "Don't forget to…"
+     ],
+     "a": 0,
+     "e": "First, take a pot.",
+     "notion": "Expressions utiles"
+    },
+    {
+     "t": "qcm",
+     "q": "How do you say « Ensuite, mets de la terre dans le pot. » in English? · Comment dit-on « Ensuite, mets de la terre dans le pot. » en anglais?",
+     "o": [
+      "Is it right?",
+      "Next, put soil in the pot.",
+      "Can you show me?"
+     ],
+     "a": 1,
+     "e": "Next, put soil in the pot.",
+     "notion": "Expressions utiles"
+    },
+    {
+     "t": "qcm",
+     "q": "How do you say « Puis, plante la graine. » in English? · Comment dit-on « Puis, plante la graine. » en anglais?",
+     "o": [
+      "Finally, water it.",
+      "Is it right?",
+      "Then, plant the seed."
+     ],
+     "a": 2,
+     "e": "Then, plant the seed.",
+     "notion": "Expressions utiles"
+    },
+    {
+     "t": "qcm",
+     "q": "How do you say « Enfin, arrose-la. » in English? · Comment dit-on « Enfin, arrose-la. » en anglais?",
+     "o": [
+      "Finally, water it.",
+      "Put it in the sun.",
+      "Don't forget to…"
+     ],
+     "a": 0,
+     "e": "Finally, water it.",
+     "notion": "Expressions utiles"
+    },
+    {
+     "t": "qcm",
+     "q": "How do you say « Mets-le au soleil. » in English? · Comment dit-on « Mets-le au soleil. » en anglais?",
+     "o": [
+      "First, take a pot.",
+      "Then, plant the seed.",
+      "Put it in the sun."
+     ],
+     "a": 2,
+     "e": "Put it in the sun.",
+     "notion": "Expressions utiles"
+    }
+   ]
+  },
+  {
+   "titre": "Read aloud · Lecture à voix haute",
+   "consigne": "How to plant a bean: First, take a small pot. Next, fill it with soil. Then, push the bean into the soil with your finger. Finally, water it and put it near a sunny window. In one week, a little green leaf will come out. Be patient!",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Read the text aloud in 1 minute. Then write 2 new words you learned. · Lis le texte à voix haute en 1 minute. Écris 2 nouveaux mots appris.",
+     "modele": "How to plant a bean: First, take a small pot. Next, fill it with soil. Then, push the bean into the soil with your finger. Finally, water it and put it near a sunny window. In one week, a little green leaf will come out. Be patient!",
+     "notion": "Lecture à voix haute"
+    },
+    {
+     "t": "libre",
+     "q": "My speaking task · Ma tâche orale : Present a “how to” (how to plant a seed, how to recycle…) with 6 steps and order words.  Write what you will say. · Écris ce que tu vas dire.",
+     "modele": "A: How do I plant a bean? B: First, take a pot. A: OK. Next?",
+     "notion": "Préparer ma présentation"
+    }
+   ]
+  }
+ ]
+}

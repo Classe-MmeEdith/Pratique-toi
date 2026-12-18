@@ -1,0 +1,87 @@
+{
+ "titre": "Unit 7 · Reading — Meet Firefighter Kim (Niveau normal)",
+ "consigne": "I can read an interview and find who, what, where, when and why. · Je peux lire une entrevue et trouver qui, quoi, où, quand et pourquoi.  Read the text first, then answer. · Lis d'abord le texte, puis réponds.",
+ "couleur": "#0B7A75",
+ "sections": [
+  {
+   "titre": "Read and circle.",
+   "consigne": "📖 Meet Firefighter Kim\n\nQ: What is your job?  A: I am a firefighter. I work at the fire station on Elm Street.\n\nQ: When do you work?  A: I work day and night! Fires can start at any time, so we are always ready.\n\nQ: What do you do every day?  A: We wash the trucks, we check the hoses and we practise. We also visit schools to teach kids about fire safety.\n\nQ: Why did you become a firefighter?  A: When I was little, a firefighter saved my cat. I wanted to help people, too. I love my job!\n\n— Lis et encercle la bonne réponse.",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "WHERE does Kim work?",
+     "o": [
+      "at a hospital",
+      "at the fire station on Elm Street",
+      "at a school"
+     ],
+     "a": 1,
+     "e": "Answer · Réponse : at the fire station on Elm Street. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "WHEN does Kim work?",
+     "o": [
+      "only in the day",
+      "day and night",
+      "on weekends"
+     ],
+     "a": 1,
+     "e": "Answer · Réponse : day and night. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "WHO saved Kim's cat?",
+     "o": [
+      "a firefighter",
+      "a nurse",
+      "her dad"
+     ],
+     "a": 0,
+     "e": "Answer · Réponse : a firefighter. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "True or false?",
+   "consigne": "Vrai ou faux?",
+   "questions": [
+    {
+     "t": "vf",
+     "q": "Firefighters visit schools.",
+     "a": true,
+     "e": "True · Vrai. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "vf",
+     "q": "Kim doesn't like her job.",
+     "a": false,
+     "e": "False · Faux. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Answer with a sentence.",
+   "consigne": "Réponds par une phrase.",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "WHAT do firefighters do every day? (2 things)",
+     "modele": "They wash the trucks, check the hoses, practise and visit schools.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "libre",
+     "q": "WHY did Kim become a firefighter?",
+     "modele": "Because a firefighter saved her cat when she was little and she wanted to help people.",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  }
+ ]
+}

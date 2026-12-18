@@ -1,0 +1,56 @@
+{
+ "titre": "Unit 4 · Writing — Writing a card: Dear … / From … (Niveau normal)",
+ "consigne": "I can write a holiday card and a wish list. · Je peux écrire une carte de souhaits et une liste de souhaits.",
+ "couleur": "#D1553A",
+ "sections": [
+  {
+   "titre": "Put the card in order (1-4).",
+   "consigne": "💡 Writing a card: Dear … / From …\n• Start with Dear + name + comma. — e.g. Dear Grandma,\n• Write your message (2 to 5 sentences). — e.g. Happy holidays! I hope you have fun.\n• End with From or Love + your name. — e.g. Love, Jack\n• Use I want / I would like for a wish. — e.g. I would like a new sled.\n\n— Remets la carte en ordre (1 à 4).",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "___ Love, Mia   ___ Dear Leo,   ___ I hope you get a new bike.   ___ Happy holidays!",
+     "modele": "4 – 1 – 3 – 2",
+     "notion": "Writing a card: Dear … / From …"
+    }
+   ]
+  },
+  {
+   "titre": "Correct the card.",
+   "consigne": "Corrige la carte.",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "dear grandpa  i want a boat and a goat  love max",
+     "modele": "Dear Grandpa, I want a boat and a goat. Love, Max",
+     "notion": "Writing a card: Dear … / From …"
+    }
+   ]
+  },
+  {
+   "titre": "Letter to a friend",
+   "consigne": "Lettre à un ami",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Write a card (6 sentences) to a friend: talk about winter, what you like to do and your wish. · Écris une carte (6 phrases) à un ami : l'hiver, ce que tu aimes faire et ton souhait.",
+     "modele": "Use the model text from the lesson. · Utilise le texte modèle de la leçon.  Checklist: Dear … ,, 6 sentences, I want / I would like, Love, / From, + name, Capitals and periods",
+     "notion": "Writing a card: Dear … / From …"
+    }
+   ]
+  },
+  {
+   "titre": "Model text · Texte modèle",
+   "consigne": "Dear Santa,\nMy name is Léa. I am 9 years old. I would like a pair of skates and a big book about sharks. I want a sled for my brother too. Thank you! Love, Léa",
+   "questions": [
+    {
+     "t": "vf",
+     "q": "The model text starts with a capital letter and ends with punctuation. · Le texte modèle commence par une majuscule et finit par un signe de ponctuation.",
+     "a": true,
+     "e": "Yes! Every sentence starts with a capital and ends with . ? or ! · Oui!",
+     "notion": "Majuscule et ponctuation"
+    }
+   ]
+  }
+ ]
+}

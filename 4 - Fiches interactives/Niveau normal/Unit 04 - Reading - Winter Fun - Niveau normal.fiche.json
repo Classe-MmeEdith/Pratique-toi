@@ -1,0 +1,157 @@
+{
+ "titre": "Unit 4 · Reading — A Gift for Grandma (Niveau normal)",
+ "consigne": "I can tell what happens at the beginning, middle and end of a story. · Je peux dire ce qui arrive au début, au milieu et à la fin d'une histoire.  Read the text first, then answer. · Lis d'abord le texte, puis réponds.",
+ "couleur": "#0B7A75",
+ "sections": [
+  {
+   "titre": "Read and circle.",
+   "consigne": "📖 A Gift for Grandma\n\nIt is the week before the holidays. Jack wants to make a gift for his grandma. He has no cash, so he looks on the shelf. He finds paint, a brush and a big shell.\n\nJack paints the shell blue and white. It looks like the sea! But then his little dog, Rocky, jumps on the table. The shell falls and cracks.\n\nJack is very sad. Then he has an idea. He glues the shell on a small block of wood and writes: “For Grandma, from Jack. I love you!”\n\nOn the holiday, Grandma opens the gift. “It's perfect!” she says. “The crack makes it special — just like you!”\n\n— Lis et encercle la bonne réponse.",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "Why does Jack look on the shelf?",
+     "o": [
+      "He has no cash.",
+      "He is hungry.",
+      "He wants a book."
+     ],
+     "a": 0,
+     "e": "Answer · Réponse : He has no cash.. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "What happens to the shell?",
+     "o": [
+      "It falls and cracks.",
+      "It is lost.",
+      "Rocky eats it."
+     ],
+     "a": 0,
+     "e": "Answer · Réponse : It falls and cracks.. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "How does Grandma feel?",
+     "o": [
+      "angry",
+      "sad",
+      "happy"
+     ],
+     "a": 2,
+     "e": "Answer · Réponse : happy. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Beginning – Middle – End",
+   "consigne": "Début – Milieu – Fin",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Beginning: What does Jack want to do?",
+     "modele": "He wants to make a gift for his grandma.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "libre",
+     "q": "Middle: What is the problem?",
+     "modele": "Rocky jumps on the table and the shell cracks.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "libre",
+     "q": "End: How does Jack solve the problem?",
+     "modele": "He glues the shell on a block of wood and writes a message.",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Think!",
+   "consigne": "Réfléchis!",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Why does Grandma say the crack makes it special?",
+     "modele": "Because Jack made it himself / it is not perfect, like a real person; it shows love.",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Phonics",
+   "consigne": "Read the words aloud, then click. · Lis les mots à voix haute, puis clique.",
+   "questions": [
+    {
+     "t": "clic",
+     "q": "Click on the words with the “ck” sound. · Clique sur les mots avec le son « ck ».",
+     "w": [
+      "fish",
+      "ship",
+      "shelf",
+      "lash",
+      "block",
+      "clock",
+      "tack",
+      "sock"
+     ],
+     "ok": [
+      4,
+      5,
+      6,
+      7
+     ],
+     "e": "“ck”: block, sock, tack, clock",
+     "notion": "Phonics 10 – ck"
+    },
+    {
+     "t": "clic",
+     "q": "Click on the words with the “sh” sound. · Clique sur les mots avec le son « sh ».",
+     "w": [
+      "block",
+      "rock",
+      "cash",
+      "dish",
+      "shelf",
+      "tack",
+      "duck",
+      "ship"
+     ],
+     "ok": [
+      2,
+      3,
+      4,
+      7
+     ],
+     "e": "“sh”: ship, dish, shelf, cash",
+     "notion": "Phonics 11 – sh"
+    },
+    {
+     "t": "clic",
+     "q": "Click on the words with the “oa” sound. · Clique sur les mots avec le son « oa ».",
+     "w": [
+      "rock",
+      "road",
+      "load",
+      "tack",
+      "boat",
+      "block",
+      "duck",
+      "goat"
+     ],
+     "ok": [
+      1,
+      2,
+      4,
+      7
+     ],
+     "e": "“oa”: road, load, boat, goat",
+     "notion": "Phonics 12 – oa"
+    }
+   ]
+  }
+ ]
+}

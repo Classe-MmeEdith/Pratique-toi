@@ -1,0 +1,181 @@
+{
+ "titre": "Unit 3 · Speaking — Animals (Niveau normal)",
+ "consigne": "I can ask and answer questions about animals. · Je peux poser des questions et y répondre au sujet des animaux.",
+ "couleur": "#6A4C93",
+ "sections": [
+  {
+   "titre": "What does it mean? · Que veut dire…?",
+   "consigne": "Say each phrase aloud before you match. · Dis chaque expression à voix haute avant d'associer.",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Match the English and the French. · Associe l'anglais et le français.",
+     "paires": [
+      [
+       "What is your favourite animal?",
+       "Quel est ton animal préféré?"
+      ],
+      [
+       "My favourite animal is the …",
+       "Mon animal préféré est …"
+      ],
+      [
+       "Can it fly?",
+       "Est-ce qu'il peut voler?"
+      ],
+      [
+       "Yes, it can. / No, it can't.",
+       "Oui. / Non."
+      ],
+      [
+       "Is it big?",
+       "Est-ce qu'il est gros?"
+      ],
+      [
+       "Yes, it is. / No, it isn't.",
+       "Oui. / Non."
+      ]
+     ],
+     "e": "What is your favourite animal? = Quel est ton animal préféré? · My favourite animal is the … = Mon animal préféré est … · Can it fly? = Est-ce qu'il peut voler? · Yes, it can. / No, it can't. = Oui. / Non. · Is it big? = Est-ce qu'il est gros? · Yes, it is. / No, it isn't. = Oui. / Non.",
+     "notion": "Expressions utiles"
+    },
+    {
+     "t": "associer",
+     "q": "Match the words. · Associe les mots.",
+     "paires": [
+      [
+       "a dog, a cat, a fish",
+       "un chien, un chat, un poisson"
+      ],
+      [
+       "a bird, an owl, a mule",
+       "un oiseau, un hibou, une mule"
+      ],
+      [
+       "a fox, a frog, a snake",
+       "un renard, une grenouille, un serpent"
+      ],
+      [
+       "a horse, a cow, a pig",
+       "un cheval, une vache, un cochon"
+      ]
+     ],
+     "e": "Word bank · Banque de mots",
+     "notion": "Vocabulaire"
+    }
+   ]
+  },
+  {
+   "titre": "Dialogue",
+   "consigne": "Read the dialogue with a partner after. · Lis ensuite le dialogue avec un partenaire.",
+   "questions": [
+    {
+     "t": "ordre",
+     "q": "Put the dialogue in order. · Remets le dialogue en ordre.",
+     "items": [
+      "A: I'm thinking of an animal.",
+      "B: Is it big?",
+      "A: No, it isn't.",
+      "B: Can it jump?",
+      "A: Yes, it can. It is green.",
+      "B: Is it a frog?",
+      "A: Yes! Your turn!"
+     ],
+     "e": "A: I'm thinking of an animal. / B: Is it big? / A: No, it isn't. / B: Can it jump? / A: Yes, it can. It is green. / B: Is it a frog? / A: Yes! Your turn!",
+     "notion": "Dialogue"
+    },
+    {
+     "t": "trous",
+     "q": "Complete the dialogue line. · Complète la réplique.",
+     "texte": "A: I'm thinking of an animal.\nB: [[Is]] it big?",
+     "e": "B: Is it big?",
+     "notion": "Dialogue"
+    }
+   ]
+  },
+  {
+   "titre": "What do you say? · Que dis-tu?",
+   "consigne": "Choose the right phrase. · Choisis la bonne expression.",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "How do you say « Quel est ton animal préféré? » in English? · Comment dit-on « Quel est ton animal préféré? » en anglais?",
+     "o": [
+      "Is it big?",
+      "What is your favourite animal?",
+      "Can it fly?"
+     ],
+     "a": 1,
+     "e": "What is your favourite animal?",
+     "notion": "Expressions utiles"
+    },
+    {
+     "t": "qcm",
+     "q": "How do you say « Mon animal préféré est … » in English? · Comment dit-on « Mon animal préféré est … » en anglais?",
+     "o": [
+      "Yes, it can. / No, it can't.",
+      "My favourite animal is the …",
+      "Does it have a tail?"
+     ],
+     "a": 1,
+     "e": "My favourite animal is the …",
+     "notion": "Expressions utiles"
+    },
+    {
+     "t": "qcm",
+     "q": "How do you say « Est-ce qu'il peut voler? » in English? · Comment dit-on « Est-ce qu'il peut voler? » en anglais?",
+     "o": [
+      "Does it have a tail?",
+      "Can it fly?",
+      "Yes, it is. / No, it isn't."
+     ],
+     "a": 1,
+     "e": "Can it fly?",
+     "notion": "Expressions utiles"
+    },
+    {
+     "t": "qcm",
+     "q": "How do you say « Oui. / Non. » in English? · Comment dit-on « Oui. / Non. » en anglais?",
+     "o": [
+      "Yes, it can. / No, it can't.",
+      "Is it a …?",
+      "Does it have a tail?"
+     ],
+     "a": 0,
+     "e": "Yes, it can. / No, it can't.",
+     "notion": "Expressions utiles"
+    },
+    {
+     "t": "qcm",
+     "q": "How do you say « Est-ce qu'il est gros? » in English? · Comment dit-on « Est-ce qu'il est gros? » en anglais?",
+     "o": [
+      "Is it big?",
+      "Is it a …?",
+      "Can it fly?"
+     ],
+     "a": 0,
+     "e": "Is it big?",
+     "notion": "Expressions utiles"
+    }
+   ]
+  },
+  {
+   "titre": "Read aloud · Lecture à voix haute",
+   "consigne": "Did you know? Owls can't move their eyes, so they turn their heads. Mules are very strong. They can carry heavy things up a hill. Snakes can't hear like we do, but they can feel the ground move. Animals are amazing!",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Read the text aloud in 1 minute. Then write 2 new words you learned. · Lis le texte à voix haute en 1 minute. Écris 2 nouveaux mots appris.",
+     "modele": "Did you know? Owls can't move their eyes, so they turn their heads. Mules are very strong. They can carry heavy things up a hill. Snakes can't hear like we do, but they can feel the ground move. Animals are amazing!",
+     "notion": "Lecture à voix haute"
+    },
+    {
+     "t": "libre",
+     "q": "My speaking task · Ma tâche orale : Present your animal fact file to the class (6 sentences) and answer 2 questions.  Write what you will say. · Écris ce que tu vas dire.",
+     "modele": "A: I'm thinking of an animal. B: Is it big? A: No, it isn't.",
+     "notion": "Préparer ma présentation"
+    }
+   ]
+  }
+ ]
+}

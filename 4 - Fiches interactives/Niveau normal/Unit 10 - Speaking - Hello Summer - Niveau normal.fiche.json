@@ -1,0 +1,179 @@
+{
+ "titre": "Unit 10 · Speaking — Hello Summer! (Niveau normal)",
+ "consigne": "I can present a short project to the class. · Je peux présenter un court projet à la classe.",
+ "couleur": "#6A4C93",
+ "sections": [
+  {
+   "titre": "What does it mean? · Que veut dire…?",
+   "consigne": "Say each phrase aloud before you match. · Dis chaque expression à voix haute avant d'associer.",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Match the English and the French. · Associe l'anglais et le français.",
+     "paires": [
+      [
+       "Hello everyone! Today, I will talk about…",
+       "Bonjour tout le monde! Aujourd'hui, je vais parler de…"
+      ],
+      [
+       "First, … / Next, … / Finally, …",
+       "D'abord… / Ensuite… / Enfin…"
+      ],
+      [
+       "This summer, I will…",
+       "Cet été, je vais…"
+      ],
+      [
+       "My favourite … is …",
+       "Mon/Ma … préféré(e) est…"
+      ],
+      [
+       "Look at my picture.",
+       "Regardez mon image."
+      ],
+      [
+       "Do you have any questions?",
+       "Avez-vous des questions?"
+      ]
+     ],
+     "e": "Hello everyone! Today, I will talk about… = Bonjour tout le monde! Aujourd'hui, je vais parler de… · First, … / Next, … / Finally, … = D'abord… / Ensuite… / Enfin… · This summer, I will… = Cet été, je vais… · My favourite … is … = Mon/Ma … préféré(e) est… · Look at my picture. = Regardez mon image. · Do you have any questions? = Avez-vous des questions?",
+     "notion": "Expressions utiles"
+    },
+    {
+     "t": "associer",
+     "q": "Match the words. · Associe les mots.",
+     "paires": [
+      [
+       "go to the beach / the lake",
+       "aller à la plage / au lac"
+      ],
+      [
+       "go camping / to a camp",
+       "faire du camping / aller au camp"
+      ],
+      [
+       "swim – ride my bike",
+       "nager – faire du vélo"
+      ],
+      [
+       "visit my grandparents",
+       "visiter mes grands-parents"
+      ]
+     ],
+     "e": "Word bank · Banque de mots",
+     "notion": "Vocabulaire"
+    }
+   ]
+  },
+  {
+   "titre": "Dialogue",
+   "consigne": "Read the dialogue with a partner after. · Lis ensuite le dialogue avec un partenaire.",
+   "questions": [
+    {
+     "t": "ordre",
+     "q": "Put the dialogue in order. · Remets le dialogue en ordre.",
+     "items": [
+      "Presenter: Hello everyone! Today, I will talk about my summer plans.",
+      "Presenter: First, I will go to the lake with my family. Next, I will play soccer. Finally, I will visit my grandma.",
+      "Presenter: Do you have any questions?",
+      "Classmate: Where is the lake?",
+      "Presenter: It's in Muskoka. Thank you for listening!"
+     ],
+     "e": "Presenter: Hello everyone! Today, I will talk about my summer plans. / Presenter: First, I will go to the lake with my family. Next, I will play soccer. Finally, I will visit my grandma. / Presenter: Do you have any questions? / Classmate: Where is the lake? / Presenter: It's in Muskoka. Thank you for listening!",
+     "notion": "Dialogue"
+    },
+    {
+     "t": "trous",
+     "q": "Complete the dialogue line. · Complète la réplique.",
+     "texte": "Presenter: Hello everyone! Today, I will talk about my summer plans.\nPresenter: [[First]], I will go to the lake with my family. Next, I will play soccer. Finally, I will visit my grandma.",
+     "e": "Presenter: First, I will go to the lake with my family. Next, I will play soccer. Finally, I will visit my grandma.",
+     "notion": "Dialogue"
+    }
+   ]
+  },
+  {
+   "titre": "What do you say? · Que dis-tu?",
+   "consigne": "Choose the right phrase. · Choisis la bonne expression.",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "How do you say « Bonjour tout le monde! Aujourd'hui, je vais parler de… » in English? · Comment dit-on « Bonjour tout le monde! Aujourd'hui, je vais parler de… » en anglais?",
+     "o": [
+      "Hello everyone! Today, I will talk about…",
+      "Thank you for listening!",
+      "Do you have any questions?"
+     ],
+     "a": 0,
+     "e": "Hello everyone! Today, I will talk about…",
+     "notion": "Expressions utiles"
+    },
+    {
+     "t": "qcm",
+     "q": "How do you say « D'abord… / Ensuite… / Enfin… » in English? · Comment dit-on « D'abord… / Ensuite… / Enfin… » en anglais?",
+     "o": [
+      "First, … / Next, … / Finally, …",
+      "Great job! / Well done!",
+      "Do you have any questions?"
+     ],
+     "a": 0,
+     "e": "First, … / Next, … / Finally, …",
+     "notion": "Expressions utiles"
+    },
+    {
+     "t": "qcm",
+     "q": "How do you say « Cet été, je vais… » in English? · Comment dit-on « Cet été, je vais… » en anglais?",
+     "o": [
+      "Hello everyone! Today, I will talk about…",
+      "This summer, I will…",
+      "Great job! / Well done!"
+     ],
+     "a": 1,
+     "e": "This summer, I will…",
+     "notion": "Expressions utiles"
+    },
+    {
+     "t": "qcm",
+     "q": "How do you say « Mon/Ma … préféré(e) est… » in English? · Comment dit-on « Mon/Ma … préféré(e) est… » en anglais?",
+     "o": [
+      "My favourite … is …",
+      "Do you have any questions?",
+      "First, … / Next, … / Finally, …"
+     ],
+     "a": 0,
+     "e": "My favourite … is …",
+     "notion": "Expressions utiles"
+    },
+    {
+     "t": "qcm",
+     "q": "How do you say « Regardez mon image. » in English? · Comment dit-on « Regardez mon image. » en anglais?",
+     "o": [
+      "First, … / Next, … / Finally, …",
+      "This summer, I will…",
+      "Look at my picture."
+     ],
+     "a": 2,
+     "e": "Look at my picture.",
+     "notion": "Expressions utiles"
+    }
+   ]
+  },
+  {
+   "titre": "Read aloud · Lecture à voix haute",
+   "consigne": "Summer is my favourite season. The days are long and the nights are warm. I love to swim in the lake, ride my bike and eat ice cream. This year, I will go camping with my family. We will sleep in a tent and look at the stars. I learned a lot of English this year. See you in September!",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Read the text aloud in 1 minute. Then write 2 new words you learned. · Lis le texte à voix haute en 1 minute. Écris 2 nouveaux mots appris.",
+     "modele": "Summer is my favourite season. The days are long and the nights are warm. I love to swim in the lake, ride my bike and eat ice cream. This year, I will go camping with my family. We will sleep in a tent and look at the stars. I learned a lot of English this year. See you in September!",
+     "notion": "Lecture à voix haute"
+    },
+    {
+     "t": "libre",
+     "q": "My speaking task · Ma tâche orale : Final presentation (1-2 minutes): my summer plans + what I learned in English this year. Answer 2 questions.  Write what you will say. · Écris ce que tu vas dire.",
+     "modele": "Presenter: Hello everyone! Today, I will talk about my summer plans. Presenter: First, I will go to the lake with my family. Next, I will play soccer. Finally, I will visit my grandma. Presenter: Do you have any questions?",
+     "notion": "Préparer ma présentation"
+    }
+   ]
+  }
+ ]
+}

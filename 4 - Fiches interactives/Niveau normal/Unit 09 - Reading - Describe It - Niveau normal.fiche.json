@@ -1,0 +1,151 @@
+{
+ "titre": "Unit 9 · Reading — The Mystery of the Missing Cheese (Niveau normal)",
+ "consigne": "I can make inferences using clues in a text. · Je peux faire des inférences à l'aide d'indices dans le texte.  Read the text first, then answer. · Lis d'abord le texte, puis réponds.",
+ "couleur": "#0B7A75",
+ "sections": [
+  {
+   "titre": "Read and circle.",
+   "consigne": "📖 The Mystery of the Missing Cheese\n\nOn Thursday morning, Mrs. Chen opened her fridge. “Oh no! My big piece of cheese is missing!” she cried. She looked at her three children. “Who took the cheese?”\n\nTom had a clean face and sleepy eyes. “I was in my bed!” he said. Lily was in the bath with her rubber duck. Baby Ben was in his high chair with crumbs on his chubby fingers.\n\nMrs. Chen looked on the floor. She saw tiny yellow crumbs going to the porch. Under the porch, there was a small grey mouse with a round, full belly.\n\nMrs. Chen laughed. “Now I know who the thief is! And Ben, those crumbs are from your cracker!”\n\n— Lis et encercle la bonne réponse.",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "What is missing?",
+     "o": [
+      "a cracker",
+      "a big piece of cheese",
+      "a rubber duck"
+     ],
+     "a": 1,
+     "e": "Answer · Réponse : a big piece of cheese. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "Where was Lily?",
+     "o": [
+      "in her bed",
+      "in the bath",
+      "on the porch"
+     ],
+     "a": 1,
+     "e": "Answer · Réponse : in the bath. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "Who took the cheese?",
+     "o": [
+      "Tom",
+      "Baby Ben",
+      "a mouse"
+     ],
+     "a": 2,
+     "e": "Answer · Réponse : a mouse. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Find the clue.",
+   "consigne": "Trouve l'indice.",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "What clue tells us the mouse ate the cheese? (2 clues)",
+     "modele": "Yellow crumbs going to the porch; the mouse has a round, full belly.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "libre",
+     "q": "Why do we think Tom did NOT take it?",
+     "modele": "He has a clean face / he was in bed / he has sleepy eyes.",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Adjectives",
+   "consigne": "Les adjectifs",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Find 4 adjectives in the text.",
+     "modele": "big, clean, sleepy, rubber, chubby, tiny, yellow, small, grey, round, full",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Phonics",
+   "consigne": "Read the words aloud, then click. · Lis les mots à voix haute, puis clique.",
+   "questions": [
+    {
+     "t": "clic",
+     "q": "Click on the words with the “th” sound. · Clique sur les mots avec le son « th ».",
+     "w": [
+      "cheese",
+      "throat",
+      "bath",
+      "church",
+      "chick",
+      "cloth",
+      "three",
+      "child"
+     ],
+     "ok": [
+      1,
+      2,
+      5,
+      6
+     ],
+     "e": "“th”: bath, cloth, throat, three",
+     "notion": "Phonics 19 – th"
+    },
+    {
+     "t": "clic",
+     "q": "Click on the words with the “ch” sound. · Clique sur les mots avec le son « ch ».",
+     "w": [
+      "porch",
+      "throat",
+      "bath",
+      "matches",
+      "clothes",
+      "chick",
+      "tooth",
+      "church"
+     ],
+     "ok": [
+      0,
+      3,
+      5,
+      7
+     ],
+     "e": "“ch”: chick, porch, church, matches",
+     "notion": "Phonics 20 – ch"
+    },
+    {
+     "t": "clic",
+     "q": "Click on the words with the “y (= ee)” sound. · Clique sur les mots avec le son « y (= ee) ».",
+     "w": [
+      "lady",
+      "family",
+      "throat",
+      "tooth",
+      "bath",
+      "daddy",
+      "baby",
+      "clothes"
+     ],
+     "ok": [
+      0,
+      1,
+      5,
+      6
+     ],
+     "e": "“y (= ee)”: lady, baby, family, daddy",
+     "notion": "Phonics 21 – y (= ee)"
+    }
+   ]
+  }
+ ]
+}

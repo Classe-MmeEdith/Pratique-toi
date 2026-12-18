@@ -1,0 +1,188 @@
+{
+ "titre": "Unit 2 · Speaking — My Family (Niveau normal)",
+ "consigne": "I can present my family and say how old people are. · Je peux présenter ma famille et dire l'âge des gens.",
+ "couleur": "#6A4C93",
+ "sections": [
+  {
+   "titre": "What does it mean? · Que veut dire…?",
+   "consigne": "Say each phrase aloud before you match. · Dis chaque expression à voix haute avant d'associer.",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Match the English and the French. · Associe l'anglais et le français.",
+     "paires": [
+      [
+       "Who is this?",
+       "Qui est-ce?"
+      ],
+      [
+       "This is my mom / dad.",
+       "C'est ma mère / mon père."
+      ],
+      [
+       "This is my brother / sister.",
+       "C'est mon frère / ma sœur."
+      ],
+      [
+       "This is my grandma / grandpa.",
+       "C'est ma grand-mère / mon grand-père."
+      ],
+      [
+       "How old are you?",
+       "Quel âge as-tu?"
+      ],
+      [
+       "I am 8 years old.",
+       "J'ai 8 ans."
+      ]
+     ],
+     "e": "Who is this? = Qui est-ce? · This is my mom / dad. = C'est ma mère / mon père. · This is my brother / sister. = C'est mon frère / ma sœur. · This is my grandma / grandpa. = C'est ma grand-mère / mon grand-père. · How old are you? = Quel âge as-tu? · I am 8 years old. = J'ai 8 ans.",
+     "notion": "Expressions utiles"
+    },
+    {
+     "t": "associer",
+     "q": "Match the words. · Associe les mots.",
+     "paires": [
+      [
+       "one, two, three, four, five",
+       "1, 2, 3, 4, 5"
+      ],
+      [
+       "six, seven, eight, nine, ten",
+       "6, 7, 8, 9, 10"
+      ],
+      [
+       "eleven, twelve, thirteen",
+       "11, 12, 13"
+      ],
+      [
+       "fourteen, fifteen, sixteen",
+       "14, 15, 16"
+      ],
+      [
+       "seventeen, eighteen",
+       "17, 18"
+      ],
+      [
+       "nineteen, twenty",
+       "19, 20"
+      ]
+     ],
+     "e": "Word bank · Banque de mots",
+     "notion": "Vocabulaire"
+    }
+   ]
+  },
+  {
+   "titre": "Dialogue",
+   "consigne": "Read the dialogue with a partner after. · Lis ensuite le dialogue avec un partenaire.",
+   "questions": [
+    {
+     "t": "ordre",
+     "q": "Put the dialogue in order. · Remets le dialogue en ordre.",
+     "items": [
+      "A: Who is this?",
+      "B: This is my sister. Her name is Lily.",
+      "A: How old is she?",
+      "B: She is 5 years old.",
+      "A: Do you have a brother?",
+      "B: No, I don't. And you?"
+     ],
+     "e": "A: Who is this? / B: This is my sister. Her name is Lily. / A: How old is she? / B: She is 5 years old. / A: Do you have a brother? / B: No, I don't. And you?",
+     "notion": "Dialogue"
+    },
+    {
+     "t": "trous",
+     "q": "Complete the dialogue line. · Complète la réplique.",
+     "texte": "A: Who is this?\nB: [[This]] is my sister. Her name is Lily.",
+     "e": "B: This is my sister. Her name is Lily.",
+     "notion": "Dialogue"
+    }
+   ]
+  },
+  {
+   "titre": "What do you say? · Que dis-tu?",
+   "consigne": "Choose the right phrase. · Choisis la bonne expression.",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "How do you say « Qui est-ce? » in English? · Comment dit-on « Qui est-ce? » en anglais?",
+     "o": [
+      "Who is this?",
+      "This is my brother / sister.",
+      "How old are you?"
+     ],
+     "a": 0,
+     "e": "Who is this?",
+     "notion": "Expressions utiles"
+    },
+    {
+     "t": "qcm",
+     "q": "How do you say « C'est ma mère / mon père. » in English? · Comment dit-on « C'est ma mère / mon père. » en anglais?",
+     "o": [
+      "Who is this?",
+      "Do you have a sister?",
+      "This is my mom / dad."
+     ],
+     "a": 2,
+     "e": "This is my mom / dad.",
+     "notion": "Expressions utiles"
+    },
+    {
+     "t": "qcm",
+     "q": "How do you say « C'est mon frère / ma sœur. » in English? · Comment dit-on « C'est mon frère / ma sœur. » en anglais?",
+     "o": [
+      "This is my mom / dad.",
+      "This is my brother / sister.",
+      "This is my grandma / grandpa."
+     ],
+     "a": 1,
+     "e": "This is my brother / sister.",
+     "notion": "Expressions utiles"
+    },
+    {
+     "t": "qcm",
+     "q": "How do you say « C'est ma grand-mère / mon grand-père. » in English? · Comment dit-on « C'est ma grand-mère / mon grand-père. » en anglais?",
+     "o": [
+      "Yes, I do. / No, I don't.",
+      "This is my mom / dad.",
+      "This is my grandma / grandpa."
+     ],
+     "a": 2,
+     "e": "This is my grandma / grandpa.",
+     "notion": "Expressions utiles"
+    },
+    {
+     "t": "qcm",
+     "q": "How do you say « Quel âge as-tu? » in English? · Comment dit-on « Quel âge as-tu? » en anglais?",
+     "o": [
+      "How old are you?",
+      "Who is this?",
+      "This is my grandma / grandpa."
+     ],
+     "a": 0,
+     "e": "How old are you?",
+     "notion": "Expressions utiles"
+    }
+   ]
+  },
+  {
+   "titre": "Read aloud · Lecture à voix haute",
+   "consigne": "Hello! My name is Ana. There are five people in my family. My dad is a cook and my mom is a nurse. My brother Leo is twelve years old. He plays soccer. My baby sister is one. She sleeps a lot! And I am nine. I love my family!",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Read the text aloud in 1 minute. Then write 2 new words you learned. · Lis le texte à voix haute en 1 minute. Écris 2 nouveaux mots appris.",
+     "modele": "Hello! My name is Ana. There are five people in my family. My dad is a cook and my mom is a nurse. My brother Leo is twelve years old. He plays soccer. My baby sister is one. She sleeps a lot! And I am nine. I love my family!",
+     "notion": "Lecture à voix haute"
+    },
+    {
+     "t": "libre",
+     "q": "My speaking task · Ma tâche orale : Present your family (5-6 sentences) with a drawing or a photo. Say names and ages.  Write what you will say. · Écris ce que tu vas dire.",
+     "modele": "A: Who is this? B: This is my sister. Her name is Lily. A: How old is she?",
+     "notion": "Préparer ma présentation"
+    }
+   ]
+  }
+ ]
+}

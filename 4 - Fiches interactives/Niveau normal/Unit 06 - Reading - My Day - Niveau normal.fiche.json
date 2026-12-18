@@ -1,0 +1,109 @@
+{
+ "titre": "Unit 6 · Reading — Zoé's Diary (Niveau normal)",
+ "consigne": "I can tell if a text talks about the past, the present or the future. · Je peux dire si un texte parle du passé, du présent ou du futur.  Read the text first, then answer. · Lis d'abord le texte, puis réponds.",
+ "couleur": "#0B7A75",
+ "sections": [
+  {
+   "titre": "Read and circle.",
+   "consigne": "📖 Zoé's Diary\n\nMonday, February 9 — Yesterday, I played hockey with my dad. We skated on the lake for two hours. I scored a goal! I was tired but happy.\n\nTuesday, February 10 — Today, it's snowing. I'm at school and we're learning about verbs. My friend Sara isn't here. She's sick.\n\nTomorrow, I will visit Sara after school. I will bring her a card and some cookies. I hope she will be better on Friday because we will have a skating party!\n\n— Lis et encercle la bonne réponse.",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "What did Zoé do yesterday?",
+     "o": [
+      "She played hockey.",
+      "She visited Sara.",
+      "She baked cookies."
+     ],
+     "a": 0,
+     "e": "Answer · Réponse : She played hockey.. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "Why isn't Sara at school?",
+     "o": [
+      "She is sick.",
+      "She is skating.",
+      "She is on a trip."
+     ],
+     "a": 0,
+     "e": "Answer · Réponse : She is sick.. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "When is the skating party?",
+     "o": [
+      "on Tuesday",
+      "on Friday",
+      "tomorrow"
+     ],
+     "a": 1,
+     "e": "Answer · Réponse : on Friday. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Past, present or future?",
+   "consigne": "Passé, présent ou futur?",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "I scored a goal.",
+     "o": [
+      "past",
+      "present",
+      "future"
+     ],
+     "a": 0,
+     "e": "Answer · Réponse : past. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "I will bring her a card.",
+     "o": [
+      "past",
+      "present",
+      "future"
+     ],
+     "a": 2,
+     "e": "Answer · Réponse : future. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "We're learning about verbs.",
+     "o": [
+      "past",
+      "present",
+      "future"
+     ],
+     "a": 1,
+     "e": "Answer · Réponse : present. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Answer with a sentence.",
+   "consigne": "Réponds par une phrase.",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Find 2 contractions in the text and write the long form.",
+     "modele": "It's = It is; I'm = I am; isn't = is not; She's = She is; we're = we are",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "libre",
+     "q": "Why does Zoé hope Sara will be better on Friday?",
+     "modele": "Because they will have a skating party.",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  }
+ ]
+}
