@@ -1,0 +1,164 @@
+{
+ "titre": "Fiche 3 — J’arrondis à la dizaine près",
+ "consigne": "Je regarde le chiffre des unités. 0, 1, 2, 3 ou 4 : je descends. 5, 6, 7, 8 ou 9 : je monte. Le 5 monte!",
+ "couleur": "#1F5F5B",
+ "sections": [
+  {
+   "titre": "Sur la droite numérique",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "Le prix 23 $ est entre 20 $ et 30 $. Quelle est la dizaine la plus proche?",
+     "o": [
+      "20 $",
+      "30 $"
+     ],
+     "a": 0,
+     "e": "23 est entre 20 et 30. Le chiffre des unités est 3 : je descends, 20 $.",
+     "notion": "Arrondir à la dizaine près"
+    },
+    {
+     "t": "qcm",
+     "q": "Le prix 38 $ est entre 30 $ et 40 $. Quelle est la dizaine la plus proche?",
+     "o": [
+      "30 $",
+      "40 $"
+     ],
+     "a": 1,
+     "e": "38 est entre 30 et 40. Le chiffre des unités est 8 : je monte, 40 $.",
+     "notion": "Arrondir à la dizaine près"
+    },
+    {
+     "t": "qcm",
+     "q": "Le prix 45 $ est entre 40 $ et 50 $. Quelle est la dizaine la plus proche?",
+     "o": [
+      "40 $",
+      "50 $"
+     ],
+     "a": 1,
+     "e": "45 est entre 40 et 50. Le chiffre des unités est 5 : je monte, 50 $.",
+     "notion": "Arrondir à la dizaine près"
+    },
+    {
+     "t": "qcm",
+     "q": "Le prix 61 $ est entre 60 $ et 70 $. Quelle est la dizaine la plus proche?",
+     "o": [
+      "60 $",
+      "70 $"
+     ],
+     "a": 0,
+     "e": "61 est entre 60 et 70. Le chiffre des unités est 1 : je descends, 60 $.",
+     "notion": "Arrondir à la dizaine près"
+    },
+    {
+     "t": "qcm",
+     "q": "Le prix 89 $ est entre 80 $ et 90 $. Quelle est la dizaine la plus proche?",
+     "o": [
+      "80 $",
+      "90 $"
+     ],
+     "a": 1,
+     "e": "89 est entre 80 et 90. Le chiffre des unités est 9 : je monte, 90 $.",
+     "notion": "Arrondir à la dizaine près"
+    },
+    {
+     "t": "qcm",
+     "q": "Le prix 15 $ est entre 10 $ et 20 $. Quelle est la dizaine la plus proche?",
+     "o": [
+      "10 $",
+      "20 $"
+     ],
+     "a": 1,
+     "e": "15 est entre 10 et 20. Le chiffre des unités est 5 : je monte, 20 $.",
+     "notion": "Arrondir à la dizaine près"
+    }
+   ]
+  },
+  {
+   "titre": "Complète le tableau",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "12 $",
+     "texte": "Entre [[10]] et [[20]]   Arrondi : [[10]] $",
+     "e": "12 est entre 10 et 20. Le chiffre des unités est 2 : je descends, 10 $.",
+     "notion": "Arrondir à la dizaine près"
+    },
+    {
+     "t": "trous",
+     "q": "18 $",
+     "texte": "Entre [[10]] et [[20]]   Arrondi : [[20]] $",
+     "e": "18 est entre 10 et 20. Le chiffre des unités est 8 : je monte, 20 $.",
+     "notion": "Arrondir à la dizaine près"
+    },
+    {
+     "t": "trous",
+     "q": "34 $",
+     "texte": "Entre [[30]] et [[40]]   Arrondi : [[30]] $",
+     "e": "34 est entre 30 et 40. Le chiffre des unités est 4 : je descends, 30 $.",
+     "notion": "Arrondir à la dizaine près"
+    },
+    {
+     "t": "trous",
+     "q": "55 $",
+     "texte": "Entre [[50]] et [[60]]   Arrondi : [[60]] $",
+     "e": "55 est entre 50 et 60. Le chiffre des unités est 5 : je monte, 60 $.",
+     "notion": "Arrondir à la dizaine près"
+    },
+    {
+     "t": "trous",
+     "q": "71 $",
+     "texte": "Entre [[70]] et [[80]]   Arrondi : [[70]] $",
+     "e": "71 est entre 70 et 80. Le chiffre des unités est 1 : je descends, 70 $.",
+     "notion": "Arrondir à la dizaine près"
+    },
+    {
+     "t": "trous",
+     "q": "96 $",
+     "texte": "Entre [[90]] et [[100]]   Arrondi : [[100]] $",
+     "e": "96 est entre 90 et 100. Le chiffre des unités est 6 : je monte, 100 $.",
+     "notion": "Arrondir à la dizaine près"
+    },
+    {
+     "t": "trous",
+     "q": "104 $",
+     "texte": "Entre [[100]] et [[110]]   Arrondi : [[100]] $",
+     "e": "104 est entre 100 et 110. Le chiffre des unités est 4 : je descends, 100 $.",
+     "notion": "Arrondir à la dizaine près"
+    },
+    {
+     "t": "trous",
+     "q": "235 $",
+     "texte": "Entre [[230]] et [[240]]   Arrondi : [[240]] $",
+     "e": "235 est entre 230 et 240. Le chiffre des unités est 5 : je monte, 240 $.",
+     "notion": "Arrondir à la dizaine près"
+    }
+   ]
+  },
+  {
+   "titre": "Explique et défi",
+   "questions": [
+    {
+     "t": "vf",
+     "q": "Léo dit : « 45 $ arrondi à la dizaine près, c’est 40 $. » A-t-il raison?",
+     "a": false,
+     "e": "Non : le chiffre des unités est 5. Le 5 monte : 50 $.",
+     "notion": "Arrondir à la dizaine près"
+    },
+    {
+     "t": "libre",
+     "q": "Explique comment tu arrondis 67 $ à la dizaine près.",
+     "modele": "67 est entre 60 et 70. Le chiffre des unités est 7 : je monte. 67 $ arrondi à la dizaine près = 70 $.",
+     "notion": "Arrondir à la dizaine près"
+    },
+    {
+     "t": "trous",
+     "q": "Défi : arrondis à la centaine près (je regarde le chiffre des dizaines).",
+     "texte": "234 $ → [[200]] $\n189 $ → [[200]] $\n450 $ → [[500]] $\n612 $ → [[600]] $",
+     "e": "Je regarde les dizaines : 3 descend, 8 monte, 5 monte, 1 descend.",
+     "notion": "Arrondir à la centaine près"
+    }
+   ]
+  }
+ ]
+}

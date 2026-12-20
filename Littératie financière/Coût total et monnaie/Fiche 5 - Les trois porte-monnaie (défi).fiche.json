@@ -1,0 +1,64 @@
+{
+ "titre": "Fiche 5 — Les trois porte-monnaie (défi)",
+ "consigne": "Circulaire de l’Épicerie du quartier (prix sans taxes) : lait 6 $ · pain 3 $ · pommes 5 $ · fromage 8 $ · céréales 4 $ · jus 3 $ · pizza surgelée 7 $ · œufs 4 $ · riz 6 $ · crème glacée 6 $. Tu donnes tout ton porte-monnaie au caissier.",
+ "couleur": "#1F5F5B",
+ "sections": [
+  {
+   "titre": "Un panier pour chaque porte-monnaie",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Porte-monnaie A : 55 $. Tu achètes du lait, des pommes et du fromage.",
+     "texte": "Coût total : [[19]] $\nMonnaie : [[36]] $",
+     "e": "6 + 5 + 8 = 19. 19 → 20 (1) → 50 (30) → 55 (5) : 36 $.",
+     "notion": "Trois porte-monnaie"
+    },
+    {
+     "t": "trous",
+     "q": "Porte-monnaie B : 23 $. Tu achètes du pain, des œufs et du jus.",
+     "texte": "Coût total : [[10]] $\nMonnaie : [[13]] $",
+     "e": "3 + 4 + 3 = 10. 10 → 20 (10) → 23 (3) : 13 $.",
+     "notion": "Trois porte-monnaie"
+    },
+    {
+     "t": "trous",
+     "q": "Porte-monnaie C : 39 $. Tu achètes une pizza surgelée et de la crème glacée.",
+     "texte": "Coût total : [[13]] $\nMonnaie : [[26]] $",
+     "e": "7 + 6 = 13. 13 → 20 (7) → 39 (19) : 26 $.",
+     "notion": "Trois porte-monnaie"
+    }
+   ]
+  },
+  {
+   "titre": "Même panier, trois porte-monnaie",
+   "consigne": "Le panier : lait + fromage + pizza surgelée.",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Calcule.",
+     "texte": "Coût total : [[21]] $\nMonnaie avec A (55 $) : [[34]] $\nMonnaie avec B (23 $) : [[2]] $\nMonnaie avec C (39 $) : [[18]] $",
+     "e": "6 + 8 + 7 = 21. 55 − 21 = 34; 23 − 21 = 2; 39 − 21 = 18.",
+     "notion": "Trois porte-monnaie"
+    },
+    {
+     "t": "qcm",
+     "q": "Quel porte-monnaie donne le plus de monnaie?",
+     "o": [
+      "A (55 $)",
+      "B (23 $)",
+      "C (39 $)"
+     ],
+     "a": 0,
+     "e": "Le panier coûte toujours 21 $ : le porte-monnaie qui contient le plus d’argent donne le plus de monnaie.",
+     "notion": "Trois porte-monnaie"
+    },
+    {
+     "t": "libre",
+     "q": "Choisis toi-même 2 ou 3 articles pour le porte-monnaie B (23 $). Écris ton panier, le coût total et la monnaie.",
+     "modele": "Exemple : riz 6 $ + fromage 8 $ + pain 3 $ = 17 $. Monnaie : 17 → 20 (3) → 23 (3) = 6 $.",
+     "notion": "Trois porte-monnaie"
+    }
+   ]
+  }
+ ]
+}

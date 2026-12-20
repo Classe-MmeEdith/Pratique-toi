@@ -1,0 +1,152 @@
+{
+ "titre": "Fiche 5 — Je calcule mentalement le coût total",
+ "consigne": "D : je décompose (dizaines, puis unités). NC : je cherche des nombres compatibles qui font une dizaine. CO : je compense (j’arrondis, puis je corrige).",
+ "couleur": "#1F5F5B",
+ "sections": [
+  {
+   "titre": "Je m’exerce avec chaque stratégie",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "D – Je décompose : 23 + 45",
+     "texte": "(20 + 40) + (3 + 5) = [[60]] + [[8]] = [[68]]",
+     "e": "Dizaines : 60. Unités : 8. Total : 68.",
+     "notion": "Décomposer"
+    },
+    {
+     "t": "trous",
+     "q": "D – Je décompose : 52 + 36",
+     "texte": "50 + 30 = [[80]]   2 + 6 = [[8]]   Total : [[88]]",
+     "e": "80 + 8 = 88.",
+     "notion": "Décomposer"
+    },
+    {
+     "t": "trous",
+     "q": "NC – Nombres compatibles : 16 + 23 + 4",
+     "texte": "16 + 4 = [[20]]   [[20]] + 23 = [[43]]",
+     "e": "6 et 4 font une dizaine.",
+     "notion": "Nombres compatibles"
+    },
+    {
+     "t": "trous",
+     "q": "NC – Nombres compatibles : 25 + 8 + 15",
+     "texte": "25 + 15 = [[40]]   40 + 8 = [[48]]",
+     "e": "5 et 5 font une dizaine : 25 + 15 = 40.",
+     "notion": "Nombres compatibles"
+    },
+    {
+     "t": "trous",
+     "q": "CO – Je compense : 39 + 24",
+     "texte": "40 + 24 = [[64]]   64 − 1 = [[63]]",
+     "e": "39 est presque 40 : j’ajoute 40, puis j’enlève 1.",
+     "notion": "Compenser"
+    },
+    {
+     "t": "trous",
+     "q": "CO – Je compense : 18 + 47",
+     "texte": "20 + 47 = [[67]]   67 − [[2]] = [[65]]",
+     "e": "18 = 20 − 2 : j’ajoute 20, puis j’enlève 2.",
+     "notion": "Compenser"
+    }
+   ]
+  },
+  {
+   "titre": "Calcule le coût total",
+   "consigne": "Estime d’abord, puis calcule dans ta tête.",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "26 $ + 13 $",
+     "texte": "Estimation : environ [[40]] $\nTotal exact : [[39]] $",
+     "e": "D : 20 + 10 = 30, 6 + 3 = 9, 39 $. Proche de l’estimation (40 $).",
+     "notion": "Calcul mental"
+    },
+    {
+     "t": "trous",
+     "q": "48 $ + 22 $",
+     "texte": "Estimation : environ [[70]] $\nTotal exact : [[70]] $",
+     "e": "NC : 8 + 2 = 10, 40 + 20 + 10 = 70 $. Proche de l’estimation (70 $).",
+     "notion": "Calcul mental"
+    },
+    {
+     "t": "trous",
+     "q": "19 $ + 35 $",
+     "texte": "Estimation : environ [[60]] $\nTotal exact : [[54]] $",
+     "e": "CO : 20 + 35 = 55, moins 1 = 54 $. Proche de l’estimation (60 $).",
+     "notion": "Calcul mental"
+    },
+    {
+     "t": "trous",
+     "q": "14 $ + 6 $ + 21 $",
+     "texte": "Estimation : environ [[40]] $\nTotal exact : [[41]] $",
+     "e": "NC : 14 + 6 = 20, 20 + 21 = 41 $. Proche de l’estimation (40 $).",
+     "notion": "Calcul mental"
+    },
+    {
+     "t": "trous",
+     "q": "32 $ + 29 $ + 8 $",
+     "texte": "Estimation : environ [[70]] $\nTotal exact : [[69]] $",
+     "e": "NC : 32 + 8 = 40, puis 40 + 29 = 69 $. Proche de l’estimation (70 $).",
+     "notion": "Calcul mental"
+    },
+    {
+     "t": "trous",
+     "q": "44 $ + 37 $",
+     "texte": "Estimation : environ [[80]] $\nTotal exact : [[81]] $",
+     "e": "D : 40 + 30 = 70, 4 + 7 = 11, 81 $. Proche de l’estimation (80 $).",
+     "notion": "Calcul mental"
+    },
+    {
+     "t": "trous",
+     "q": "99 $ + 26 $",
+     "texte": "Estimation : environ [[130]] $\nTotal exact : [[125]] $",
+     "e": "CO : 100 + 26 = 126, moins 1 = 125 $. Proche de l’estimation (130 $).",
+     "notion": "Calcul mental"
+    },
+    {
+     "t": "trous",
+     "q": "Défi : 125 $ + 48 $",
+     "texte": "Estimation : environ [[180]] $\nTotal exact : [[173]] $",
+     "e": "CO : 125 + 50 = 175, moins 2 = 173 $. Proche de l’estimation (180 $).",
+     "notion": "Calcul mental"
+    }
+   ]
+  },
+  {
+   "titre": "Je choisis ma stratégie",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "Quelle stratégie est la plus rapide pour 99 $ + 26 $?",
+     "o": [
+      "D – décomposer",
+      "NC – nombres compatibles",
+      "CO – compenser"
+     ],
+     "a": 2,
+     "e": "99 est presque 100 : 100 + 26 = 126, moins 1 = 125.",
+     "notion": "Calcul mental"
+    },
+    {
+     "t": "qcm",
+     "q": "Quelle stratégie est la plus rapide pour 17 $ + 8 $ + 3 $?",
+     "o": [
+      "D – décomposer",
+      "NC – nombres compatibles",
+      "CO – compenser"
+     ],
+     "a": 1,
+     "e": "7 et 3 font une dizaine : 17 + 3 = 20, puis 20 + 8 = 28.",
+     "notion": "Calcul mental"
+    },
+    {
+     "t": "vf",
+     "q": "Paul calcule 34 + 25 en faisant 3 + 4 + 2 + 5 = 14. Son estimation était d’environ 60 $. Son résultat est-il vraisemblable?",
+     "a": false,
+     "e": "Non : 14 est très loin de 60. Le 3 vaut 30 et le 2 vaut 20 : 34 + 25 = 59.",
+     "notion": "Calcul mental"
+    }
+   ]
+  }
+ ]
+}

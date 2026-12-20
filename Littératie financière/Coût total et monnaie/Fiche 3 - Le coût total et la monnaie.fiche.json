@@ -1,0 +1,126 @@
+{
+ "titre": "Fiche 3 — Le coût total et la monnaie",
+ "consigne": "Pour chaque achat : 1) estime 2) calcule le total 3) compte par en avant 4) vérifie 5) rends la monnaie.",
+ "couleur": "#1F5F5B",
+ "sections": [
+  {
+   "titre": "Six achats",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "a) casse-tête 14 $ + bracelet 9 $. Payé avec 30 $.",
+     "texte": "Estimation : environ [[20]] $\nTotal exact : [[23]] $\nMonnaie : [[7]] $",
+     "e": "Total 23 $. Je compte par en avant de 23 à 30 : 7 $. Vérif. : 23 + 7 = 30.",
+     "notion": "Coût total"
+    },
+    {
+     "t": "qcm",
+     "q": "a) Quelle façon de rendre 7 $ est juste?",
+     "o": [
+      "5 $ + 2 $",
+      "5 $ + 5 $",
+      "2 $ + 2 $ + 2 $"
+     ],
+     "a": 0,
+     "e": "Il faut que la somme fasse 7 $.",
+     "notion": "Monnaie à rendre"
+    },
+    {
+     "t": "trous",
+     "q": "b) jeu 26 $ + t-shirt 15 $. Payé avec 50 $.",
+     "texte": "Estimation : environ [[50]] $\nTotal exact : [[41]] $\nMonnaie : [[9]] $",
+     "e": "Total 41 $. Je compte par en avant de 41 à 50 : 9 $. Vérif. : 41 + 9 = 50.",
+     "notion": "Coût total"
+    },
+    {
+     "t": "qcm",
+     "q": "b) Quelle façon de rendre 9 $ est juste?",
+     "o": [
+      "5 $ + 2 $ + 2 $",
+      "10 $",
+      "5 $ + 2 $ + 1 $"
+     ],
+     "a": 0,
+     "e": "Il faut que la somme fasse 9 $.",
+     "notion": "Monnaie à rendre"
+    },
+    {
+     "t": "trous",
+     "q": "c) tuque 12 $ + mitaines 8 $ + livre 17 $. Payé avec 40 $.",
+     "texte": "Estimation : environ [[40]] $\nTotal exact : [[37]] $\nMonnaie : [[3]] $",
+     "e": "Total 37 $. Je compte par en avant de 37 à 40 : 3 $. Vérif. : 37 + 3 = 40.",
+     "notion": "Coût total"
+    },
+    {
+     "t": "qcm",
+     "q": "c) Quelle façon de rendre 3 $ est juste?",
+     "o": [
+      "2 $ + 2 $",
+      "2 $ + 1 $",
+      "5 $"
+     ],
+     "a": 1,
+     "e": "Il faut que la somme fasse 3 $.",
+     "notion": "Monnaie à rendre"
+    },
+    {
+     "t": "trous",
+     "q": "d) manette 38 $ + jeu 29 $. Payé avec 100 $.",
+     "texte": "Estimation : environ [[70]] $\nTotal exact : [[67]] $\nMonnaie : [[33]] $",
+     "e": "Total 67 $. Je compte par en avant de 67 à 100 : 33 $. Vérif. : 67 + 33 = 100.",
+     "notion": "Coût total"
+    },
+    {
+     "t": "qcm",
+     "q": "d) Quelle façon de rendre 33 $ est juste?",
+     "o": [
+      "20 $ + 10 $ + 2 $ + 1 $",
+      "20 $ + 10 $ + 5 $",
+      "10 $ + 10 $ + 10 $ + 2 $"
+     ],
+     "a": 0,
+     "e": "Il faut que la somme fasse 33 $.",
+     "notion": "Monnaie à rendre"
+    },
+    {
+     "t": "trous",
+     "q": "e) bottes 45 $ + foulard 22 $ + tuque 11 $. Payé avec 100 $.",
+     "texte": "Estimation : environ [[80]] $\nTotal exact : [[78]] $\nMonnaie : [[22]] $",
+     "e": "Total 78 $. Je compte par en avant de 78 à 100 : 22 $. Vérif. : 78 + 22 = 100.",
+     "notion": "Coût total"
+    },
+    {
+     "t": "qcm",
+     "q": "e) Quelle façon de rendre 22 $ est juste?",
+     "o": [
+      "20 $ + 2 $",
+      "20 $ + 5 $",
+      "10 $ + 10 $ + 1 $"
+     ],
+     "a": 0,
+     "e": "Il faut que la somme fasse 22 $.",
+     "notion": "Monnaie à rendre"
+    },
+    {
+     "t": "trous",
+     "q": "f) Défi : vélo 125 $ + casque 48 $. Payé avec 200 $.",
+     "texte": "Estimation : environ [[180]] $\nTotal exact : [[173]] $\nMonnaie : [[27]] $",
+     "e": "Total 173 $. Je compte par en avant de 173 à 200 : 27 $. Vérif. : 173 + 27 = 200.",
+     "notion": "Coût total"
+    },
+    {
+     "t": "qcm",
+     "q": "f) Quelle façon de rendre 27 $ est juste?",
+     "o": [
+      "20 $ + 5 $ + 2 $",
+      "20 $ + 10 $",
+      "20 $ + 5 $ + 1 $"
+     ],
+     "a": 0,
+     "e": "Il faut que la somme fasse 27 $.",
+     "notion": "Monnaie à rendre"
+    }
+   ]
+  }
+ ]
+}

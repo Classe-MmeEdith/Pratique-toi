@@ -1,0 +1,99 @@
+{
+ "titre": "Fiche 4 — J’estime le coût d’un achat",
+ "consigne": "J’arrondis chaque prix à la dizaine près, puis j’additionne les dizaines.",
+ "couleur": "#1F5F5B",
+ "sections": [
+  {
+   "titre": "Estime le coût de chaque achat",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "a) ballon 12 $ + raquette 27 $",
+     "texte": "Prix arrondis : [[10]] + [[30]]\nEstimation : environ [[40]] $",
+     "e": "10 + 30 = environ 40 $.",
+     "notion": "Estimer un coût"
+    },
+    {
+     "t": "trous",
+     "q": "b) livre 16 $ + casse-tête 9 $",
+     "texte": "Prix arrondis : [[20]] + [[10]]\nEstimation : environ [[30]] $",
+     "e": "20 + 10 = environ 30 $.",
+     "notion": "Estimer un coût"
+    },
+    {
+     "t": "trous",
+     "q": "c) tuque 14 $ + mitaines 8 $ + foulard 11 $",
+     "texte": "Prix arrondis : [[10]] + [[10]] + [[10]]\nEstimation : environ [[30]] $",
+     "e": "10 + 10 + 10 = environ 30 $.",
+     "notion": "Estimer un coût"
+    },
+    {
+     "t": "trous",
+     "q": "d) jeu 38 $ + manette 23 $",
+     "texte": "Prix arrondis : [[40]] + [[20]]\nEstimation : environ [[60]] $",
+     "e": "40 + 20 = environ 60 $.",
+     "notion": "Estimer un coût"
+    },
+    {
+     "t": "trous",
+     "q": "e) bottes 46 $ + manteau 72 $",
+     "texte": "Prix arrondis : [[50]] + [[70]]\nEstimation : environ [[120]] $",
+     "e": "50 + 70 = environ 120 $.",
+     "notion": "Estimer un coût"
+    },
+    {
+     "t": "trous",
+     "q": "f) lampe 19 $ + horloge 33 $ + cadre 7 $",
+     "texte": "Prix arrondis : [[20]] + [[30]] + [[10]]\nEstimation : environ [[60]] $",
+     "e": "20 + 30 + 10 = environ 60 $.",
+     "notion": "Estimer un coût"
+    }
+   ]
+  },
+  {
+   "titre": "Ai-je assez d’argent?",
+   "consigne": "Réponds avec une estimation, sans calcul exact.",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "J’ai 50 $. Je veux un jeu à 38 $ et une manette à 23 $.",
+     "o": [
+      "Oui",
+      "Non"
+     ],
+     "a": 1,
+     "e": "40 + 20 = environ 60 $. C’est plus que 50 $ : non.",
+     "notion": "Estimer un coût"
+    },
+    {
+     "t": "qcm",
+     "q": "J’ai 40 $. Je veux une tuque à 14 $ et des mitaines à 8 $.",
+     "o": [
+      "Oui",
+      "Non"
+     ],
+     "a": 0,
+     "e": "10 + 10 = environ 20 $. C’est moins que 40 $ : oui.",
+     "notion": "Estimer un coût"
+    },
+    {
+     "t": "qcm",
+     "q": "J’ai 100 $. Je veux des bottes à 46 $ et un manteau à 72 $.",
+     "o": [
+      "Oui",
+      "Non"
+     ],
+     "a": 1,
+     "e": "50 + 70 = environ 120 $. C’est plus que 100 $ : non.",
+     "notion": "Estimer un coût"
+    },
+    {
+     "t": "libre",
+     "q": "Pourquoi est-il utile d’estimer avant d’arriver à la caisse?",
+     "modele": "Pour savoir rapidement si j’ai assez d’argent, et pour repérer une erreur de calcul.",
+     "notion": "Estimer un coût"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "titre": "Fiche 4 — Le détective des reçus",
+ "consigne": "Le caissier s’est-il trompé? Commence par estimer : c’est ton meilleur indice!",
+ "couleur": "#1F5F5B",
+ "sections": [
+  {
+   "titre": "Reçu 1 – Librairie du quartier",
+   "consigne": "livre 17 $ · jeu de cartes 24 $ · TOTAL 41 $ · Payé 50 $ · Monnaie rendue 19 $",
+   "questions": [
+    {
+     "t": "vf",
+     "q": "Ce reçu est correct.",
+     "a": false,
+     "e": "Le total 41 $ est juste, mais la monnaie est 9 $ : 41 → 50.",
+     "notion": "Vérifier un reçu"
+    },
+    {
+     "t": "trous",
+     "q": "Corrige le reçu.",
+     "texte": "Monnaie juste : [[9]] $",
+     "e": "41 → 50 : 9 $.",
+     "notion": "Vérifier un reçu"
+    }
+   ]
+  },
+  {
+   "titre": "Reçu 2 – Boutique du marché",
+   "consigne": "casse-tête 33 $ · tuque 18 $ · TOTAL 41 $ · Payé 60 $ · Monnaie rendue 19 $",
+   "questions": [
+    {
+     "t": "vf",
+     "q": "Ce reçu est correct.",
+     "a": false,
+     "e": "Estimation : 30 + 20 = environ 50 $, pas 41 $. Le total est 51 $.",
+     "notion": "Vérifier un reçu"
+    },
+    {
+     "t": "trous",
+     "q": "Corrige le reçu.",
+     "texte": "Total juste : [[51]] $\nMonnaie juste : [[9]] $",
+     "e": "33 + 18 = 51. 51 → 60 : 9 $.",
+     "notion": "Vérifier un reçu"
+    }
+   ]
+  },
+  {
+   "titre": "Reçu 3 – Comptoir de l’école",
+   "consigne": "sac à dos 29 $ · bracelet 6 $ · TOTAL 35 $ · Payé 40 $ · Monnaie rendue 5 $",
+   "questions": [
+    {
+     "t": "vf",
+     "q": "Ce reçu est correct.",
+     "a": true,
+     "e": "29 + 6 = 35 et 35 + 5 = 40 : tout est juste.",
+     "notion": "Vérifier un reçu"
+    }
+   ]
+  },
+  {
+   "titre": "Reçu 4 – Sports d’occasion",
+   "consigne": "patins 56 $ · casque 27 $ · TOTAL 83 $ · Payé 100 $ · Monnaie rendue 27 $",
+   "questions": [
+    {
+     "t": "vf",
+     "q": "Ce reçu est correct.",
+     "a": false,
+     "e": "Le total 83 $ est juste, mais la monnaie est 17 $ : 83 → 90 (7) → 100 (10).",
+     "notion": "Vérifier un reçu"
+    },
+    {
+     "t": "trous",
+     "q": "Corrige le reçu.",
+     "texte": "Monnaie juste : [[17]] $",
+     "e": "83 + 17 = 100.",
+     "notion": "Vérifier un reçu"
+    }
+   ]
+  },
+  {
+   "titre": "Réflexion",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Quel indice t’a aidé à trouver les erreurs?",
+     "modele": "J’ai estimé le total et la monnaie, puis j’ai vérifié que total + monnaie = montant payé.",
+     "notion": "Vérifier un reçu"
+    }
+   ]
+  }
+ ]
+}

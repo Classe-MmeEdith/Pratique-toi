@@ -1,0 +1,140 @@
+{
+ "titre": "Fiche 2 — Je compte l’argent",
+ "consigne": "Ma stratégie : je trie l’argent du plus grand au plus petit, puis je compte par bonds. Écris seulement le nombre.",
+ "couleur": "#1F5F5B",
+ "sections": [
+  {
+   "titre": "Je trie avant de compter",
+   "questions": [
+    {
+     "t": "ordre",
+     "q": "Place l’argent du plus grand au plus petit : 1 $, 20 $, 5 $, 2 $, 10 $.",
+     "items": [
+      "20 $",
+      "10 $",
+      "5 $",
+      "2 $",
+      "1 $"
+     ],
+     "e": "Je commence par la plus grande valeur : 20, 30, 35, 37, 38 $.",
+     "notion": "Compter l'argent"
+    },
+    {
+     "t": "qcm",
+     "q": "Une amie a 6 pièces de 1 $. Elle dit qu’elle a autant d’argent qu’avec 6 billets de 20 $. A-t-elle raison?",
+     "o": [
+      "Oui, il y a 6 objets dans les deux cas.",
+      "Non, je compte la valeur, pas le nombre d’objets."
+     ],
+     "a": 1,
+     "e": "6 pièces de 1 $ = 6 $, mais 6 billets de 20 $ = 120 $. Je compte la valeur.",
+     "notion": "Compter l'argent"
+    }
+   ]
+  },
+  {
+   "titre": "Compte l’argent (attention : il n’est pas trié!)",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "a) 10 $, 1 $, 5 $, 1 $",
+     "texte": "Total : [[17]] $",
+     "e": "Je trie et je compte par bonds : 10 → 15 → 16 → 17 $.",
+     "notion": "Compter l'argent"
+    },
+    {
+     "t": "trous",
+     "q": "b) 2 $, 20 $, 5 $, 20 $",
+     "texte": "Total : [[47]] $",
+     "e": "Je trie et je compte par bonds : 20 → 40 → 45 → 47 $.",
+     "notion": "Compter l'argent"
+    },
+    {
+     "t": "trous",
+     "q": "c) 1 $, 5 $, 2 $, 5 $, 2 $, 5 $",
+     "texte": "Total : [[20]] $",
+     "e": "Je trie et je compte par bonds : 5 → 10 → 15 → 17 → 19 → 20 $.",
+     "notion": "Compter l'argent"
+    },
+    {
+     "t": "trous",
+     "q": "d) 10 $, 2 $, 50 $, 10 $",
+     "texte": "Total : [[72]] $",
+     "e": "Je trie et je compte par bonds : 50 → 60 → 70 → 72 $.",
+     "notion": "Compter l'argent"
+    },
+    {
+     "t": "trous",
+     "q": "e) 1 $, 20 $, 1 $, 100 $, 5 $, 1 $",
+     "texte": "Total : [[128]] $",
+     "e": "Je trie et je compte par bonds : 100 → 120 → 125 → 126 → 127 → 128 $.",
+     "notion": "Compter l'argent"
+    },
+    {
+     "t": "trous",
+     "q": "f) 2 $, 5 $, 20 $, 2 $, 10 $, 5 $, 2 $",
+     "texte": "Total : [[46]] $",
+     "e": "Je trie et je compte par bonds : 20 → 30 → 35 → 40 → 42 → 44 → 46 $.",
+     "notion": "Compter l'argent"
+    },
+    {
+     "t": "trous",
+     "q": "g) 5 $, 50 $, 1 $, 20 $, 10 $, 2 $, 20 $",
+     "texte": "Total : [[108]] $",
+     "e": "Je trie et je compte par bonds : 50 → 70 → 90 → 100 → 105 → 107 → 108 $.",
+     "notion": "Compter l'argent"
+    },
+    {
+     "t": "trous",
+     "q": "h) 2 $, 20 $, 100 $, 2 $, 50 $, 5 $",
+     "texte": "Total : [[179]] $",
+     "e": "Je trie et je compte par bonds : 100 → 150 → 170 → 175 → 177 → 179 $.",
+     "notion": "Compter l'argent"
+    }
+   ]
+  },
+  {
+   "titre": "Deux façons et défis",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "Laquelle de ces façons fait aussi 35 $?",
+     "o": [
+      "10 $ + 10 $ + 10 $ + 5 $",
+      "20 $ + 10 $ + 2 $",
+      "20 $ + 5 $ + 5 $"
+     ],
+     "a": 0,
+     "e": "10 + 10 + 10 + 5 = 35. (20 + 10 + 2 = 32 et 20 + 5 + 5 = 30.)",
+     "notion": "Compter l'argent"
+    },
+    {
+     "t": "qcm",
+     "q": "Laquelle de ces façons fait 64 $?",
+     "o": [
+      "50 $ + 10 $ + 2 $ + 2 $",
+      "20 $ + 20 $ + 20 $ + 2 $",
+      "50 $ + 10 $ + 2 $"
+     ],
+     "a": 0,
+     "e": "50 + 10 + 2 + 2 = 64.",
+     "notion": "Compter l'argent"
+    },
+    {
+     "t": "trous",
+     "q": "Défi : tu montres 88 $ avec le moins de billets et de pièces possible (50 $ + 20 $ + 10 $ + 5 $ + 2 $ + 1 $). Combien de billets et de pièces utilises-tu?",
+     "texte": "Nombre de billets et de pièces : [[6]]",
+     "e": "50 + 20 + 10 + 5 + 2 + 1 = 88 : 6 billets et pièces.",
+     "notion": "Compter l'argent"
+    },
+    {
+     "t": "trous",
+     "q": "Défi des cents : 25 ¢, 25 ¢, 10 ¢, 10 ¢, 5 ¢.",
+     "texte": "Total : [[75]] ¢",
+     "e": "25 → 50 → 60 → 70 → 75 ¢.",
+     "notion": "Compter l'argent"
+    }
+   ]
+  }
+ ]
+}

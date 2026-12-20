@@ -1,0 +1,74 @@
+{
+ "titre": "Fiche 6 — Au magasin de la classe",
+ "consigne": "Catalogue : crayons de couleur 6 $ · cahier 4 $ · sac à dos 29 $ · boîte à lunch 14 $ · bouteille d’eau 12 $ · calculatrice 17 $ · ballon 21 $ · livre 18 $ (prix sans taxes).",
+ "couleur": "#1F5F5B",
+ "sections": [
+  {
+   "titre": "L’exemple de Samira",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Samira achète un sac à dos (29 $), une bouteille d’eau (12 $) et des crayons de couleur (6 $).",
+     "texte": "Estimation : 30 + 10 + 10 = environ [[50]] $\nTotal exact : [[47]] $",
+     "e": "29 + 12 : 30 + 12 = 42, moins 1 = 41. Puis 41 + 6 = 47 $.",
+     "notion": "Au magasin"
+    },
+    {
+     "t": "qcm",
+     "q": "Samira paie le montant exact, 47 $, avec le moins de billets et de pièces possible. Que donne-t-elle?",
+     "o": [
+      "20 $ + 20 $ + 5 $ + 2 $",
+      "20 $ + 10 $ + 10 $ + 5 $ + 2 $",
+      "50 $"
+     ],
+     "a": 0,
+     "e": "20 + 20 + 5 + 2 = 47 : 4 billets et pièces.",
+     "notion": "Au magasin"
+    }
+   ]
+  },
+  {
+   "titre": "À toi!",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Achat 1 : un ballon et un livre.",
+     "texte": "Estimation : environ [[40]] $\nTotal exact : [[39]] $",
+     "e": "20 + 20 = 40. Exact : 21 + 18 = 39 (D : 20 + 10 = 30, 1 + 8 = 9).",
+     "notion": "Au magasin"
+    },
+    {
+     "t": "trous",
+     "q": "Achat 2 : une calculatrice, une boîte à lunch et un cahier.",
+     "texte": "Estimation : environ [[30]] $\nTotal exact : [[35]] $",
+     "e": "20 + 10 + 0 = environ 30. Exact : 17 + 14 = 31 (D : 10 + 10 = 20, 7 + 4 = 11), puis 31 + 4 = 35.",
+     "notion": "Au magasin"
+    },
+    {
+     "t": "qcm",
+     "q": "Achat 3 : tu as 40 $. Quel panier ne dépasse PAS ton budget?",
+     "o": [
+      "sac à dos + boîte à lunch",
+      "calculatrice + livre + cahier",
+      "ballon + livre + crayons"
+     ],
+     "a": 1,
+     "e": "17 + 18 + 4 = 39 $ ≤ 40 $. (29 + 14 = 43; 21 + 18 + 6 = 45.)",
+     "notion": "Au magasin"
+    },
+    {
+     "t": "qcm",
+     "q": "Paie 39 $ avec le moins de billets et de pièces possible.",
+     "o": [
+      "20 $ + 10 $ + 5 $ + 2 $ + 2 $",
+      "20 $ + 10 $ + 5 $ + 1 $ + 1 $ + 1 $ + 1 $",
+      "10 $ + 10 $ + 10 $ + 5 $ + 2 $ + 2 $"
+     ],
+     "a": 0,
+     "e": "20 + 10 + 5 + 2 + 2 = 39 : 5 billets et pièces.",
+     "notion": "Au magasin"
+    }
+   ]
+  }
+ ]
+}

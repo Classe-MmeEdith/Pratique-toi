@@ -1,0 +1,82 @@
+{
+ "titre": "Fiche 1 — Au comptoir du Marché d’hiver",
+ "consigne": "Tu es la caissière ou le caissier. Pour chaque client : estime, calcule le total, compte par en avant jusqu’au montant payé, puis vérifie.",
+ "couleur": "#1F5F5B",
+ "sections": [
+  {
+   "titre": "Les clients du Marché d’hiver",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Client 1 : tuque 12 $ + mitaines 8 $. Il paie avec 50 $.",
+     "texte": "Estimation : environ [[20]] $\nTotal : [[20]] $\nMonnaie : [[30]] $\nVérification : [[20]] + [[30]] = 50",
+     "e": "12 + 8 = 20 (NC). 20 → 50 : 30 $.",
+     "notion": "Monnaie à rendre"
+    },
+    {
+     "t": "trous",
+     "q": "Client 2 : livre 16 $ + casse-tête 9 $. Il paie avec 40 $.",
+     "texte": "Estimation : environ [[30]] $\nTotal : [[25]] $\nMonnaie : [[15]] $\nVérification : [[25]] + [[15]] = 40",
+     "e": "16 + 9 = 25. 25 → 30 (5) → 40 (10) : 15 $.",
+     "notion": "Monnaie à rendre"
+    },
+    {
+     "t": "trous",
+     "q": "Client 3 : jeu de société 23 $ + bouteille 14 $. Il paie avec 50 $.",
+     "texte": "Estimation : environ [[30]] $\nTotal : [[37]] $\nMonnaie : [[13]] $\nVérification : [[37]] + [[13]] = 50",
+     "e": "23 + 14 = 37 (D). 37 → 40 (3) → 50 (10) : 13 $.",
+     "notion": "Monnaie à rendre"
+    },
+    {
+     "t": "trous",
+     "q": "Client 4 : livre 16 $ + jeu de société 23 $. Il paie avec 50 $.",
+     "texte": "Estimation : environ [[40]] $\nTotal : [[39]] $\nMonnaie : [[11]] $\nVérification : [[39]] + [[11]] = 50",
+     "e": "16 + 23 = 39 (D). 39 → 40 (1) → 50 (10) : 11 $.",
+     "notion": "Monnaie à rendre"
+    }
+   ]
+  },
+  {
+   "titre": "Rends la monnaie",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "Client 1 : tu dois rendre 30 $. Quelle façon est juste?",
+     "o": [
+      "20 $ + 10 $",
+      "20 $ + 5 $ + 2 $",
+      "10 $ + 10 $ + 5 $"
+     ],
+     "a": 0,
+     "e": "20 + 10 = 30. (Aussi : 10 + 10 + 10.)",
+     "notion": "Monnaie à rendre"
+    },
+    {
+     "t": "qcm",
+     "q": "Client 4 : tu dois rendre 11 $. Quelle façon est juste?",
+     "o": [
+      "10 $ + 2 $",
+      "5 $ + 5 $ + 1 $",
+      "5 $ + 2 $ + 2 $"
+     ],
+     "a": 1,
+     "e": "5 + 5 + 1 = 11. (Aussi : 10 + 1.)",
+     "notion": "Monnaie à rendre"
+    },
+    {
+     "t": "ordre",
+     "q": "Remets en ordre les 5 étapes du caissier.",
+     "items": [
+      "J’estime",
+      "Je calcule le total",
+      "Je compte par en avant",
+      "Je vérifie",
+      "Je rends la monnaie"
+     ],
+     "e": "Estimer, calculer, compter par en avant, vérifier, rendre.",
+     "notion": "Les 5 étapes"
+    }
+   ]
+  }
+ ]
+}

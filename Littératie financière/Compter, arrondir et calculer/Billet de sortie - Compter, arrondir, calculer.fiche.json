@@ -1,0 +1,32 @@
+{
+ "titre": "Billet de sortie — Compter, arrondir, calculer",
+ "consigne": "Trois petites questions pour montrer ce que tu as appris.",
+ "couleur": "#1F5F5B",
+ "sections": [
+  {
+   "questions": [
+    {
+     "t": "trous",
+     "q": "1. Combien d’argent y a-t-il? 1 $, 20 $, 5 $, 1 $, 10 $, 2 $",
+     "texte": "Total : [[39]] $",
+     "e": "20 → 30 → 35 → 37 → 38 → 39 $.",
+     "notion": "Compter l'argent"
+    },
+    {
+     "t": "trous",
+     "q": "2. Arrondis à la dizaine près, puis estime 46 $ + 23 $.",
+     "texte": "46 $ → [[50]] $   23 $ → [[20]] $\nEstimation : environ [[70]] $",
+     "e": "6 monte, 3 descend : 50 + 20 = 70.",
+     "notion": "Arrondir à la dizaine près"
+    },
+    {
+     "t": "trous",
+     "q": "3. Calcule mentalement 46 $ + 23 $.",
+     "texte": "Total : [[69]] $",
+     "e": "D : 40 + 20 = 60, 6 + 3 = 9 : 69 $. Proche de 70 ✓",
+     "notion": "Calcul mental"
+    }
+   ]
+  }
+ ]
+}

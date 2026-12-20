@@ -1,0 +1,48 @@
+{
+ "titre": "Billet de sortie — Coût total et monnaie",
+ "consigne": "Trois petites questions pour montrer ce que tu as appris.",
+ "couleur": "#1F5F5B",
+ "sections": [
+  {
+   "questions": [
+    {
+     "t": "trous",
+     "q": "1. Léa achète un livre à 27 $ et une casquette à 14 $.",
+     "texte": "Estimation : environ [[40]] $\nCoût exact : [[41]] $",
+     "e": "30 + 10 = environ 40. Exact : 27 + 14 = 41 (D : 20 + 10 = 30, 7 + 4 = 11).",
+     "notion": "Coût total"
+    },
+    {
+     "t": "trous",
+     "q": "2. Léa paie avec un billet de 50 $.",
+     "texte": "Monnaie : [[9]] $",
+     "e": "41 → 50 : 9 $. Vérif. : 41 + 9 = 50.",
+     "notion": "Monnaie à rendre"
+    },
+    {
+     "t": "qcm",
+     "q": "Quelle façon de rendre 9 $ à Léa est juste?",
+     "o": [
+      "5 $ + 2 $ + 2 $",
+      "5 $ + 2 $ + 1 $",
+      "2 $ + 2 $ + 2 $ + 2 $"
+     ],
+     "a": 0,
+     "e": "5 + 2 + 2 = 9. (Aussi : 5 + 2 + 1 + 1.)",
+     "notion": "Monnaie à rendre"
+    },
+    {
+     "t": "qcm",
+     "q": "3. Omar a 80 $. Peut-il acheter un manteau à 46 $ et des bottes à 38 $?",
+     "o": [
+      "Oui",
+      "Non"
+     ],
+     "a": 1,
+     "e": "Estimation : 45 + 40 = environ 85 $, plus que 80 $. (Exact : 84 $.)",
+     "notion": "Estimer"
+    }
+   ]
+  }
+ ]
+}

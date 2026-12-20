@@ -1,0 +1,85 @@
+{
+ "titre": "Fiche 2 — Je calcule la monnaie en comptant par en avant",
+ "consigne": "Je pars du coût total. Je fais un petit bond jusqu’à la dizaine suivante, puis un grand bond jusqu’au montant payé. J’additionne mes bonds. Exemple : 46 → 50 (+4) → 60 (+10) = 14 $.",
+ "couleur": "#1F5F5B",
+ "sections": [
+  {
+   "titre": "Compte par en avant",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Coût : 18 $ · Payé : 20 $",
+     "texte": "18 → 20 : bond de [[2]]\nMonnaie : [[2]] $",
+     "e": "18 + 2 = 20.",
+     "notion": "Compter par en avant"
+    },
+    {
+     "t": "trous",
+     "q": "Coût : 35 $ · Payé : 40 $",
+     "texte": "35 → 40 : bond de [[5]]\nMonnaie : [[5]] $",
+     "e": "35 + 5 = 40.",
+     "notion": "Compter par en avant"
+    },
+    {
+     "t": "trous",
+     "q": "Coût : 46 $ · Payé : 50 $",
+     "texte": "46 → 50 : bond de [[4]]\nMonnaie : [[4]] $",
+     "e": "46 + 4 = 50.",
+     "notion": "Compter par en avant"
+    },
+    {
+     "t": "trous",
+     "q": "Coût : 27 $ · Payé : 50 $",
+     "texte": "27 → [[30]] (+[[3]])  → 50 (+[[20]])\nMonnaie : [[23]] $",
+     "e": "27 → 30 (+3) → 50 (+20). 3 + 20 = 23 $. Vérif. : 27 + 23 = 50.",
+     "notion": "Compter par en avant"
+    },
+    {
+     "t": "trous",
+     "q": "Coût : 63 $ · Payé : 100 $",
+     "texte": "63 → [[70]] (+[[7]])  → 100 (+[[30]])\nMonnaie : [[37]] $",
+     "e": "63 → 70 (+7) → 100 (+30). 7 + 30 = 37 $. Vérif. : 63 + 37 = 100.",
+     "notion": "Compter par en avant"
+    },
+    {
+     "t": "trous",
+     "q": "Coût : 72 $ · Payé : 80 $",
+     "texte": "72 → 80 : bond de [[8]]\nMonnaie : [[8]] $",
+     "e": "72 + 8 = 80.",
+     "notion": "Compter par en avant"
+    },
+    {
+     "t": "trous",
+     "q": "Coût : 54 $ · Payé : 100 $",
+     "texte": "54 → [[60]] (+[[6]])  → 100 (+[[40]])\nMonnaie : [[46]] $",
+     "e": "54 → 60 (+6) → 100 (+40). 6 + 40 = 46 $. Vérif. : 54 + 46 = 100.",
+     "notion": "Compter par en avant"
+    },
+    {
+     "t": "trous",
+     "q": "Coût : 234 $ · Payé : 250 $",
+     "texte": "234 → [[240]] (+[[6]])  → 250 (+[[10]])\nMonnaie : [[16]] $",
+     "e": "234 → 240 (+6) → 250 (+10). 6 + 10 = 16 $. Vérif. : 234 + 16 = 250.",
+     "notion": "Compter par en avant"
+    }
+   ]
+  },
+  {
+   "titre": "Défi",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "Pour la question 7 (monnaie de 46 $), quelle façon utilise le moins de billets et de pièces?",
+     "o": [
+      "20 $ + 20 $ + 5 $ + 1 $",
+      "20 $ + 10 $ + 10 $ + 5 $ + 1 $",
+      "10 $ + 10 $ + 10 $ + 10 $ + 5 $ + 1 $"
+     ],
+     "a": 0,
+     "e": "20 + 20 + 5 + 1 = 46 : 4 billets et pièces.",
+     "notion": "Monnaie à rendre"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "titre": "Fiche 1 — Je reconnais l’argent canadien",
+ "consigne": "Garde ton aide-mémoire près de toi. Écris seulement le nombre dans les cases.",
+ "couleur": "#1F5F5B",
+ "sections": [
+  {
+   "titre": "Les pièces et les billets",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Associe chaque pièce à sa valeur.",
+     "paires": [
+      [
+       "la pièce avec un castor",
+       "5 ¢"
+      ],
+      [
+       "la pièce avec un voilier (la plus petite)",
+       "10 ¢"
+      ],
+      [
+       "la pièce avec un caribou",
+       "25 ¢"
+      ],
+      [
+       "la pièce dorée à 11 côtés (le huard)",
+       "1 $"
+      ],
+      [
+       "la pièce de deux couleurs avec un ours polaire",
+       "2 $"
+      ]
+     ],
+     "e": "Je lis toujours le nombre : la grosseur ne dit pas la valeur.",
+     "notion": "Reconnaître l'argent"
+    },
+    {
+     "t": "associer",
+     "q": "Associe chaque billet à sa valeur.",
+     "paires": [
+      [
+       "le billet bleu",
+       "5 $"
+      ],
+      [
+       "le billet violet",
+       "10 $"
+      ],
+      [
+       "le billet vert",
+       "20 $"
+      ],
+      [
+       "le billet rouge",
+       "50 $"
+      ],
+      [
+       "le billet brun",
+       "100 $"
+      ]
+     ],
+     "e": "Bleu 5 $, violet 10 $, vert 20 $, rouge 50 $, brun 100 $.",
+     "notion": "Reconnaître l'argent"
+    }
+   ]
+  },
+  {
+   "titre": "Vrai ou faux?",
+   "questions": [
+    {
+     "t": "vf",
+     "q": "La pièce de 10 ¢ vaut moins que la pièce de 5 ¢, parce qu’elle est plus petite.",
+     "a": false,
+     "e": "Faux : la pièce de 10 ¢ est plus petite, mais elle vaut plus. Je lis le nombre.",
+     "notion": "Reconnaître l'argent"
+    },
+    {
+     "t": "vf",
+     "q": "Le billet vert vaut 20 $.",
+     "a": true,
+     "e": "Vrai : le billet de 20 $ est vert.",
+     "notion": "Reconnaître l'argent"
+    },
+    {
+     "t": "vf",
+     "q": "Deux pièces de 2 $ valent plus qu’un billet de 5 $.",
+     "a": false,
+     "e": "Faux : 2 $ + 2 $ = 4 $, c’est moins que 5 $.",
+     "notion": "Reconnaître l'argent"
+    },
+    {
+     "t": "vf",
+     "q": "Quatre pièces de 25 ¢ valent 1 $.",
+     "a": true,
+     "e": "Vrai : 25 + 25 + 25 + 25 = 100 ¢ = 1 $.",
+     "notion": "Reconnaître l'argent"
+    }
+   ]
+  },
+  {
+   "titre": "Combien en faut-il?",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Complète.",
+     "texte": "Pièces de 1 $ pour faire 5 $ : [[5]]\nPièces de 2 $ pour faire 10 $ : [[5]]\nBillets de 5 $ pour faire 20 $ : [[4]]\nBillets de 10 $ pour faire 50 $ : [[5]]\nBillets de 20 $ pour faire 100 $ : [[5]]\nBillets de 50 $ pour faire 100 $ : [[2]]",
+     "e": "Je compte par bonds : par 5 (5, 10, 15, 20), par 20 (20, 40, 60, 80, 100)…",
+     "notion": "Équivalences"
+    }
+   ]
+  }
+ ]
+}
