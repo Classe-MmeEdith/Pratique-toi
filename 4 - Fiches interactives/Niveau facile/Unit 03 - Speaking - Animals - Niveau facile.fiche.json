@@ -4,12 +4,12 @@
  "couleur": "#6A4C93",
  "sections": [
   {
-   "titre": "What does it mean? · Que veut dire…?",
-   "consigne": "Say each phrase aloud before you match. · Dis chaque expression à voix haute avant d'associer.",
+   "titre": "1. Phrase cards · Cartes de phrases",
+   "consigne": "Read each card aloud. · Lis chaque carte à voix haute :  Can it fly?  |  Can it swim?  |  Is it big?  |  Is it small?  |  Does it have four legs?  |  Does it have a tail?  |  Is it brown?  |  Can it jump?",
    "questions": [
     {
      "t": "associer",
-     "q": "Match the English and the French. · Associe l'anglais et le français.",
+     "q": "Match each phrase with its meaning. · Associe chaque expression à son sens.",
      "paires": [
       [
        "What is your favourite animal?",
@@ -32,113 +32,71 @@
      "notion": "Expressions utiles"
     },
     {
-     "t": "associer",
-     "q": "Match the words. · Associe les mots.",
-     "paires": [
-      [
-       "a dog, a cat, a fish",
-       "un chien, un chat, un poisson"
-      ],
-      [
-       "a bird, an owl, a mule",
-       "un oiseau, un hibou, une mule"
-      ],
-      [
-       "a fox, a frog, a snake",
-       "un renard, une grenouille, un serpent"
-      ],
-      [
-       "a horse, a cow, a pig",
-       "un cheval, une vache, un cochon"
-      ]
-     ],
-     "e": "Word bank · Banque de mots",
-     "notion": "Vocabulaire"
+     "t": "libre",
+     "q": "Choose 2 phrase cards. Say them to a partner, then write your answer to each one. · Choisis 2 cartes. Dis-les à un partenaire, puis écris ta réponse à chacune.",
+     "modele": "A: I'm thinking of an animal. / B: Is it big?",
+     "notion": "Cartes de phrases"
     }
    ]
   },
   {
-   "titre": "Dialogue",
-   "consigne": "Read the dialogue with a partner after. · Lis ensuite le dialogue avec un partenaire.",
+   "titre": "2. Say it with me! (chant) · Récite avec moi! (comptine)",
+   "consigne": "Owl, owl, up in the tree,  /  What do you see? What do you see?  /  I see a mouse, I see a mule,  /  I see five kids going to school!   — Read the chant 3 times, then complete it. · Lis la comptine 3 fois, puis complète-la.",
    "questions": [
-    {
-     "t": "ordre",
-     "q": "Put the dialogue in order. · Remets le dialogue en ordre.",
-     "items": [
-      "A: I'm thinking of an animal.",
-      "B: Is it big?",
-      "A: No, it isn't.",
-      "B: Can it jump?"
-     ],
-     "e": "A: I'm thinking of an animal. / B: Is it big? / A: No, it isn't. / B: Can it jump?",
-     "notion": "Dialogue"
-    },
     {
      "t": "trous",
-     "q": "Complete the dialogue line. · Complète la réplique.",
-     "texte": "A: I'm thinking of an animal.\nB: [[Is]] it big?",
-     "e": "B: Is it big?",
-     "notion": "Dialogue"
+     "q": "Complete the chant. · Complète la comptine.",
+     "texte": "Owl, owl, up in the [[tree]],\nWhat do you see? What do you [[see]]?\nI see a mouse, I see a [[mule]],\nI see five kids going to [[school]]!",
+     "e": "Owl, owl, up in the tree, / What do you see? What do you see? / I see a mouse, I see a mule, / I see five kids going to school!",
+     "notion": "Comptine"
     }
    ]
   },
   {
-   "titre": "What do you say? · Que dis-tu?",
-   "consigne": "Choose the right phrase. · Choisis la bonne expression.",
+   "titre": "3. My speaking task · Ma tâche orale",
+   "consigne": "Play “Guess my animal”. Answer 3 questions with Yes, it can / No, it isn't.",
    "questions": [
     {
-     "t": "qcm",
-     "q": "How do you say « Quel est ton animal préféré? » in English? · Comment dit-on « Quel est ton animal préféré? » en anglais?",
-     "o": [
-      "What is your favourite animal?",
-      "Is it big?",
-      "Yes, it can. / No, it can't."
-     ],
-     "a": 0,
-     "e": "What is your favourite animal?",
-     "notion": "Expressions utiles"
-    },
-    {
-     "t": "qcm",
-     "q": "How do you say « Mon animal préféré est … » in English? · Comment dit-on « Mon animal préféré est … » en anglais?",
-     "o": [
-      "Yes, it can. / No, it can't.",
-      "Does it have a tail?",
-      "My favourite animal is the …"
-     ],
-     "a": 2,
-     "e": "My favourite animal is the …",
-     "notion": "Expressions utiles"
-    },
-    {
-     "t": "qcm",
-     "q": "How do you say « Est-ce qu'il peut voler? » in English? · Comment dit-on « Est-ce qu'il peut voler? » en anglais?",
-     "o": [
-      "Yes, it can. / No, it can't.",
-      "Is it big?",
-      "Can it fly?"
-     ],
-     "a": 2,
-     "e": "Can it fly?",
-     "notion": "Expressions utiles"
+     "t": "libre",
+     "q": "Write the 3 sentences you will say. · Écris les 3 phrases que tu vas dire.",
+     "modele": "I'm thinking of an animal. Is it big? No, it isn't.",
+     "notion": "Préparer ma tâche orale"
     }
    ]
   },
   {
-   "titre": "Read aloud · Lecture à voix haute",
-   "consigne": "Owl, owl, up in the tree,\nWhat do you see? What do you see?\nI see a mouse, I see a mule,\nI see five kids going to school!",
+   "titre": "4. Partner checklist · Liste de vérification avec un partenaire",
+   "consigne": "Practise 3 times with a partner. Your partner checks: · Pratique 3 fois avec un partenaire. Ton partenaire vérifie :  I ask questions with a rising voice ↗. (Je monte la voix pour une question ↗.)  |  I answer with a short answer (Yes, it can). (Je réponds avec une réponse courte.)  |  I speak clearly. (Je parle clairement.)  |  I listen to my classmates. (J'écoute mes camarades.)",
    "questions": [
     {
-     "t": "libre",
-     "q": "Read the chant 3 times. Then write your favourite line. · Lis la comptine 3 fois. Écris ta ligne préférée.",
-     "modele": "Owl, owl, up in the tree,",
-     "notion": "Lecture à voix haute"
+     "t": "associer",
+     "q": "Match each success criterion with its meaning. · Associe chaque critère à son sens.",
+     "paires": [
+      [
+       "I ask questions with a rising voice ↗.",
+       "Je monte la voix pour une question ↗."
+      ],
+      [
+       "I answer with a short answer (Yes, it can).",
+       "Je réponds avec une réponse courte."
+      ],
+      [
+       "I speak clearly.",
+       "Je parle clairement."
+      ],
+      [
+       "I listen to my classmates.",
+       "J'écoute mes camarades."
+      ]
+     ],
+     "e": "I ask questions with a rising voice ↗. = Je monte la voix pour une question ↗. · I answer with a short answer (Yes, it can). = Je réponds avec une réponse courte. · I speak clearly. = Je parle clairement. · I listen to my classmates. = J'écoute mes camarades.",
+     "notion": "Critères de réussite"
     },
     {
      "t": "libre",
-     "q": "My speaking task · Ma tâche orale : Play “Guess my animal”. Answer 3 questions with Yes, it can / No, it isn't.  Write what you will say. · Écris ce que tu vas dire.",
-     "modele": "A: I'm thinking of an animal. B: Is it big? A: No, it isn't.",
-     "notion": "Préparer ma présentation"
+     "q": "After practising: write one thing you did well and one thing to improve. · Après la pratique : écris une chose réussie et une chose à améliorer.",
+     "modele": "I did well: I spoke clearly. I can improve: I need to look at my partner.",
+     "notion": "Autoévaluation"
     }
    ]
   }

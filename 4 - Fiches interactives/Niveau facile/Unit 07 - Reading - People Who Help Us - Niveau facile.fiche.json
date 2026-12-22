@@ -4,8 +4,8 @@
  "couleur": "#0B7A75",
  "sections": [
   {
-   "titre": "Read and circle.",
-   "consigne": "📖 Who Helps Us?\n\nShe is a nurse. She has a white coat.\nHe is a firefighter. He has a big red truck.\nShe is a teacher. She has many books.\nHe is a farmer. He has a tractor.\nThey help us every day.\nThank you, helpers!\n\n— Lis et encercle la bonne réponse.",
+   "titre": "📖 Who Helps Us?",
+   "consigne": "She is a nurse. She has a white coat.\nHe is a firefighter. He has a big red truck.\nShe is a teacher. She has many books.\nHe is a farmer. He has a tractor.\nThey help us every day.\nThank you, helpers!   ✏️ Read and circle. · Lis et encercle la bonne réponse.",
    "questions": [
     {
      "t": "qcm",

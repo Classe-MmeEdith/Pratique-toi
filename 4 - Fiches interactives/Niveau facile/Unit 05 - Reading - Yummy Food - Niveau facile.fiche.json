@@ -4,8 +4,8 @@
  "couleur": "#0B7A75",
  "sections": [
   {
-   "titre": "Read and circle.",
-   "consigne": "📖 The King's Lunch\n\nThe king is hungry.\nHe sees a big green tree.\nIn the tree, there is a bee.\n“Can I have some honey?” asks the king.\n“No!” says the bee.\nThen the queen brings a cake with icing.\nThe king sings!\n\n— Lis et encercle la bonne réponse.",
+   "titre": "📖 The King's Lunch",
+   "consigne": "The king is hungry.\nHe sees a big green tree.\nIn the tree, there is a bee.\n“Can I have some honey?” asks the king.\n“No!” says the bee.\nThen the queen brings a cake with icing.\nThe king sings!   ✏️ Read and circle. · Lis et encercle la bonne réponse.",
    "questions": [
     {
      "t": "qcm",

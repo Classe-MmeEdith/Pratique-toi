@@ -4,12 +4,12 @@
  "couleur": "#6A4C93",
  "sections": [
   {
-   "titre": "What does it mean? · Que veut dire…?",
-   "consigne": "Say each phrase aloud before you match. · Dis chaque expression à voix haute avant d'associer.",
+   "titre": "1. Phrase cards · Cartes de phrases",
+   "consigne": "Read each card aloud. · Lis chaque carte à voix haute :  Do you have a sister?  |  Do you have a brother?  |  Do you have a dog?  |  Do you have a cat?  |  Are you 8 years old?  |  Do you have a grandma?  |  Do you have a baby in your family?  |  Do you have a fish?",
    "questions": [
     {
      "t": "associer",
-     "q": "Match the English and the French. · Associe l'anglais et le français.",
+     "q": "Match each phrase with its meaning. · Associe chaque expression à son sens.",
      "paires": [
       [
        "Who is this?",
@@ -32,113 +32,71 @@
      "notion": "Expressions utiles"
     },
     {
-     "t": "associer",
-     "q": "Match the words. · Associe les mots.",
-     "paires": [
-      [
-       "one, two, three, four, five",
-       "1, 2, 3, 4, 5"
-      ],
-      [
-       "six, seven, eight, nine, ten",
-       "6, 7, 8, 9, 10"
-      ],
-      [
-       "eleven, twelve, thirteen",
-       "11, 12, 13"
-      ],
-      [
-       "fourteen, fifteen, sixteen",
-       "14, 15, 16"
-      ]
-     ],
-     "e": "Word bank · Banque de mots",
-     "notion": "Vocabulaire"
+     "t": "libre",
+     "q": "Choose 2 phrase cards. Say them to a partner, then write your answer to each one. · Choisis 2 cartes. Dis-les à un partenaire, puis écris ta réponse à chacune.",
+     "modele": "A: Who is this? / B: This is my sister. Her name is Lily.",
+     "notion": "Cartes de phrases"
     }
    ]
   },
   {
-   "titre": "Dialogue",
-   "consigne": "Read the dialogue with a partner after. · Lis ensuite le dialogue avec un partenaire.",
+   "titre": "2. Say it with me! (chant) · Récite avec moi! (comptine)",
+   "consigne": "Mommy, Daddy, Baby too,  /  Sister, Brother, me and you!  /  One, two, three, four,  /  Family knocking on the door!   — Read the chant 3 times, then complete it. · Lis la comptine 3 fois, puis complète-la.",
    "questions": [
-    {
-     "t": "ordre",
-     "q": "Put the dialogue in order. · Remets le dialogue en ordre.",
-     "items": [
-      "A: Who is this?",
-      "B: This is my sister. Her name is Lily.",
-      "A: How old is she?",
-      "B: She is 5 years old."
-     ],
-     "e": "A: Who is this? / B: This is my sister. Her name is Lily. / A: How old is she? / B: She is 5 years old.",
-     "notion": "Dialogue"
-    },
     {
      "t": "trous",
-     "q": "Complete the dialogue line. · Complète la réplique.",
-     "texte": "A: Who is this?\nB: [[This]] is my sister. Her name is Lily.",
-     "e": "B: This is my sister. Her name is Lily.",
-     "notion": "Dialogue"
+     "q": "Complete the chant. · Complète la comptine.",
+     "texte": "Mommy, Daddy, Baby [[too]],\nSister, Brother, me and [[you]]!\nOne, two, three, [[four]],\nFamily knocking on the [[door]]!",
+     "e": "Mommy, Daddy, Baby too, / Sister, Brother, me and you! / One, two, three, four, / Family knocking on the door!",
+     "notion": "Comptine"
     }
    ]
   },
   {
-   "titre": "What do you say? · Que dis-tu?",
-   "consigne": "Choose the right phrase. · Choisis la bonne expression.",
+   "titre": "3. My speaking task · Ma tâche orale",
+   "consigne": "Show a drawing of your family. Say 3 sentences: “This is my …”",
    "questions": [
     {
-     "t": "qcm",
-     "q": "How do you say « Qui est-ce? » in English? · Comment dit-on « Qui est-ce? » en anglais?",
-     "o": [
-      "This is my mom / dad.",
-      "Who is this?",
-      "I am 8 years old."
-     ],
-     "a": 1,
-     "e": "Who is this?",
-     "notion": "Expressions utiles"
-    },
-    {
-     "t": "qcm",
-     "q": "How do you say « C'est ma mère / mon père. » in English? · Comment dit-on « C'est ma mère / mon père. » en anglais?",
-     "o": [
-      "This is my mom / dad.",
-      "This is my grandma / grandpa.",
-      "Do you have a sister?"
-     ],
-     "a": 0,
-     "e": "This is my mom / dad.",
-     "notion": "Expressions utiles"
-    },
-    {
-     "t": "qcm",
-     "q": "How do you say « C'est mon frère / ma sœur. » in English? · Comment dit-on « C'est mon frère / ma sœur. » en anglais?",
-     "o": [
-      "This is my brother / sister.",
-      "Yes, I do. / No, I don't.",
-      "How old are you?"
-     ],
-     "a": 0,
-     "e": "This is my brother / sister.",
-     "notion": "Expressions utiles"
+     "t": "libre",
+     "q": "Write the 3 sentences you will say. · Écris les 3 phrases que tu vas dire.",
+     "modele": "Who is this? This is my sister. Her name is Lily. How old is she?",
+     "notion": "Préparer ma tâche orale"
     }
    ]
   },
   {
-   "titre": "Read aloud · Lecture à voix haute",
-   "consigne": "Mommy, Daddy, Baby too,\nSister, Brother, me and you!\nOne, two, three, four,\nFamily knocking on the door!",
+   "titre": "4. Partner checklist · Liste de vérification avec un partenaire",
+   "consigne": "Practise 3 times with a partner. Your partner checks: · Pratique 3 fois avec un partenaire. Ton partenaire vérifie :  I speak clearly and loud enough. (Je parle clairement et assez fort.)  |  I use “This is my…”. (J'utilise « This is my… ».)  |  I say the numbers well. (Je dis bien les nombres.)  |  I look at the class. (Je regarde la classe.)",
    "questions": [
     {
-     "t": "libre",
-     "q": "Read the chant 3 times. Then write your favourite line. · Lis la comptine 3 fois. Écris ta ligne préférée.",
-     "modele": "Mommy, Daddy, Baby too,",
-     "notion": "Lecture à voix haute"
+     "t": "associer",
+     "q": "Match each success criterion with its meaning. · Associe chaque critère à son sens.",
+     "paires": [
+      [
+       "I speak clearly and loud enough.",
+       "Je parle clairement et assez fort."
+      ],
+      [
+       "I use “This is my…”.",
+       "J'utilise « This is my… »."
+      ],
+      [
+       "I say the numbers well.",
+       "Je dis bien les nombres."
+      ],
+      [
+       "I look at the class.",
+       "Je regarde la classe."
+      ]
+     ],
+     "e": "I speak clearly and loud enough. = Je parle clairement et assez fort. · I use “This is my…”. = J'utilise « This is my… ». · I say the numbers well. = Je dis bien les nombres. · I look at the class. = Je regarde la classe.",
+     "notion": "Critères de réussite"
     },
     {
      "t": "libre",
-     "q": "My speaking task · Ma tâche orale : Show a drawing of your family. Say 3 sentences: “This is my …”  Write what you will say. · Écris ce que tu vas dire.",
-     "modele": "A: Who is this? B: This is my sister. Her name is Lily. A: How old is she?",
-     "notion": "Préparer ma présentation"
+     "q": "After practising: write one thing you did well and one thing to improve. · Après la pratique : écris une chose réussie et une chose à améliorer.",
+     "modele": "I did well: I spoke clearly. I can improve: I need to look at my partner.",
+     "notion": "Autoévaluation"
     }
    ]
   }

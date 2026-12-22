@@ -4,8 +4,8 @@
  "couleur": "#0B7A75",
  "sections": [
   {
-   "titre": "Read and circle.",
-   "consigne": "📖 The Goose and the Moose\n\nIt is spring.\nA goose sits in the garden.\nA moose eats a leaf.\n“Let's play a game!” says the goose.\nThey play under the moon.\nThe goose is small. The moose is big.\nBut they are good friends!\n\n— Lis et encercle la bonne réponse.",
+   "titre": "📖 The Goose and the Moose",
+   "consigne": "It is spring.\nA goose sits in the garden.\nA moose eats a leaf.\n“Let's play a game!” says the goose.\nThey play under the moon.\nThe goose is small. The moose is big.\nBut they are good friends!   ✏️ Read and circle. · Lis et encercle la bonne réponse.",
    "questions": [
     {
      "t": "qcm",

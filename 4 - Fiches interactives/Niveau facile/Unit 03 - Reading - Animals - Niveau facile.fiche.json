@@ -4,8 +4,8 @@
  "couleur": "#0B7A75",
  "sections": [
   {
-   "titre": "Read and circle.",
-   "consigne": "📖 At the Farm\n\nLook at the farm!\nA big mule eats a prune.\nA dog has a bone.\nFive pigs play in the mud.\nA cat sits on a slide.\nA rose is on the dog's nose!\nThe farm is fun.\n\n— Lis et encercle la bonne réponse.",
+   "titre": "📖 At the Farm",
+   "consigne": "Look at the farm!\nA big mule eats a prune.\nA dog has a bone.\nFive pigs play in the mud.\nA cat sits on a slide.\nA rose is on the dog's nose!\nThe farm is fun.   ✏️ Read and circle. · Lis et encercle la bonne réponse.",
    "questions": [
     {
      "t": "qcm",

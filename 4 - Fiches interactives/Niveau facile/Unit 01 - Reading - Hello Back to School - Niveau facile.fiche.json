@@ -4,8 +4,8 @@
  "couleur": "#0B7A75",
  "sections": [
   {
-   "titre": "Read and circle.",
-   "consigne": "📖 Sam and the Cat\n\nThis is Sam.\nSam has a big red bag.\nIn the bag, there is a hat, a mug and a gift.\nA cat runs to Sam.\nThe cat sits on the bag!\n“Hello, cat!” says Sam.\nThe cat is happy.\n\n— Lis et encercle la bonne réponse.",
+   "titre": "📖 Sam and the Cat",
+   "consigne": "This is Sam.\nSam has a big red bag.\nIn the bag, there is a hat, a mug and a gift.\nA cat runs to Sam.\nThe cat sits on the bag!\n“Hello, cat!” says Sam.\nThe cat is happy.   ✏️ Read and circle. · Lis et encercle la bonne réponse.",
    "questions": [
     {
      "t": "qcm",

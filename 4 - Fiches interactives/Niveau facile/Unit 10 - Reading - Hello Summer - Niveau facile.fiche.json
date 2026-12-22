@@ -4,8 +4,8 @@
  "couleur": "#0B7A75",
  "sections": [
   {
-   "titre": "Read and circle.",
-   "consigne": "📖 Summer at the Farm\n\nIt is summer!\nCarla is at the farm.\nShe sees a red barn and a big cart.\nA turtle walks in the garden.\nThe farmer gives Carla a flower.\nAt night, Carla looks at the stars.\nShe loves summer!\n\n— Lis et encercle la bonne réponse.",
+   "titre": "📖 Summer at the Farm",
+   "consigne": "It is summer!\nCarla is at the farm.\nShe sees a red barn and a big cart.\nA turtle walks in the garden.\nThe farmer gives Carla a flower.\nAt night, Carla looks at the stars.\nShe loves summer!   ✏️ Read and circle. · Lis et encercle la bonne réponse.",
    "questions": [
     {
      "t": "qcm",

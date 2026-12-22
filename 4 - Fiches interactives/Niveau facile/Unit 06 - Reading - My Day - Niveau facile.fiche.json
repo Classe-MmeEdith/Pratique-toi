@@ -4,8 +4,8 @@
  "couleur": "#0B7A75",
  "sections": [
   {
-   "titre": "Read and circle.",
-   "consigne": "📖 Leo's Day\n\nLeo wakes up at 7 o'clock.\nHe eats toast and drinks milk.\nHe takes the bus to school.\nAt 12 o'clock, he eats lunch with Mia.\nAfter school, he plays outside.\nAt 8 o'clock, he goes to bed.\nGood night, Leo!\n\n— Lis et encercle la bonne réponse.",
+   "titre": "📖 Leo's Day",
+   "consigne": "Leo wakes up at 7 o'clock.\nHe eats toast and drinks milk.\nHe takes the bus to school.\nAt 12 o'clock, he eats lunch with Mia.\nAfter school, he plays outside.\nAt 8 o'clock, he goes to bed.\nGood night, Leo!   ✏️ Read and circle. · Lis et encercle la bonne réponse.",
    "questions": [
     {
      "t": "qcm",

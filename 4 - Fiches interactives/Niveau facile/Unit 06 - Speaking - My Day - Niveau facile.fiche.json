@@ -4,12 +4,12 @@
  "couleur": "#6A4C93",
  "sections": [
   {
-   "titre": "What does it mean? · Que veut dire…?",
-   "consigne": "Say each phrase aloud before you match. · Dis chaque expression à voix haute avant d'associer.",
+   "titre": "1. Phrase cards · Cartes de phrases",
+   "consigne": "Read each card aloud. · Lis chaque carte à voix haute :  What time do you wake up?  |  What do you eat for breakfast?  |  How do you go to school?  |  What time is lunch?  |  What do you do after school?  |  What time do you go to bed?  |  Do you have a pet?  |  What did you do yesterday?",
    "questions": [
     {
      "t": "associer",
-     "q": "Match the English and the French. · Associe l'anglais et le français.",
+     "q": "Match each phrase with its meaning. · Associe chaque expression à son sens.",
      "paires": [
       [
        "What time is it?",
@@ -32,113 +32,71 @@
      "notion": "Expressions utiles"
     },
     {
-     "t": "associer",
-     "q": "Match the words. · Associe les mots.",
-     "paires": [
-      [
-       "wake up – get dressed",
-       "se réveiller – s'habiller"
-      ],
-      [
-       "eat breakfast – brush my teeth",
-       "déjeuner – se brosser les dents"
-      ],
-      [
-       "go to school – eat lunch",
-       "aller à l'école – dîner"
-      ],
-      [
-       "play – go to bed",
-       "jouer – se coucher"
-      ]
-     ],
-     "e": "Word bank · Banque de mots",
-     "notion": "Vocabulaire"
+     "t": "libre",
+     "q": "Choose 2 phrase cards. Say them to a partner, then write your answer to each one. · Choisis 2 cartes. Dis-les à un partenaire, puis écris ta réponse à chacune.",
+     "modele": "A: What time do you wake up? / B: I wake up at 7 o'clock.",
+     "notion": "Cartes de phrases"
     }
    ]
   },
   {
-   "titre": "Dialogue",
-   "consigne": "Read the dialogue with a partner after. · Lis ensuite le dialogue avec un partenaire.",
+   "titre": "2. Say it with me! (chant) · Récite avec moi! (comptine)",
+   "consigne": "Tick, tock, look at the clock,  /  Wake up, wake up, put on your sock!  /  Tick, tock, it's eight at night,  /  Brush your teeth and say good night!   — Read the chant 3 times, then complete it. · Lis la comptine 3 fois, puis complète-la.",
    "questions": [
-    {
-     "t": "ordre",
-     "q": "Put the dialogue in order. · Remets le dialogue en ordre.",
-     "items": [
-      "A: What time do you wake up?",
-      "B: I wake up at 7 o'clock.",
-      "A: What do you eat for breakfast?",
-      "B: I eat cereal. And you?"
-     ],
-     "e": "A: What time do you wake up? / B: I wake up at 7 o'clock. / A: What do you eat for breakfast? / B: I eat cereal. And you?",
-     "notion": "Dialogue"
-    },
     {
      "t": "trous",
-     "q": "Complete the dialogue line. · Complète la réplique.",
-     "texte": "A: What time do you wake up?\nB: I [[wake]] up at 7 o'clock.",
-     "e": "B: I wake up at 7 o'clock.",
-     "notion": "Dialogue"
+     "q": "Complete the chant. · Complète la comptine.",
+     "texte": "Tick, tock, look at the [[clock]],\nWake up, wake up, put on your [[sock]]!\nTick, tock, it's eight at [[night]],\nBrush your teeth and say good [[night]]!",
+     "e": "Tick, tock, look at the clock, / Wake up, wake up, put on your sock! / Tick, tock, it's eight at night, / Brush your teeth and say good night!",
+     "notion": "Comptine"
     }
    ]
   },
   {
-   "titre": "What do you say? · Que dis-tu?",
-   "consigne": "Choose the right phrase. · Choisis la bonne expression.",
+   "titre": "3. My speaking task · Ma tâche orale",
+   "consigne": "Tell your routine with 4 pictures: “I wake up at …”",
    "questions": [
     {
-     "t": "qcm",
-     "q": "How do you say « Quelle heure est-il? » in English? · Comment dit-on « Quelle heure est-il? » en anglais?",
-     "o": [
-      "I do my homework.",
-      "What time is it?",
-      "I go to school."
-     ],
-     "a": 1,
-     "e": "What time is it?",
-     "notion": "Expressions utiles"
-    },
-    {
-     "t": "qcm",
-     "q": "How do you say « Il est 7 h. / Il est 3 h 30. » in English? · Comment dit-on « Il est 7 h. / Il est 3 h 30. » en anglais?",
-     "o": [
-      "I go to school.",
-      "It's 7 o'clock. / It's half past 3.",
-      "What time is it?"
-     ],
-     "a": 1,
-     "e": "It's 7 o'clock. / It's half past 3.",
-     "notion": "Expressions utiles"
-    },
-    {
-     "t": "qcm",
-     "q": "How do you say « À quelle heure te réveilles-tu? » in English? · Comment dit-on « À quelle heure te réveilles-tu? » en anglais?",
-     "o": [
-      "I brush my teeth.",
-      "What time is it?",
-      "What time do you wake up?"
-     ],
-     "a": 2,
-     "e": "What time do you wake up?",
-     "notion": "Expressions utiles"
+     "t": "libre",
+     "q": "Write the 3 sentences you will say. · Écris les 3 phrases que tu vas dire.",
+     "modele": "What time do you wake up? I wake up at 7 o'clock. What do you eat for breakfast?",
+     "notion": "Préparer ma tâche orale"
     }
    ]
   },
   {
-   "titre": "Read aloud · Lecture à voix haute",
-   "consigne": "Tick, tock, look at the clock,\nWake up, wake up, put on your sock!\nTick, tock, it's eight at night,\nBrush your teeth and say good night!",
+   "titre": "4. Partner checklist · Liste de vérification avec un partenaire",
+   "consigne": "Practise 3 times with a partner. Your partner checks: · Pratique 3 fois avec un partenaire. Ton partenaire vérifie :  I say the time correctly. (Je dis l'heure correctement.)  |  I use routine verbs. (J'utilise les verbes de la routine.)  |  I add the S with he / she. (J'ajoute le S avec he / she.)  |  I speak clearly. (Je parle clairement.)",
    "questions": [
     {
-     "t": "libre",
-     "q": "Read the chant 3 times. Then write your favourite line. · Lis la comptine 3 fois. Écris ta ligne préférée.",
-     "modele": "Tick, tock, look at the clock,",
-     "notion": "Lecture à voix haute"
+     "t": "associer",
+     "q": "Match each success criterion with its meaning. · Associe chaque critère à son sens.",
+     "paires": [
+      [
+       "I say the time correctly.",
+       "Je dis l'heure correctement."
+      ],
+      [
+       "I use routine verbs.",
+       "J'utilise les verbes de la routine."
+      ],
+      [
+       "I add the S with he / she.",
+       "J'ajoute le S avec he / she."
+      ],
+      [
+       "I speak clearly.",
+       "Je parle clairement."
+      ]
+     ],
+     "e": "I say the time correctly. = Je dis l'heure correctement. · I use routine verbs. = J'utilise les verbes de la routine. · I add the S with he / she. = J'ajoute le S avec he / she. · I speak clearly. = Je parle clairement.",
+     "notion": "Critères de réussite"
     },
     {
      "t": "libre",
-     "q": "My speaking task · Ma tâche orale : Tell your routine with 4 pictures: “I wake up at …”  Write what you will say. · Écris ce que tu vas dire.",
-     "modele": "A: What time do you wake up? B: I wake up at 7 o'clock. A: What do you eat for breakfast?",
-     "notion": "Préparer ma présentation"
+     "q": "After practising: write one thing you did well and one thing to improve. · Après la pratique : écris une chose réussie et une chose à améliorer.",
+     "modele": "I did well: I spoke clearly. I can improve: I need to look at my partner.",
+     "notion": "Autoévaluation"
     }
    ]
   }

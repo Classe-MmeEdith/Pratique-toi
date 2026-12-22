@@ -4,8 +4,8 @@
  "couleur": "#0B7A75",
  "sections": [
   {
-   "titre": "Read and circle.",
-   "consigne": "📖 My Birthday\n\nThis is my family.\nMy dad is tall. My mom has a red belt.\nMy sister has a frog.\nMy dog is in a box!\nOn the table, we have a big cake.\nTen candles on the cake!\nIt is my birthday!\n\n— Lis et encercle la bonne réponse.",
+   "titre": "📖 My Birthday",
+   "consigne": "This is my family.\nMy dad is tall. My mom has a red belt.\nMy sister has a frog.\nMy dog is in a box!\nOn the table, we have a big cake.\nTen candles on the cake!\nIt is my birthday!   ✏️ Read and circle. · Lis et encercle la bonne réponse.",
    "questions": [
     {
      "t": "qcm",

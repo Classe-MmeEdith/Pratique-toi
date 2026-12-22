@@ -4,8 +4,8 @@
  "couleur": "#0B7A75",
  "sections": [
   {
-   "titre": "Read and circle.",
-   "consigne": "📖 Duck in the Snow\n\nIt is winter.\nDuck has a red sock on his head.\nHe walks on the road.\nOh no! Duck falls on a rock.\nGoat helps Duck.\nThey eat toast by the fire.\nDuck is happy.\n\n— Lis et encercle la bonne réponse.",
+   "titre": "📖 Duck in the Snow",
+   "consigne": "It is winter.\nDuck has a red sock on his head.\nHe walks on the road.\nOh no! Duck falls on a rock.\nGoat helps Duck.\nThey eat toast by the fire.\nDuck is happy.   ✏️ Read and circle. · Lis et encercle la bonne réponse.",
    "questions": [
     {
      "t": "qcm",
