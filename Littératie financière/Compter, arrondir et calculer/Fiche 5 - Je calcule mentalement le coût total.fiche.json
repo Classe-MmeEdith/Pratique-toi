@@ -4,6 +4,23 @@
  "couleur": "#1F5F5B",
  "sections": [
   {
+   "titre": "Exemple",
+   "consigne": "D, je décompose : 34 + 25. Je fais 30 + 20 = 50, puis 4 + 5 = 9. Total : 59.",
+   "questions": []
+  },
+  {
+   "consigne": "NC, nombres compatibles : 12 + 31 + 8. Je fais 12 + 8 = 20, puis 20 + 31 = 51.",
+   "questions": []
+  },
+  {
+   "consigne": "CO, je compense : 29 + 16. Je fais 30 + 16 = 46, puis 46 − 1 = 45.",
+   "questions": []
+  },
+  {
+   "consigne": "J’écris un seul nombre dans chaque case.",
+   "questions": []
+  },
+  {
    "titre": "Je m’exerce avec chaque stratégie",
    "questions": [
     {

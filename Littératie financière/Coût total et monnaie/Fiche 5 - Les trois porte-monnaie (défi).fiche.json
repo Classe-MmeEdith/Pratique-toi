@@ -4,6 +4,19 @@
  "couleur": "#1F5F5B",
  "sections": [
   {
+   "titre": "Exemple",
+   "consigne": "J’ai 30 $. J’achète du pain (3 $) et une pizza surgelée (7 $).",
+   "questions": []
+  },
+  {
+   "consigne": "Coût total : 3 + 7 = 10 $. J’écris 10.",
+   "questions": []
+  },
+  {
+   "consigne": "Monnaie : 10 → 30, c’est un bond de 20. J’écris 20.",
+   "questions": []
+  },
+  {
    "titre": "Un panier pour chaque porte-monnaie",
    "questions": [
     {

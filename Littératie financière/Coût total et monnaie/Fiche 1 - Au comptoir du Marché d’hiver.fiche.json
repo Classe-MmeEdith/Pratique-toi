@@ -4,6 +4,23 @@
  "couleur": "#1F5F5B",
  "sections": [
   {
+   "titre": "Exemple",
+   "consigne": "Un client achète une tuque (12 $) et une bouteille (14 $). Il paie avec 40 $.",
+   "questions": []
+  },
+  {
+   "consigne": "Estimation : 10 + 10 = environ 20 $. Total : 12 + 14 = 26 $.",
+   "questions": []
+  },
+  {
+   "consigne": "Monnaie : 26 → 30 (+4) → 40 (+10). 4 + 10 = 14 $.",
+   "questions": []
+  },
+  {
+   "consigne": "Vérification : 26 + 14 = 40. Le résultat est le montant payé : c’est juste!",
+   "questions": []
+  },
+  {
    "titre": "Les clients du Marché d’hiver",
    "questions": [
     {

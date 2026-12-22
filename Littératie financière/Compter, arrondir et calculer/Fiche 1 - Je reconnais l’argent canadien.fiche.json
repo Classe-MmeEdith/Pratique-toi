@@ -4,6 +4,19 @@
  "couleur": "#1F5F5B",
  "sections": [
   {
+   "titre": "Exemple",
+   "consigne": "Associer : à côté de « le billet bleu », je touche « Choisis… », puis je choisis la bonne valeur : 5 $.",
+   "questions": []
+  },
+  {
+   "consigne": "Vrai ou faux : « Le billet bleu vaut 10 $. » Je choisis Faux, parce que le billet bleu vaut 5 $.",
+   "questions": []
+  },
+  {
+   "consigne": "Compléter : « Billets de 5 $ pour faire 10 $ ». Je compte par bonds : 5, 10. J’écris 2 dans la case.",
+   "questions": []
+  },
+  {
    "titre": "Les pièces et les billets",
    "questions": [
     {

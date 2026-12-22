@@ -4,6 +4,23 @@
  "couleur": "#1F5F5B",
  "sections": [
   {
+   "titre": "Exemple",
+   "consigne": "J’achète un ballon (21 $) et une boîte à lunch (14 $).",
+   "questions": []
+  },
+  {
+   "consigne": "J’estime : 20 + 10 = 30. J’écris 30 à côté de « environ ».",
+   "questions": []
+  },
+  {
+   "consigne": "Je calcule : 20 + 10 = 30 et 1 + 4 = 5. J’écris le total exact : 35.",
+   "questions": []
+  },
+  {
+   "consigne": "Je paie 35 $ avec le moins de billets possible : 20 $ + 10 $ + 5 $.",
+   "questions": []
+  },
+  {
    "titre": "L’exemple de Samira",
    "questions": [
     {

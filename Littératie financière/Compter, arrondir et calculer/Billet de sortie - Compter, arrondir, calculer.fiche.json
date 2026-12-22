@@ -4,6 +4,20 @@
  "couleur": "#1F5F5B",
  "sections": [
   {
+   "titre": "Exemple",
+   "consigne": "Compter : 5 $, 10 $, 1 $. Je trie et je compte : 10, 15, 16. J’écris 16.",
+   "questions": []
+  },
+  {
+   "consigne": "Estimer 12 $ + 31 $ : 12 → 10 et 31 → 30. J’écris 10, 30 et environ 40.",
+   "questions": []
+  },
+  {
+   "consigne": "Calculer 12 $ + 31 $ : 10 + 30 = 40 et 2 + 1 = 3. J’écris 43.",
+   "questions": []
+  },
+  {
+   "titre": "À toi!",
    "questions": [
     {
      "t": "trous",

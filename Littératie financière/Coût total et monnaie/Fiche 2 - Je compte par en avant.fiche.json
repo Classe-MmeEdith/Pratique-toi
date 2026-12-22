@@ -1,8 +1,25 @@
 {
  "titre": "Fiche 2 — Je calcule la monnaie en comptant par en avant",
- "consigne": "Je pars du coût total. Je fais un petit bond jusqu’à la dizaine suivante, puis un grand bond jusqu’au montant payé. J’additionne mes bonds. Exemple : 46 → 50 (+4) → 60 (+10) = 14 $.",
+ "consigne": "Je pars du coût total. Je fais un petit bond jusqu’à la dizaine suivante, puis un grand bond jusqu’au montant payé. J’additionne mes bonds.",
  "couleur": "#1F5F5B",
  "sections": [
+  {
+   "titre": "Exemple",
+   "consigne": "Coût : 57 $. Payé : 80 $.",
+   "questions": []
+  },
+  {
+   "consigne": "Je vais à la dizaine suivante : 57 → 60. J’écris 60 et +3.",
+   "questions": []
+  },
+  {
+   "consigne": "Je vais au montant payé : 60 → 80. J’écris +20.",
+   "questions": []
+  },
+  {
+   "consigne": "J’additionne mes bonds : 3 + 20 = 23. J’écris 23 à côté de « Monnaie ».",
+   "questions": []
+  },
   {
    "titre": "Compte par en avant",
    "questions": [

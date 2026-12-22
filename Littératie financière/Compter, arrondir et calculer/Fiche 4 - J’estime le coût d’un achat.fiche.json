@@ -4,6 +4,23 @@
  "couleur": "#1F5F5B",
  "sections": [
   {
+   "titre": "Exemple",
+   "consigne": "Un sac à dos coûte 28 $ et un chandail coûte 19 $.",
+   "questions": []
+  },
+  {
+   "consigne": "J’arrondis chaque prix : 28 → 30 et 19 → 20. J’écris 30 et 20 dans les cases.",
+   "questions": []
+  },
+  {
+   "consigne": "J’additionne : 30 + 20 = 50. J’écris 50 à côté de « environ ».",
+   "questions": []
+  },
+  {
+   "consigne": "Si j’ai seulement 40 $, je réponds Non : 50 $, c’est plus que 40 $.",
+   "questions": []
+  },
+  {
    "titre": "Estime le coût de chaque achat",
    "questions": [
     {

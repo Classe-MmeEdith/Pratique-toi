@@ -4,6 +4,23 @@
  "couleur": "#1F5F5B",
  "sections": [
   {
+   "titre": "Exemple",
+   "consigne": "Voici un reçu : crayons 12 $, cahiers 26 $, TOTAL 48 $, payé 50 $, monnaie rendue 2 $.",
+   "questions": []
+  },
+  {
+   "consigne": "J’estime : 10 + 30 = environ 40 $. Le total de 48 $ me semble trop grand.",
+   "questions": []
+  },
+  {
+   "consigne": "Je calcule : 12 + 26 = 38 $, pas 48 $. À « Ce reçu est correct », je choisis Faux.",
+   "questions": []
+  },
+  {
+   "consigne": "Je corrige : total 38 $, monnaie 12 $ (38 → 40 → 50).",
+   "questions": []
+  },
+  {
    "titre": "Reçu 1 – Librairie du quartier",
    "consigne": "livre 17 $ · jeu de cartes 24 $ · TOTAL 41 $ · Payé 50 $ · Monnaie rendue 19 $",
    "questions": [

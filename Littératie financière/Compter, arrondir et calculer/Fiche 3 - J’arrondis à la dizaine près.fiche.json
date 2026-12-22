@@ -4,6 +4,19 @@
  "couleur": "#1F5F5B",
  "sections": [
   {
+   "titre": "Exemple",
+   "consigne": "J’arrondis 27 $. Ce prix est entre 20 $ et 30 $.",
+   "questions": []
+  },
+  {
+   "consigne": "Le chiffre des unités est 7 : je monte. La réponse est 30 $.",
+   "questions": []
+  },
+  {
+   "consigne": "Dans les cases, j’écris : Entre 20 et 30. Arrondi : 30 $.",
+   "questions": []
+  },
+  {
    "titre": "Sur la droite numérique",
    "questions": [
     {

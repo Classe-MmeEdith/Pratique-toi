@@ -4,6 +4,20 @@
  "couleur": "#1F5F5B",
  "sections": [
   {
+   "titre": "Exemple",
+   "consigne": "Un sac coûte 16 $ et un foulard coûte 12 $. Je paie avec 40 $.",
+   "questions": []
+  },
+  {
+   "consigne": "Estimation : 20 + 10 = environ 30 $. Coût exact : 28 $.",
+   "questions": []
+  },
+  {
+   "consigne": "Monnaie : 28 → 30 (+2) → 40 (+10) = 12 $.",
+   "questions": []
+  },
+  {
+   "titre": "À toi!",
    "questions": [
     {
      "t": "trous",

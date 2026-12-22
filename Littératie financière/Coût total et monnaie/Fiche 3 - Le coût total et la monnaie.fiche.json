@@ -4,6 +4,23 @@
  "couleur": "#1F5F5B",
  "sections": [
   {
+   "titre": "Exemple",
+   "consigne": "Un cahier coûte 8 $ et un ballon coûte 17 $. Je paie avec 40 $.",
+   "questions": []
+  },
+  {
+   "consigne": "Estimation : 10 + 20 = environ 30 $. Total exact : 8 + 17 = 25 $.",
+   "questions": []
+  },
+  {
+   "consigne": "Monnaie : 25 → 30 (+5) → 40 (+10) = 15 $. Je vérifie : 25 + 15 = 40.",
+   "questions": []
+  },
+  {
+   "consigne": "Pour rendre 15 $, je choisis la façon qui fait exactement 15 $ : 10 $ + 5 $.",
+   "questions": []
+  },
+  {
    "titre": "Six achats",
    "questions": [
     {

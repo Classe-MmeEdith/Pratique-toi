@@ -4,6 +4,23 @@
  "couleur": "#1F5F5B",
  "sections": [
   {
+   "titre": "Exemple",
+   "consigne": "Voici l’argent : 5 $, 20 $, 1 $, 10 $.",
+   "questions": []
+  },
+  {
+   "consigne": "Je trie du plus grand au plus petit : 20 $, 10 $, 5 $, 1 $.",
+   "questions": []
+  },
+  {
+   "consigne": "Je compte par bonds : 20 → 30 → 35 → 36. J’écris 36 dans la case.",
+   "questions": []
+  },
+  {
+   "consigne": "Pour placer en ordre, je touche les flèches ▲ et ▼ : l’élément monte ou descend.",
+   "questions": []
+  },
+  {
    "titre": "Je trie avant de compter",
    "questions": [
     {
