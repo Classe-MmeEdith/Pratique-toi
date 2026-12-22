@@ -4,8 +4,8 @@
  "couleur": "#0B7A75",
  "sections": [
   {
-   "titre": "Read and circle.",
-   "consigne": "📖 The First Day of School\n\nIt is the first day of school. The sun is hot. Mia gets on the yellow bus with her little brother, Tim. Tim has a new bag and a big drum!\n\n“Tim, you can't bring a drum to school!” says Mia. Tim is sad. He looks at his drum.\n\nAt school, the teacher smiles. “Hello, Tim! We have music today. You can play your drum!” Tim jumps. He is very happy.\n\nMia laughs. “OK, Tim. You win!”\n\n— Lis et encercle la bonne réponse.",
+   "titre": "📖 The First Day of School",
+   "consigne": "It is the first day of school. The sun is hot. Mia gets on the yellow bus with her little brother, Tim. Tim has a new bag and a big drum!\n\n“Tim, you can't bring a drum to school!” says Mia. Tim is sad. He looks at his drum.\n\nAt school, the teacher smiles. “Hello, Tim! We have music today. You can play your drum!” Tim jumps. He is very happy.\n\nMia laughs. “OK, Tim. You win!”   ✏️ Read and circle. · Lis et encercle la bonne réponse.",
    "questions": [
     {
      "t": "qcm",

@@ -4,12 +4,12 @@
  "couleur": "#6A4C93",
  "sections": [
   {
-   "titre": "What does it mean? · Que veut dire…?",
-   "consigne": "Say each phrase aloud before you match. · Dis chaque expression à voix haute avant d'associer.",
+   "titre": "1. Phrase cards · Cartes de phrases",
+   "consigne": "Read each card aloud. · Lis chaque carte à voix haute :  Can it fly?  |  Can it swim?  |  Is it big?  |  Is it small?  |  Does it have four legs?  |  Does it have a tail?  |  Is it brown?  |  Can it jump?",
    "questions": [
     {
      "t": "associer",
-     "q": "Match the English and the French. · Associe l'anglais et le français.",
+     "q": "Match each phrase with its meaning. · Associe chaque expression à son sens.",
      "paires": [
       [
        "What is your favourite animal?",
@@ -40,34 +40,16 @@
      "notion": "Expressions utiles"
     },
     {
-     "t": "associer",
-     "q": "Match the words. · Associe les mots.",
-     "paires": [
-      [
-       "a dog, a cat, a fish",
-       "un chien, un chat, un poisson"
-      ],
-      [
-       "a bird, an owl, a mule",
-       "un oiseau, un hibou, une mule"
-      ],
-      [
-       "a fox, a frog, a snake",
-       "un renard, une grenouille, un serpent"
-      ],
-      [
-       "a horse, a cow, a pig",
-       "un cheval, une vache, un cochon"
-      ]
-     ],
-     "e": "Word bank · Banque de mots",
-     "notion": "Vocabulaire"
+     "t": "libre",
+     "q": "Choose 2 phrase cards. Say them to a partner, then write your answer to each one. · Choisis 2 cartes. Dis-les à un partenaire, puis écris ta réponse à chacune.",
+     "modele": "A: I'm thinking of an animal. / B: Is it big?",
+     "notion": "Cartes de phrases"
     }
    ]
   },
   {
-   "titre": "Dialogue",
-   "consigne": "Read the dialogue with a partner after. · Lis ensuite le dialogue avec un partenaire.",
+   "titre": "2. Practise the dialogue · Pratique le dialogue",
+   "consigne": "A: I'm thinking of an animal.  /  B: Is it big?  /  A: No, it isn't.  /  B: Can it jump?  /  A: Yes, it can. It is green.  /  B: Is it a frog?  /  A: Yes! Your turn!   — Read it with a partner, then do the activities. · Lis-le avec un partenaire, puis fais les activités.",
    "questions": [
     {
      "t": "ordre",
@@ -86,94 +68,70 @@
     },
     {
      "t": "trous",
-     "q": "Complete the dialogue line. · Complète la réplique.",
-     "texte": "A: I'm thinking of an animal.\nB: [[Is]] it big?",
-     "e": "B: Is it big?",
+     "q": "Complete the dialogue. · Complète le dialogue.",
+     "texte": "A: I'm thinking of an [[animal]].\nB: Is it [[big]]?\nA: No, it [[isn't|isn’t]].\nB: Can it [[jump]]?",
+     "e": "A: I'm thinking of an animal. / B: Is it big? / A: No, it isn't. / B: Can it jump?",
      "notion": "Dialogue"
     }
    ]
   },
   {
-   "titre": "What do you say? · Que dis-tu?",
-   "consigne": "Choose the right phrase. · Choisis la bonne expression.",
-   "questions": [
-    {
-     "t": "qcm",
-     "q": "How do you say « Quel est ton animal préféré? » in English? · Comment dit-on « Quel est ton animal préféré? » en anglais?",
-     "o": [
-      "Is it big?",
-      "What is your favourite animal?",
-      "Can it fly?"
-     ],
-     "a": 1,
-     "e": "What is your favourite animal?",
-     "notion": "Expressions utiles"
-    },
-    {
-     "t": "qcm",
-     "q": "How do you say « Mon animal préféré est … » in English? · Comment dit-on « Mon animal préféré est … » en anglais?",
-     "o": [
-      "Yes, it can. / No, it can't.",
-      "My favourite animal is the …",
-      "Does it have a tail?"
-     ],
-     "a": 1,
-     "e": "My favourite animal is the …",
-     "notion": "Expressions utiles"
-    },
-    {
-     "t": "qcm",
-     "q": "How do you say « Est-ce qu'il peut voler? » in English? · Comment dit-on « Est-ce qu'il peut voler? » en anglais?",
-     "o": [
-      "Does it have a tail?",
-      "Can it fly?",
-      "Yes, it is. / No, it isn't."
-     ],
-     "a": 1,
-     "e": "Can it fly?",
-     "notion": "Expressions utiles"
-    },
-    {
-     "t": "qcm",
-     "q": "How do you say « Oui. / Non. » in English? · Comment dit-on « Oui. / Non. » en anglais?",
-     "o": [
-      "Yes, it can. / No, it can't.",
-      "Is it a …?",
-      "Does it have a tail?"
-     ],
-     "a": 0,
-     "e": "Yes, it can. / No, it can't.",
-     "notion": "Expressions utiles"
-    },
-    {
-     "t": "qcm",
-     "q": "How do you say « Est-ce qu'il est gros? » in English? · Comment dit-on « Est-ce qu'il est gros? » en anglais?",
-     "o": [
-      "Is it big?",
-      "Is it a …?",
-      "Can it fly?"
-     ],
-     "a": 0,
-     "e": "Is it big?",
-     "notion": "Expressions utiles"
-    }
-   ]
-  },
-  {
-   "titre": "Read aloud · Lecture à voix haute",
+   "titre": "3. Read aloud (fluency) · Lecture à voix haute",
    "consigne": "Did you know? Owls can't move their eyes, so they turn their heads. Mules are very strong. They can carry heavy things up a hill. Snakes can't hear like we do, but they can feel the ground move. Animals are amazing!",
    "questions": [
     {
      "t": "libre",
-     "q": "Read the text aloud in 1 minute. Then write 2 new words you learned. · Lis le texte à voix haute en 1 minute. Écris 2 nouveaux mots appris.",
-     "modele": "Did you know? Owls can't move their eyes, so they turn their heads. Mules are very strong. They can carry heavy things up a hill. Snakes can't hear like we do, but they can feel the ground move. Animals are amazing!",
+     "q": "Read the text aloud in 1 minute. Then write 2 new words you learned. · Lis le texte à voix haute en 1 minute. Écris 2 nouveaux mots.",
+     "modele": "Did you know? Owls can't move their eyes, so they turn their heads. Mules are very strong. They can carry heavy things u…",
      "notion": "Lecture à voix haute"
+    }
+   ]
+  },
+  {
+   "titre": "4. My speaking task — plan · Ma tâche orale — plan",
+   "consigne": "Present your animal fact file to the class (6 sentences) and answer 2 questions.",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Write your plan: what will you say? (5 to 6 sentences) · Écris ton plan : que vas-tu dire? (5 à 6 phrases)",
+     "modele": "I'm thinking of an animal. Is it big? No, it isn't. Can it jump? Yes, it can. It is green. Is it a frog? Yes! Your turn!",
+     "notion": "Préparer ma tâche orale"
+    }
+   ]
+  },
+  {
+   "titre": "5. Partner checklist · Liste de vérification avec un partenaire",
+   "consigne": "Practise 3 times with a partner. Your partner checks: · Pratique 3 fois avec un partenaire. Ton partenaire vérifie :  I ask questions with a rising voice ↗. (Je monte la voix pour une question ↗.)  |  I answer with a short answer (Yes, it can). (Je réponds avec une réponse courte.)  |  I speak clearly. (Je parle clairement.)  |  I listen to my classmates. (J'écoute mes camarades.)",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Match each success criterion with its meaning. · Associe chaque critère à son sens.",
+     "paires": [
+      [
+       "I ask questions with a rising voice ↗.",
+       "Je monte la voix pour une question ↗."
+      ],
+      [
+       "I answer with a short answer (Yes, it can).",
+       "Je réponds avec une réponse courte."
+      ],
+      [
+       "I speak clearly.",
+       "Je parle clairement."
+      ],
+      [
+       "I listen to my classmates.",
+       "J'écoute mes camarades."
+      ]
+     ],
+     "e": "I ask questions with a rising voice ↗. = Je monte la voix pour une question ↗. · I answer with a short answer (Yes, it can). = Je réponds avec une réponse courte. · I speak clearly. = Je parle clairement. · I listen to my classmates. = J'écoute mes camarades.",
+     "notion": "Critères de réussite"
     },
     {
      "t": "libre",
-     "q": "My speaking task · Ma tâche orale : Present your animal fact file to the class (6 sentences) and answer 2 questions.  Write what you will say. · Écris ce que tu vas dire.",
-     "modele": "A: I'm thinking of an animal. B: Is it big? A: No, it isn't.",
-     "notion": "Préparer ma présentation"
+     "q": "After practising: write one thing you did well and one thing to improve. · Après la pratique : écris une chose réussie et une chose à améliorer.",
+     "modele": "I did well: I spoke clearly. I can improve: I need to look at my partner.",
+     "notion": "Autoévaluation"
     }
    ]
   }

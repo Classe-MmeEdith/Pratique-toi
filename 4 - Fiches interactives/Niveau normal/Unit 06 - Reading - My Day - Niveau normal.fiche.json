@@ -4,8 +4,8 @@
  "couleur": "#0B7A75",
  "sections": [
   {
-   "titre": "Read and circle.",
-   "consigne": "📖 Zoé's Diary\n\nMonday, February 9 — Yesterday, I played hockey with my dad. We skated on the lake for two hours. I scored a goal! I was tired but happy.\n\nTuesday, February 10 — Today, it's snowing. I'm at school and we're learning about verbs. My friend Sara isn't here. She's sick.\n\nTomorrow, I will visit Sara after school. I will bring her a card and some cookies. I hope she will be better on Friday because we will have a skating party!\n\n— Lis et encercle la bonne réponse.",
+   "titre": "📖 Zoé's Diary",
+   "consigne": "Monday, February 9 — Yesterday, I played hockey with my dad. We skated on the lake for two hours. I scored a goal! I was tired but happy.\n\nTuesday, February 10 — Today, it's snowing. I'm at school and we're learning about verbs. My friend Sara isn't here. She's sick.\n\nTomorrow, I will visit Sara after school. I will bring her a card and some cookies. I hope she will be better on Friday because we will have a skating party!   ✏️ Read and circle. · Lis et encercle la bonne réponse.",
    "questions": [
     {
      "t": "qcm",

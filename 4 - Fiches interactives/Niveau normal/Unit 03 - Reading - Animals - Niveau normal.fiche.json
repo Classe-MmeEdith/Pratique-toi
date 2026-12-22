@@ -4,8 +4,8 @@
  "couleur": "#0B7A75",
  "sections": [
   {
-   "titre": "Read and circle.",
-   "consigne": "📖 All About Owls\n\nWHAT DO OWLS LOOK LIKE?  Owls are birds. They have big eyes, a short beak and soft feathers. Some owls are white, and some owls are brown.\n\nWHEN DO OWLS HUNT?  Most owls sleep in the day. They hunt at night. Their big eyes help them see in the dark.\n\nWHAT DO OWLS EAT?  Owls eat mice, insects and small fish. They swallow their food whole!\n\nFUN FACT  An owl cannot move its eyes. But it can turn its head very far — almost all the way around!\n\n— Lis et encercle la bonne réponse.",
+   "titre": "📖 All About Owls",
+   "consigne": "WHAT DO OWLS LOOK LIKE?  Owls are birds. They have big eyes, a short beak and soft feathers. Some owls are white, and some owls are brown.\n\nWHEN DO OWLS HUNT?  Most owls sleep in the day. They hunt at night. Their big eyes help them see in the dark.\n\nWHAT DO OWLS EAT?  Owls eat mice, insects and small fish. They swallow their food whole!\n\nFUN FACT  An owl cannot move its eyes. But it can turn its head very far — almost all the way around!   ✏️ Read and circle. · Lis et encercle la bonne réponse.",
    "questions": [
     {
      "t": "qcm",

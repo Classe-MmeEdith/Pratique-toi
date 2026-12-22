@@ -4,12 +4,12 @@
  "couleur": "#6A4C93",
  "sections": [
   {
-   "titre": "What does it mean? · Que veut dire…?",
-   "consigne": "Say each phrase aloud before you match. · Dis chaque expression à voix haute avant d'associer.",
+   "titre": "1. Phrase cards · Cartes de phrases",
+   "consigne": "Read each card aloud. · Lis chaque carte à voix haute :  It's sunny.  |  It's snowing.  |  It's cold.  |  It's windy.  |  It's raining.  |  Put on your hat!  |  Put on your boots!  |  Put on your mitts!",
    "questions": [
     {
      "t": "associer",
-     "q": "Match the English and the French. · Associe l'anglais et le français.",
+     "q": "Match each phrase with its meaning. · Associe chaque expression à son sens.",
      "paires": [
       [
        "What's the weather like?",
@@ -40,42 +40,16 @@
      "notion": "Expressions utiles"
     },
     {
-     "t": "associer",
-     "q": "Match the words. · Associe les mots.",
-     "paires": [
-      [
-       "a hat (a tuque)",
-       "une tuque"
-      ],
-      [
-       "mitts",
-       "des mitaines"
-      ],
-      [
-       "a scarf",
-       "un foulard"
-      ],
-      [
-       "boots",
-       "des bottes"
-      ],
-      [
-       "a coat",
-       "un manteau"
-      ],
-      [
-       "snow pants",
-       "un pantalon de neige"
-      ]
-     ],
-     "e": "Word bank · Banque de mots",
-     "notion": "Vocabulaire"
+     "t": "libre",
+     "q": "Choose 2 phrase cards. Say them to a partner, then write your answer to each one. · Choisis 2 cartes. Dis-les à un partenaire, puis écris ta réponse à chacune.",
+     "modele": "A: What's the weather like today? / B: It's cold and it's snowing!",
+     "notion": "Cartes de phrases"
     }
    ]
   },
   {
-   "titre": "Dialogue",
-   "consigne": "Read the dialogue with a partner after. · Lis ensuite le dialogue avec un partenaire.",
+   "titre": "2. Practise the dialogue · Pratique le dialogue",
+   "consigne": "A: What's the weather like today?  /  B: It's cold and it's snowing!  /  A: Put on your hat and your mitts.  /  B: OK! Do you like to skate?  /  A: Yes, I do! Let's go!   — Read it with a partner, then do the activities. · Lis-le avec un partenaire, puis fais les activités.",
    "questions": [
     {
      "t": "ordre",
@@ -92,94 +66,70 @@
     },
     {
      "t": "trous",
-     "q": "Complete the dialogue line. · Complète la réplique.",
-     "texte": "A: What's the weather like today?\nB: It's [[cold]] and it's snowing!",
-     "e": "B: It's cold and it's snowing!",
+     "q": "Complete the dialogue. · Complète le dialogue.",
+     "texte": "A: What's the weather like [[today]]?\nB: It's cold and it's [[snowing]]!\nA: Put on your hat and your [[mitts]].\nB: OK! Do you like to [[skate]]?",
+     "e": "A: What's the weather like today? / B: It's cold and it's snowing! / A: Put on your hat and your mitts. / B: OK! Do you like to skate?",
      "notion": "Dialogue"
     }
    ]
   },
   {
-   "titre": "What do you say? · Que dis-tu?",
-   "consigne": "Choose the right phrase. · Choisis la bonne expression.",
-   "questions": [
-    {
-     "t": "qcm",
-     "q": "How do you say « Quel temps fait-il? » in English? · Comment dit-on « Quel temps fait-il? » en anglais?",
-     "o": [
-      "It's sunny. / It's windy.",
-      "What's the weather like?",
-      "Put on your mitts and boots."
-     ],
-     "a": 1,
-     "e": "What's the weather like?",
-     "notion": "Expressions utiles"
-    },
-    {
-     "t": "qcm",
-     "q": "How do you say « Il fait froid. / Il neige. » in English? · Comment dit-on « Il fait froid. / Il neige. » en anglais?",
-     "o": [
-      "Happy New Year!",
-      "It's cold. / It's snowing.",
-      "What's the weather like?"
-     ],
-     "a": 1,
-     "e": "It's cold. / It's snowing.",
-     "notion": "Expressions utiles"
-    },
-    {
-     "t": "qcm",
-     "q": "How do you say « Il fait soleil. / Il vente. » in English? · Comment dit-on « Il fait soleil. / Il vente. » en anglais?",
-     "o": [
-      "It's sunny. / It's windy.",
-      "It's cold. / It's snowing.",
-      "Put on your hat!"
-     ],
-     "a": 0,
-     "e": "It's sunny. / It's windy.",
-     "notion": "Expressions utiles"
-    },
-    {
-     "t": "qcm",
-     "q": "How do you say « Mets ta tuque! » in English? · Comment dit-on « Mets ta tuque! » en anglais?",
-     "o": [
-      "It's cold. / It's snowing.",
-      "Put on your hat!",
-      "What's the weather like?"
-     ],
-     "a": 1,
-     "e": "Put on your hat!",
-     "notion": "Expressions utiles"
-    },
-    {
-     "t": "qcm",
-     "q": "How do you say « Mets tes mitaines et tes bottes. » in English? · Comment dit-on « Mets tes mitaines et tes bottes. » en anglais?",
-     "o": [
-      "It's sunny. / It's windy.",
-      "It's cold. / It's snowing.",
-      "Put on your mitts and boots."
-     ],
-     "a": 2,
-     "e": "Put on your mitts and boots.",
-     "notion": "Expressions utiles"
-    }
-   ]
-  },
-  {
-   "titre": "Read aloud · Lecture à voix haute",
+   "titre": "3. Read aloud (fluency) · Lecture à voix haute",
    "consigne": "Brr! It's cold today. The snow is on the road, on the boat and on the old oak tree. I put on my coat, my hat, my scarf and my mitts. My friend and I go to the hill with our sleds. We slide down fast! Then we drink hot chocolate. I love winter!",
    "questions": [
     {
      "t": "libre",
-     "q": "Read the text aloud in 1 minute. Then write 2 new words you learned. · Lis le texte à voix haute en 1 minute. Écris 2 nouveaux mots appris.",
-     "modele": "Brr! It's cold today. The snow is on the road, on the boat and on the old oak tree. I put on my coat, my hat, my scarf and my mitts. My friend and I go to the hill with our sleds. We slide down fast! Then we drink hot chocolate. I love winter!",
+     "q": "Read the text aloud in 1 minute. Then write 2 new words you learned. · Lis le texte à voix haute en 1 minute. Écris 2 nouveaux mots.",
+     "modele": "Brr! It's cold today. The snow is on the road, on the boat and on the old oak tree. I put on my coat, my hat, my scarf a…",
      "notion": "Lecture à voix haute"
+    }
+   ]
+  },
+  {
+   "titre": "4. My speaking task — plan · Ma tâche orale — plan",
+   "consigne": "Weather report! Present the weather for today and tell your classmates what to wear (5 sentences).",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Write your plan: what will you say? (5 to 6 sentences) · Écris ton plan : que vas-tu dire? (5 à 6 phrases)",
+     "modele": "What's the weather like today? It's cold and it's snowing! Put on your hat and your mitts. OK! Do you like to skate? Yes, I do! Let's go!",
+     "notion": "Préparer ma tâche orale"
+    }
+   ]
+  },
+  {
+   "titre": "5. Partner checklist · Liste de vérification avec un partenaire",
+   "consigne": "Practise 3 times with a partner. Your partner checks: · Pratique 3 fois avec un partenaire. Ton partenaire vérifie :  I recite with expression. (Je récite avec expression.)  |  I say the weather words correctly. (Je dis bien les mots de la météo.)  |  I use “Put on your…”. (J'utilise « Put on your… ».)  |  I speak loud and clear. (Je parle fort et clairement.)",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Match each success criterion with its meaning. · Associe chaque critère à son sens.",
+     "paires": [
+      [
+       "I recite with expression.",
+       "Je récite avec expression."
+      ],
+      [
+       "I say the weather words correctly.",
+       "Je dis bien les mots de la météo."
+      ],
+      [
+       "I use “Put on your…”.",
+       "J'utilise « Put on your… »."
+      ],
+      [
+       "I speak loud and clear.",
+       "Je parle fort et clairement."
+      ]
+     ],
+     "e": "I recite with expression. = Je récite avec expression. · I say the weather words correctly. = Je dis bien les mots de la météo. · I use “Put on your…”. = J'utilise « Put on your… ». · I speak loud and clear. = Je parle fort et clairement.",
+     "notion": "Critères de réussite"
     },
     {
      "t": "libre",
-     "q": "My speaking task · Ma tâche orale : Weather report! Present the weather for today and tell your classmates what to wear (5 sentences).  Write what you will say. · Écris ce que tu vas dire.",
-     "modele": "A: What's the weather like today? B: It's cold and it's snowing! A: Put on your hat and your mitts.",
-     "notion": "Préparer ma présentation"
+     "q": "After practising: write one thing you did well and one thing to improve. · Après la pratique : écris une chose réussie et une chose à améliorer.",
+     "modele": "I did well: I spoke clearly. I can improve: I need to look at my partner.",
+     "notion": "Autoévaluation"
     }
    ]
   }

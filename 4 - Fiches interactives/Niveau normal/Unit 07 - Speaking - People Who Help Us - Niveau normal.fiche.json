@@ -4,12 +4,12 @@
  "couleur": "#6A4C93",
  "sections": [
   {
-   "titre": "What does it mean? · Que veut dire…?",
-   "consigne": "Say each phrase aloud before you match. · Dis chaque expression à voix haute avant d'associer.",
+   "titre": "1. Phrase cards · Cartes de phrases",
+   "consigne": "Read each card aloud. · Lis chaque carte à voix haute :  What do you do?  |  Where do you work?  |  When do you work?  |  Why do you like your job?  |  What do you want to be?  |  Who helps you at work?  |  How do you go to work?  |  Do you work at night?",
    "questions": [
     {
      "t": "associer",
-     "q": "Match the English and the French. · Associe l'anglais et le français.",
+     "q": "Match each phrase with its meaning. · Associe chaque expression à son sens.",
      "paires": [
       [
        "What do you do?",
@@ -40,34 +40,16 @@
      "notion": "Expressions utiles"
     },
     {
-     "t": "associer",
-     "q": "Match the words. · Associe les mots.",
-     "paires": [
-      [
-       "a doctor, a nurse, a vet",
-       "un médecin, une infirmière, un vétérinaire"
-      ],
-      [
-       "a teacher, a cook, a farmer",
-       "un enseignant, un cuisinier, un fermier"
-      ],
-      [
-       "a firefighter, a police officer",
-       "un pompier, un policier"
-      ],
-      [
-       "a bus driver, a mail carrier",
-       "un chauffeur d'autobus, un facteur"
-      ]
-     ],
-     "e": "Word bank · Banque de mots",
-     "notion": "Vocabulaire"
+     "t": "libre",
+     "q": "Choose 2 phrase cards. Say them to a partner, then write your answer to each one. · Choisis 2 cartes. Dis-les à un partenaire, puis écris ta réponse à chacune.",
+     "modele": "Reporter: Hello! What do you do? / Worker: I am a vet.",
+     "notion": "Cartes de phrases"
     }
    ]
   },
   {
-   "titre": "Dialogue",
-   "consigne": "Read the dialogue with a partner after. · Lis ensuite le dialogue avec un partenaire.",
+   "titre": "2. Practise the dialogue · Pratique le dialogue",
+   "consigne": "Reporter: Hello! What do you do?  /  Worker: I am a vet.  /  Reporter: Where do you work?  /  Worker: I work at an animal clinic.  /  Reporter: Why do you like your job?  /  Worker: Because I help sick animals!   — Read it with a partner, then do the activities. · Lis-le avec un partenaire, puis fais les activités.",
    "questions": [
     {
      "t": "ordre",
@@ -85,94 +67,70 @@
     },
     {
      "t": "trous",
-     "q": "Complete the dialogue line. · Complète la réplique.",
-     "texte": "Reporter: Hello! What do you do?\nWorker: [[I]] am a vet.",
-     "e": "Worker: I am a vet.",
+     "q": "Complete the dialogue. · Complète le dialogue.",
+     "texte": "Reporter: Hello! What do [[you]] do?\nWorker: I am a [[vet]].\nReporter: Where do you [[work]]?\nWorker: I work at an animal [[clinic]].",
+     "e": "Reporter: Hello! What do you do? / Worker: I am a vet. / Reporter: Where do you work? / Worker: I work at an animal clinic.",
      "notion": "Dialogue"
     }
    ]
   },
   {
-   "titre": "What do you say? · Que dis-tu?",
-   "consigne": "Choose the right phrase. · Choisis la bonne expression.",
-   "questions": [
-    {
-     "t": "qcm",
-     "q": "How do you say « Que fais-tu (comme métier)? » in English? · Comment dit-on « Que fais-tu (comme métier)? » en anglais?",
-     "o": [
-      "What do you do?",
-      "I work at a hospital / a school.",
-      "What do you want to be?"
-     ],
-     "a": 0,
-     "e": "What do you do?",
-     "notion": "Expressions utiles"
-    },
-    {
-     "t": "qcm",
-     "q": "How do you say « Je suis médecin / cuisinier. » in English? · Comment dit-on « Je suis médecin / cuisinier. » en anglais?",
-     "o": [
-      "Where do you work?",
-      "I am a doctor / a cook.",
-      "What do you do?"
-     ],
-     "a": 1,
-     "e": "I am a doctor / a cook.",
-     "notion": "Expressions utiles"
-    },
-    {
-     "t": "qcm",
-     "q": "How do you say « Où travailles-tu? » in English? · Comment dit-on « Où travailles-tu? » en anglais?",
-     "o": [
-      "Where do you work?",
-      "I work at a hospital / a school.",
-      "I want to be a vet."
-     ],
-     "a": 0,
-     "e": "Where do you work?",
-     "notion": "Expressions utiles"
-    },
-    {
-     "t": "qcm",
-     "q": "How do you say « Je travaille à l'hôpital / à l'école. » in English? · Comment dit-on « Je travaille à l'hôpital / à l'école. » en anglais?",
-     "o": [
-      "What do you want to be?",
-      "I work at a hospital / a school.",
-      "I am a doctor / a cook."
-     ],
-     "a": 1,
-     "e": "I work at a hospital / a school.",
-     "notion": "Expressions utiles"
-    },
-    {
-     "t": "qcm",
-     "q": "How do you say « Que veux-tu devenir? » in English? · Comment dit-on « Que veux-tu devenir? » en anglais?",
-     "o": [
-      "I work at a hospital / a school.",
-      "What do you want to be?",
-      "What do you do?"
-     ],
-     "a": 1,
-     "e": "What do you want to be?",
-     "notion": "Expressions utiles"
-    }
-   ]
-  },
-  {
-   "titre": "Read aloud · Lecture à voix haute",
+   "titre": "3. Read aloud (fluency) · Lecture à voix haute",
    "consigne": "My aunt is a bus driver. She wakes up at five o'clock every morning. She drives kids to school in her big yellow bus. She is always kind and she has a great smile. When I grow up, I want to be a pilot. I will fly a big plane all over the world!",
    "questions": [
     {
      "t": "libre",
-     "q": "Read the text aloud in 1 minute. Then write 2 new words you learned. · Lis le texte à voix haute en 1 minute. Écris 2 nouveaux mots appris.",
-     "modele": "My aunt is a bus driver. She wakes up at five o'clock every morning. She drives kids to school in her big yellow bus. She is always kind and she has a great smile. When I grow up, I want to be a pilot. I will fly a big plane all over the world!",
+     "q": "Read the text aloud in 1 minute. Then write 2 new words you learned. · Lis le texte à voix haute en 1 minute. Écris 2 nouveaux mots.",
+     "modele": "My aunt is a bus driver. She wakes up at five o'clock every morning. She drives kids to school in her big yellow bus. Sh…",
      "notion": "Lecture à voix haute"
+    }
+   ]
+  },
+  {
+   "titre": "4. My speaking task — plan · Ma tâche orale — plan",
+   "consigne": "Role-play a TV interview with a worker (reporter + worker, 8 lines, 4 question words).",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Write your plan: what will you say? (5 to 6 sentences) · Écris ton plan : que vas-tu dire? (5 à 6 phrases)",
+     "modele": "Hello! What do you do? I am a vet. Where do you work? I work at an animal clinic. Why do you like your job? Because I help sick animals!",
+     "notion": "Préparer ma tâche orale"
+    }
+   ]
+  },
+  {
+   "titre": "5. Partner checklist · Liste de vérification avec un partenaire",
+   "consigne": "Practise 3 times with a partner. Your partner checks: · Pratique 3 fois avec un partenaire. Ton partenaire vérifie :  I use question words. (J'utilise les mots interrogatifs.)  |  I answer in full sentences. (Je réponds par des phrases complètes.)  |  I use because to explain. (J'utilise because pour expliquer.)  |  I play my role with expression. (Je joue mon rôle avec expression.)",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Match each success criterion with its meaning. · Associe chaque critère à son sens.",
+     "paires": [
+      [
+       "I use question words.",
+       "J'utilise les mots interrogatifs."
+      ],
+      [
+       "I answer in full sentences.",
+       "Je réponds par des phrases complètes."
+      ],
+      [
+       "I use because to explain.",
+       "J'utilise because pour expliquer."
+      ],
+      [
+       "I play my role with expression.",
+       "Je joue mon rôle avec expression."
+      ]
+     ],
+     "e": "I use question words. = J'utilise les mots interrogatifs. · I answer in full sentences. = Je réponds par des phrases complètes. · I use because to explain. = J'utilise because pour expliquer. · I play my role with expression. = Je joue mon rôle avec expression.",
+     "notion": "Critères de réussite"
     },
     {
      "t": "libre",
-     "q": "My speaking task · Ma tâche orale : Role-play a TV interview with a worker (reporter + worker, 8 lines, 4 question words).  Write what you will say. · Écris ce que tu vas dire.",
-     "modele": "Reporter: Hello! What do you do? Worker: I am a vet. Reporter: Where do you work?",
-     "notion": "Préparer ma présentation"
+     "q": "After practising: write one thing you did well and one thing to improve. · Après la pratique : écris une chose réussie et une chose à améliorer.",
+     "modele": "I did well: I spoke clearly. I can improve: I need to look at my partner.",
+     "notion": "Autoévaluation"
     }
    ]
   }

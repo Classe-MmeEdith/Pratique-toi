@@ -4,8 +4,8 @@
  "couleur": "#0B7A75",
  "sections": [
   {
-   "titre": "Read and circle.",
-   "consigne": "📖 Meet Firefighter Kim\n\nQ: What is your job?  A: I am a firefighter. I work at the fire station on Elm Street.\n\nQ: When do you work?  A: I work day and night! Fires can start at any time, so we are always ready.\n\nQ: What do you do every day?  A: We wash the trucks, we check the hoses and we practise. We also visit schools to teach kids about fire safety.\n\nQ: Why did you become a firefighter?  A: When I was little, a firefighter saved my cat. I wanted to help people, too. I love my job!\n\n— Lis et encercle la bonne réponse.",
+   "titre": "📖 Meet Firefighter Kim",
+   "consigne": "Q: What is your job?  A: I am a firefighter. I work at the fire station on Elm Street.\n\nQ: When do you work?  A: I work day and night! Fires can start at any time, so we are always ready.\n\nQ: What do you do every day?  A: We wash the trucks, we check the hoses and we practise. We also visit schools to teach kids about fire safety.\n\nQ: Why did you become a firefighter?  A: When I was little, a firefighter saved my cat. I wanted to help people, too. I love my job!   ✏️ Read and circle. · Lis et encercle la bonne réponse.",
    "questions": [
     {
      "t": "qcm",

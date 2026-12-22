@@ -4,8 +4,8 @@
  "couleur": "#0B7A75",
  "sections": [
   {
-   "titre": "Read and circle.",
-   "consigne": "📖 A Postcard from Camp\n\nJuly 10, 2027 — Dear Grandpa,\n\nGreetings from Camp Turtle Lake! I arrived on Monday. My cabin is small, but it's cozy. I share it with three other girls. We sleep in bunk beds, and I'm on the top bunk!\n\nEvery morning, we swim in the lake. Yesterday, we played soccer and my team won. Tonight, we will sit around the campfire and look at the stars. The counsellor says we will see a shooting star if we're lucky!\n\nI miss you and Grandma. I will tell you everything when I come home on Saturday. — Love, Carla\n\n— Lis et encercle la bonne réponse.",
+   "titre": "📖 A Postcard from Camp",
+   "consigne": "July 10, 2027 — Dear Grandpa,\n\nGreetings from Camp Turtle Lake! I arrived on Monday. My cabin is small, but it's cozy. I share it with three other girls. We sleep in bunk beds, and I'm on the top bunk!\n\nEvery morning, we swim in the lake. Yesterday, we played soccer and my team won. Tonight, we will sit around the campfire and look at the stars. The counsellor says we will see a shooting star if we're lucky!\n\nI miss you and Grandma. I will tell you everything when I come home on Saturday. — Love, Carla   ✏️ Read and circle. · Lis et encercle la bonne réponse.",
    "questions": [
     {
      "t": "qcm",
