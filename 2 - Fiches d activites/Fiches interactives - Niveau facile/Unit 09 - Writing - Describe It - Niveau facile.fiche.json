@@ -1,0 +1,108 @@
+{
+ "titre": "Unit 9 · Writing — Nouns/Pronouns 5-8 · Synonyms 5-7 (Niveau facile)",
+ "consigne": "I can describe with adjectives and write nouns in the plural. · Je peux décrire avec des adjectifs et écrire les noms au pluriel.",
+ "couleur": "#D1553A",
+ "sections": [
+  {
+   "titre": "Write the plural.",
+   "consigne": "💡 Nouns/Pronouns 5-8 · Synonyms 5-7\n• Most nouns: add -s. — e.g. arm → arms, truck → trucks\n• Nouns ending in s, x, z, ch, sh: add -es. — e.g. box → boxes, church → churches, dish → dishes\n• Consonant + y → -ies. Vowel + y → -s. — e.g. baby → babies, lady → ladies, toy → toys\n\n— Écris le pluriel.",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.",
+     "texte": "one cat → two [[cats]]",
+     "e": "Answer · Réponse : cats",
+     "notion": "Nouns/Pronouns 5-8 · Synonyms 5-7"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.",
+     "texte": "one box → two [[boxes]]",
+     "e": "Answer · Réponse : boxes",
+     "notion": "Nouns/Pronouns 5-8 · Synonyms 5-7"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.",
+     "texte": "one baby → two [[babies]]",
+     "e": "Answer · Réponse : babies",
+     "notion": "Nouns/Pronouns 5-8 · Synonyms 5-7"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.",
+     "texte": "one tooth → two [[teeth]]",
+     "e": "Answer · Réponse : teeth",
+     "notion": "Nouns/Pronouns 5-8 · Synonyms 5-7"
+    }
+   ]
+  },
+  {
+   "titre": "Circle the adjective.",
+   "consigne": "Encercle l'adjectif.",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "a big dog",
+     "o": [
+      "a",
+      "big",
+      "dog"
+     ],
+     "a": 1,
+     "e": "Answer · Réponse : big.",
+     "notion": "Nouns/Pronouns 5-8 · Synonyms 5-7"
+    },
+    {
+     "t": "qcm",
+     "q": "the red ball",
+     "o": [
+      "the",
+      "red",
+      "ball"
+     ],
+     "a": 1,
+     "e": "Answer · Réponse : red.",
+     "notion": "Nouns/Pronouns 5-8 · Synonyms 5-7"
+    },
+    {
+     "t": "qcm",
+     "q": "a happy child",
+     "o": [
+      "a",
+      "happy",
+      "child"
+     ],
+     "a": 1,
+     "e": "Answer · Réponse : happy.",
+     "notion": "Nouns/Pronouns 5-8 · Synonyms 5-7"
+    }
+   ]
+  },
+  {
+   "titre": "My monster",
+   "consigne": "Mon monstre",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Draw a funny monster. Describe it with adjectives and plurals. · Dessine un monstre rigolo. Décris-le avec des adjectifs et des pluriels.",
+     "modele": "My monster is ______________ and ______________. It has three ______________ eyes. It has ten ______________ teeth. It is ______________!",
+     "notion": "Nouns/Pronouns 5-8 · Synonyms 5-7"
+    }
+   ]
+  },
+  {
+   "titre": "Model text · Texte modèle",
+   "consigne": "My Dream Bedroom\nMy dream bedroom is big and bright. It has two soft beds and three tall bookshelves full of books. The walls are light blue. There is an old wooden chest with toys and games. On the window, there are tiny glass stars. It is a cozy place!",
+   "questions": [
+    {
+     "t": "vf",
+     "q": "The model text starts with a capital letter and ends with punctuation. · Le texte modèle commence par une majuscule et finit par un signe de ponctuation.",
+     "a": true,
+     "e": "Yes! Every sentence starts with a capital and ends with . ? or ! · Oui!",
+     "notion": "Majuscule et ponctuation"
+    }
+   ]
+  }
+ ]
+}

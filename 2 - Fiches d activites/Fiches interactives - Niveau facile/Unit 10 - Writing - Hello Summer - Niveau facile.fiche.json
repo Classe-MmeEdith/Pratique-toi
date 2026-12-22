@@ -1,0 +1,77 @@
+{
+ "titre": "Unit 10 · Writing — Review: my writing checklist (Niveau facile)",
+ "consigne": "I can write a postcard using everything I learned this year. · Je peux écrire une carte postale en utilisant tout ce que j'ai appris cette année.",
+ "couleur": "#D1553A",
+ "sections": [
+  {
+   "titre": "Correct the sentence.",
+   "consigne": "💡 Review: my writing checklist\n• Capitals: beginning of a sentence, names, places, days, months. — e.g. In July, I will visit Quebec City.\n• Punctuation: . ? ! , and apostrophes. — e.g. Wow! It's hot. Do you swim?\n• Verbs: past (-ed), present (+s), future (will). — e.g. I played. She plays. We will play.\n\n— Corrige la phrase.",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "i like summer",
+     "modele": "I like summer.",
+     "notion": "Review: my writing checklist"
+    },
+    {
+     "t": "libre",
+     "q": "do you like soccer",
+     "modele": "Do you like soccer?",
+     "notion": "Review: my writing checklist"
+    }
+   ]
+  },
+  {
+   "titre": "Choose the right word.",
+   "consigne": "Choisis le bon mot.",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.  (will / is)",
+     "texte": "I [[will]] go to the beach. (future)",
+     "e": "Answer · Réponse : will",
+     "notion": "Review: my writing checklist"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.  (turtle / turtles)",
+     "texte": "two [[turtles]] (turtle)",
+     "e": "Answer · Réponse : turtles",
+     "notion": "Review: my writing checklist"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.  (a / an)",
+     "texte": "[[a]] flower",
+     "e": "Answer · Réponse : a",
+     "notion": "Review: my writing checklist"
+    }
+   ]
+  },
+  {
+   "titre": "My postcard",
+   "consigne": "Ma carte postale",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Write a postcard to a friend about your summer. · Écris une carte postale à un ami sur ton été.",
+     "modele": "Dear ______________, This summer, I will ______________. I like ______________. Love, ______________",
+     "notion": "Review: my writing checklist"
+    }
+   ]
+  },
+  {
+   "titre": "Model text · Texte modèle",
+   "consigne": "My Postcard\nJune 20, 2027 — Dear Mia, This summer, I will go to my uncle's farm in Alberta. He has a big red barn, two horses and a turtle! I'm so excited. We will ride the horses and pick strawberries. Do you have plans? Love, Noah",
+   "questions": [
+    {
+     "t": "vf",
+     "q": "The model text starts with a capital letter and ends with punctuation. · Le texte modèle commence par une majuscule et finit par un signe de ponctuation.",
+     "a": true,
+     "e": "Yes! Every sentence starts with a capital and ends with . ? or ! · Oui!",
+     "notion": "Majuscule et ponctuation"
+    }
+   ]
+  }
+ ]
+}

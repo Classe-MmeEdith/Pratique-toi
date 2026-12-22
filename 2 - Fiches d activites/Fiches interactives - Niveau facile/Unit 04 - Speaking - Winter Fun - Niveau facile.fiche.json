@@ -1,0 +1,104 @@
+{
+ "titre": "Unit 4 · Speaking — Winter Fun (Niveau facile)",
+ "consigne": "I can talk about the weather and winter clothes. · Je peux parler de la météo et des vêtements d'hiver.",
+ "couleur": "#6A4C93",
+ "sections": [
+  {
+   "titre": "1. Phrase cards · Cartes de phrases",
+   "consigne": "Read each card aloud. · Lis chaque carte à voix haute :  It's sunny.  |  It's snowing.  |  It's cold.  |  It's windy.  |  It's raining.  |  Put on your hat!  |  Put on your boots!  |  Put on your mitts!",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Match each phrase with its meaning. · Associe chaque expression à son sens.",
+     "paires": [
+      [
+       "What's the weather like?",
+       "Quel temps fait-il?"
+      ],
+      [
+       "It's cold. / It's snowing.",
+       "Il fait froid. / Il neige."
+      ],
+      [
+       "It's sunny. / It's windy.",
+       "Il fait soleil. / Il vente."
+      ],
+      [
+       "Put on your hat!",
+       "Mets ta tuque!"
+      ]
+     ],
+     "e": "What's the weather like? = Quel temps fait-il? · It's cold. / It's snowing. = Il fait froid. / Il neige. · It's sunny. / It's windy. = Il fait soleil. / Il vente. · Put on your hat! = Mets ta tuque!",
+     "notion": "Expressions utiles"
+    },
+    {
+     "t": "libre",
+     "q": "Choose 2 phrase cards. Say them to a partner, then write your answer to each one. · Choisis 2 cartes. Dis-les à un partenaire, puis écris ta réponse à chacune.",
+     "modele": "A: What's the weather like today? / B: It's cold and it's snowing!",
+     "notion": "Cartes de phrases"
+    }
+   ]
+  },
+  {
+   "titre": "2. Say it with me! (chant) · Récite avec moi! (comptine)",
+   "consigne": "Snow, snow, falling down,  /  On the road and on the town.  /  Hat and mitts and boots I wear,  /  Snow is falling everywhere!   — Read the chant 3 times, then complete it. · Lis la comptine 3 fois, puis complète-la.",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Complete the chant. · Complète la comptine.",
+     "texte": "Snow, snow, falling [[down]],\nOn the road and on the [[town]].\nHat and mitts and boots I [[wear]],\nSnow is falling [[everywhere]]!",
+     "e": "Snow, snow, falling down, / On the road and on the town. / Hat and mitts and boots I wear, / Snow is falling everywhere!",
+     "notion": "Comptine"
+    }
+   ]
+  },
+  {
+   "titre": "3. My speaking task · Ma tâche orale",
+   "consigne": "Recite the winter poem with your group. Then tell what to wear: “Put on your …”",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Write the 3 sentences you will say. · Écris les 3 phrases que tu vas dire.",
+     "modele": "What's the weather like today? It's cold and it's snowing! Put on your hat and your mitts.",
+     "notion": "Préparer ma tâche orale"
+    }
+   ]
+  },
+  {
+   "titre": "4. Partner checklist · Liste de vérification avec un partenaire",
+   "consigne": "Practise 3 times with a partner. Your partner checks: · Pratique 3 fois avec un partenaire. Ton partenaire vérifie :  I recite with expression. (Je récite avec expression.)  |  I say the weather words correctly. (Je dis bien les mots de la météo.)  |  I use “Put on your…”. (J'utilise « Put on your… ».)  |  I speak loud and clear. (Je parle fort et clairement.)",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Match each success criterion with its meaning. · Associe chaque critère à son sens.",
+     "paires": [
+      [
+       "I recite with expression.",
+       "Je récite avec expression."
+      ],
+      [
+       "I say the weather words correctly.",
+       "Je dis bien les mots de la météo."
+      ],
+      [
+       "I use “Put on your…”.",
+       "J'utilise « Put on your… »."
+      ],
+      [
+       "I speak loud and clear.",
+       "Je parle fort et clairement."
+      ]
+     ],
+     "e": "I recite with expression. = Je récite avec expression. · I say the weather words correctly. = Je dis bien les mots de la météo. · I use “Put on your…”. = J'utilise « Put on your… ». · I speak loud and clear. = Je parle fort et clairement.",
+     "notion": "Critères de réussite"
+    },
+    {
+     "t": "libre",
+     "q": "After practising: write one thing you did well and one thing to improve. · Après la pratique : écris une chose réussie et une chose à améliorer.",
+     "modele": "I did well: I spoke clearly. I can improve: I need to look at my partner.",
+     "notion": "Autoévaluation"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+{
+ "titre": "Unit 2 · Speaking — My Family (Niveau facile)",
+ "consigne": "I can present my family and say how old people are. · Je peux présenter ma famille et dire l'âge des gens.",
+ "couleur": "#6A4C93",
+ "sections": [
+  {
+   "titre": "1. Phrase cards · Cartes de phrases",
+   "consigne": "Read each card aloud. · Lis chaque carte à voix haute :  Do you have a sister?  |  Do you have a brother?  |  Do you have a dog?  |  Do you have a cat?  |  Are you 8 years old?  |  Do you have a grandma?  |  Do you have a baby in your family?  |  Do you have a fish?",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Match each phrase with its meaning. · Associe chaque expression à son sens.",
+     "paires": [
+      [
+       "Who is this?",
+       "Qui est-ce?"
+      ],
+      [
+       "This is my mom / dad.",
+       "C'est ma mère / mon père."
+      ],
+      [
+       "This is my brother / sister.",
+       "C'est mon frère / ma sœur."
+      ],
+      [
+       "This is my grandma / grandpa.",
+       "C'est ma grand-mère / mon grand-père."
+      ]
+     ],
+     "e": "Who is this? = Qui est-ce? · This is my mom / dad. = C'est ma mère / mon père. · This is my brother / sister. = C'est mon frère / ma sœur. · This is my grandma / grandpa. = C'est ma grand-mère / mon grand-père.",
+     "notion": "Expressions utiles"
+    },
+    {
+     "t": "libre",
+     "q": "Choose 2 phrase cards. Say them to a partner, then write your answer to each one. · Choisis 2 cartes. Dis-les à un partenaire, puis écris ta réponse à chacune.",
+     "modele": "A: Who is this? / B: This is my sister. Her name is Lily.",
+     "notion": "Cartes de phrases"
+    }
+   ]
+  },
+  {
+   "titre": "2. Say it with me! (chant) · Récite avec moi! (comptine)",
+   "consigne": "Mommy, Daddy, Baby too,  /  Sister, Brother, me and you!  /  One, two, three, four,  /  Family knocking on the door!   — Read the chant 3 times, then complete it. · Lis la comptine 3 fois, puis complète-la.",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Complete the chant. · Complète la comptine.",
+     "texte": "Mommy, Daddy, Baby [[too]],\nSister, Brother, me and [[you]]!\nOne, two, three, [[four]],\nFamily knocking on the [[door]]!",
+     "e": "Mommy, Daddy, Baby too, / Sister, Brother, me and you! / One, two, three, four, / Family knocking on the door!",
+     "notion": "Comptine"
+    }
+   ]
+  },
+  {
+   "titre": "3. My speaking task · Ma tâche orale",
+   "consigne": "Show a drawing of your family. Say 3 sentences: “This is my …”",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Write the 3 sentences you will say. · Écris les 3 phrases que tu vas dire.",
+     "modele": "Who is this? This is my sister. Her name is Lily. How old is she?",
+     "notion": "Préparer ma tâche orale"
+    }
+   ]
+  },
+  {
+   "titre": "4. Partner checklist · Liste de vérification avec un partenaire",
+   "consigne": "Practise 3 times with a partner. Your partner checks: · Pratique 3 fois avec un partenaire. Ton partenaire vérifie :  I speak clearly and loud enough. (Je parle clairement et assez fort.)  |  I use “This is my…”. (J'utilise « This is my… ».)  |  I say the numbers well. (Je dis bien les nombres.)  |  I look at the class. (Je regarde la classe.)",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Match each success criterion with its meaning. · Associe chaque critère à son sens.",
+     "paires": [
+      [
+       "I speak clearly and loud enough.",
+       "Je parle clairement et assez fort."
+      ],
+      [
+       "I use “This is my…”.",
+       "J'utilise « This is my… »."
+      ],
+      [
+       "I say the numbers well.",
+       "Je dis bien les nombres."
+      ],
+      [
+       "I look at the class.",
+       "Je regarde la classe."
+      ]
+     ],
+     "e": "I speak clearly and loud enough. = Je parle clairement et assez fort. · I use “This is my…”. = J'utilise « This is my… ». · I say the numbers well. = Je dis bien les nombres. · I look at the class. = Je regarde la classe.",
+     "notion": "Critères de réussite"
+    },
+    {
+     "t": "libre",
+     "q": "After practising: write one thing you did well and one thing to improve. · Après la pratique : écris une chose réussie et une chose à améliorer.",
+     "modele": "I did well: I spoke clearly. I can improve: I need to look at my partner.",
+     "notion": "Autoévaluation"
+    }
+   ]
+  }
+ ]
+}

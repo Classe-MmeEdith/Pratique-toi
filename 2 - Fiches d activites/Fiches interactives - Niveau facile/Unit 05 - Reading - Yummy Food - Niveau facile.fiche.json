@@ -1,0 +1,190 @@
+{
+ "titre": "Unit 5 · Reading — The King's Lunch (Niveau facile)",
+ "consigne": "I can follow the steps of a recipe and find the order of events. · Je peux suivre les étapes d'une recette et trouver l'ordre des événements.  Read the text first, then answer. · Lis d'abord le texte, puis réponds.",
+ "couleur": "#0B7A75",
+ "sections": [
+  {
+   "titre": "📖 The King's Lunch",
+   "consigne": "The king is hungry.\nHe sees a big green tree.\nIn the tree, there is a bee.\n“Can I have some honey?” asks the king.\n“No!” says the bee.\nThen the queen brings a cake with icing.\nThe king sings!   ✏️ Read and circle. · Lis et encercle la bonne réponse.",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "Who is hungry?",
+     "o": [
+      "the bee",
+      "the king",
+      "the queen"
+     ],
+     "a": 1,
+     "e": "Answer · Réponse : the king. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "What is in the tree?",
+     "o": [
+      "a bee",
+      "a king",
+      "a deer"
+     ],
+     "a": 0,
+     "e": "Answer · Réponse : a bee. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "What does the queen bring?",
+     "o": [
+      "honey",
+      "a cake with icing",
+      "a beet"
+     ],
+     "a": 1,
+     "e": "Answer · Réponse : a cake with icing. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Is it a question? Circle . or ?",
+   "consigne": "Est-ce une question? Encercle . ou ?",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "Can I have some honey",
+     "o": [
+      ".",
+      "?"
+     ],
+     "a": 1,
+     "e": "Answer · Réponse : ?. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "The king is hungry",
+     "o": [
+      ".",
+      "?"
+     ],
+     "a": 0,
+     "e": "Answer · Réponse : .. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Sort the words by sound.",
+   "consigne": "Classe les mots selon leur son.",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Which sound? Sort the words. · Quel son? Classe les mots.",
+     "paires": [
+      [
+       "tree",
+       "ee"
+      ],
+      [
+       "knee",
+       "kn"
+      ],
+      [
+       "king",
+       "ng"
+      ],
+      [
+       "bee",
+       "ee"
+      ],
+      [
+       "knife",
+       "kn"
+      ],
+      [
+       "ring",
+       "ng"
+      ],
+      [
+       "feet",
+       "ee"
+      ],
+      [
+       "knot",
+       "kn"
+      ],
+      [
+       "swing",
+       "ng"
+      ]
+     ],
+     "e": "ee: tree, bee, feet | kn: knee, knife, knot | ng: king, ring, swing",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Phonics",
+   "consigne": "Read the words aloud, then click. · Lis les mots à voix haute, puis clique.",
+   "questions": [
+    {
+     "t": "clic",
+     "q": "Click on the words with the “ee” sound. · Clique sur les mots avec le son « ee ».",
+     "w": [
+      "knob",
+      "tree",
+      "knit",
+      "knuckle",
+      "beet",
+      "feet"
+     ],
+     "ok": [
+      1,
+      4,
+      5
+     ],
+     "e": "“ee”: feet, tree, beet",
+     "notion": "Phonics 13 – ee"
+    },
+    {
+     "t": "clic",
+     "q": "Click on the words with the “kn” sound. · Clique sur les mots avec le son « kn ».",
+     "w": [
+      "knit",
+      "knife",
+      "beet",
+      "heel",
+      "knob",
+      "feet"
+     ],
+     "ok": [
+      0,
+      1,
+      4
+     ],
+     "e": "“kn”: knit, knife, knob",
+     "notion": "Phonics 14 – kn"
+    },
+    {
+     "t": "clic",
+     "q": "Click on the words with the “ng” sound. · Clique sur les mots avec le son « ng ».",
+     "w": [
+      "heel",
+      "feet",
+      "beet",
+      "ring",
+      "swing",
+      "king"
+     ],
+     "ok": [
+      3,
+      4,
+      5
+     ],
+     "e": "“ng”: king, swing, ring",
+     "notion": "Phonics 15 – ng"
+    }
+   ]
+  }
+ ]
+}

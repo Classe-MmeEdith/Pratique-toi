@@ -1,0 +1,194 @@
+{
+ "titre": "Unit 2 · Reading — My Birthday (Niveau facile)",
+ "consigne": "I can find information about characters in a text. · Je peux trouver de l'information sur les personnages d'un texte.  Read the text first, then answer. · Lis d'abord le texte, puis réponds.",
+ "couleur": "#0B7A75",
+ "sections": [
+  {
+   "titre": "📖 My Birthday",
+   "consigne": "This is my family.\nMy dad is tall. My mom has a red belt.\nMy sister has a frog.\nMy dog is in a box!\nOn the table, we have a big cake.\nTen candles on the cake!\nIt is my birthday!   ✏️ Read and circle. · Lis et encercle la bonne réponse.",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "Who has a frog?",
+     "o": [
+      "my dad",
+      "my sister",
+      "my mom"
+     ],
+     "a": 1,
+     "e": "Answer · Réponse : my sister. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "Where is the dog?",
+     "o": [
+      "in a box",
+      "on the table",
+      "in the lake"
+     ],
+     "a": 0,
+     "e": "Answer · Réponse : in a box. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "How many candles are on the cake?",
+     "o": [
+      "five",
+      "eight",
+      "ten"
+     ],
+     "a": 2,
+     "e": "Answer · Réponse : ten. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "Why is there a cake?",
+     "o": [
+      "It is my birthday.",
+      "It is Christmas.",
+      "It is Monday."
+     ],
+     "a": 0,
+     "e": "Answer · Réponse : It is my birthday.. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "True or false?",
+   "consigne": "Vrai ou faux?",
+   "questions": [
+    {
+     "t": "vf",
+     "q": "My dad is tall.",
+     "a": true,
+     "e": "True · Vrai. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "vf",
+     "q": "My mom has a blue belt.",
+     "a": false,
+     "e": "False · Faux. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Sort the words by sound.",
+   "consigne": "Classe les mots selon leur son.",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Which sound? Sort the words. · Quel son? Classe les mots.",
+     "paires": [
+      [
+       "dog",
+       "short o"
+      ],
+      [
+       "pen",
+       "short e"
+      ],
+      [
+       "cake",
+       "long a"
+      ],
+      [
+       "box",
+       "short o"
+      ],
+      [
+       "ten",
+       "short e"
+      ],
+      [
+       "lake",
+       "long a"
+      ],
+      [
+       "frog",
+       "short o"
+      ],
+      [
+       "nest",
+       "short e"
+      ],
+      [
+       "snake",
+       "long a"
+      ]
+     ],
+     "e": "short o: dog, box, frog | short e: pen, ten, nest | long a: cake, lake, snake",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Phonics",
+   "consigne": "Read the words aloud, then click. · Lis les mots à voix haute, puis clique.",
+   "questions": [
+    {
+     "t": "clic",
+     "q": "Click on the words with the “short o” sound. · Clique sur les mots avec le son « short o ».",
+     "w": [
+      "ten",
+      "mop",
+      "cob",
+      "log",
+      "leg",
+      "belt"
+     ],
+     "ok": [
+      1,
+      2,
+      3
+     ],
+     "e": "“short o”: mop, cob, log",
+     "notion": "Phonics 4 – short o"
+    },
+    {
+     "t": "clic",
+     "q": "Click on the words with the “short e” sound. · Clique sur les mots avec le son « short e ».",
+     "w": [
+      "log",
+      "net",
+      "mop",
+      "ten",
+      "fox",
+      "leg"
+     ],
+     "ok": [
+      1,
+      3,
+      5
+     ],
+     "e": "“short e”: leg, net, ten",
+     "notion": "Phonics 5 – short e"
+    },
+    {
+     "t": "clic",
+     "q": "Click on the words with the “long a” sound. · Clique sur les mots avec le son « long a ».",
+     "w": [
+      "snake",
+      "log",
+      "rake",
+      "mop",
+      "fox",
+      "cake"
+     ],
+     "ok": [
+      0,
+      2,
+      5
+     ],
+     "e": "“long a”: rake, snake, cake",
+     "notion": "Phonics 6 – long a"
+    }
+   ]
+  }
+ ]
+}

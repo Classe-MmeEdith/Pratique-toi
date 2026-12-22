@@ -1,0 +1,79 @@
+{
+ "titre": "Unit 7 · Reading — Who Helps Us? (Niveau facile)",
+ "consigne": "I can read an interview and find who, what, where, when and why. · Je peux lire une entrevue et trouver qui, quoi, où, quand et pourquoi.  Read the text first, then answer. · Lis d'abord le texte, puis réponds.",
+ "couleur": "#0B7A75",
+ "sections": [
+  {
+   "titre": "📖 Who Helps Us?",
+   "consigne": "She is a nurse. She has a white coat.\nHe is a firefighter. He has a big red truck.\nShe is a teacher. She has many books.\nHe is a farmer. He has a tractor.\nThey help us every day.\nThank you, helpers!   ✏️ Read and circle. · Lis et encercle la bonne réponse.",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "Who has a white coat?",
+     "o": [
+      "the nurse",
+      "the farmer",
+      "the firefighter"
+     ],
+     "a": 0,
+     "e": "Answer · Réponse : the nurse. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "What does the firefighter have?",
+     "o": [
+      "a tractor",
+      "a big red truck",
+      "many books"
+     ],
+     "a": 1,
+     "e": "Answer · Réponse : a big red truck. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "Who has a tractor?",
+     "o": [
+      "the teacher",
+      "the nurse",
+      "the farmer"
+     ],
+     "a": 2,
+     "e": "Answer · Réponse : the farmer. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Match the job and the thing.",
+   "consigne": "Relie le métier et l'objet.",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Match the pairs. · Associe les paires.",
+     "paires": [
+      [
+       "nurse",
+       "white coat"
+      ],
+      [
+       "firefighter",
+       "red truck"
+      ],
+      [
+       "teacher",
+       "books"
+      ],
+      [
+       "farmer",
+       "tractor"
+      ]
+     ],
+     "e": "nurse = white coat · firefighter = red truck · teacher = books · farmer = tractor",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  }
+ ]
+}

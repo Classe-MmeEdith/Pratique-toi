@@ -1,0 +1,104 @@
+{
+ "titre": "Unit 10 · Speaking — Hello Summer! (Niveau facile)",
+ "consigne": "I can present a short project to the class. · Je peux présenter un court projet à la classe.",
+ "couleur": "#6A4C93",
+ "sections": [
+  {
+   "titre": "1. Phrase cards · Cartes de phrases",
+   "consigne": "Read each card aloud. · Lis chaque carte à voix haute :  Where will you go this summer?  |  What is your favourite season?  |  What did you learn this year?  |  Do you like to swim?  |  What will you eat?  |  Who will you visit?  |  What is your favourite English word?  |  Why?",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Match each phrase with its meaning. · Associe chaque expression à son sens.",
+     "paires": [
+      [
+       "Hello everyone! Today, I will talk about…",
+       "Bonjour tout le monde! Aujourd'hui, je vais parler de…"
+      ],
+      [
+       "First, … / Next, … / Finally, …",
+       "D'abord… / Ensuite… / Enfin…"
+      ],
+      [
+       "This summer, I will…",
+       "Cet été, je vais…"
+      ],
+      [
+       "My favourite … is …",
+       "Mon/Ma … préféré(e) est…"
+      ]
+     ],
+     "e": "Hello everyone! Today, I will talk about… = Bonjour tout le monde! Aujourd'hui, je vais parler de… · First, … / Next, … / Finally, … = D'abord… / Ensuite… / Enfin… · This summer, I will… = Cet été, je vais… · My favourite … is … = Mon/Ma … préféré(e) est…",
+     "notion": "Expressions utiles"
+    },
+    {
+     "t": "libre",
+     "q": "Choose 2 phrase cards. Say them to a partner, then write your answer to each one. · Choisis 2 cartes. Dis-les à un partenaire, puis écris ta réponse à chacune.",
+     "modele": "Presenter: Hello everyone! Today, I will talk about my summer plans. / Presenter: First, I will go to the lake with my family. Next, I will play soccer. Finally, I will visit my grandma.",
+     "notion": "Cartes de phrases"
+    }
+   ]
+  },
+  {
+   "titre": "2. Say it with me! (chant) · Récite avec moi! (comptine)",
+   "consigne": "Summer, summer, sun and sea,  /  Swim and play, come with me!  /  Cars and stars and turtles too,  /  Have a great summer, me and you!   — Read the chant 3 times, then complete it. · Lis la comptine 3 fois, puis complète-la.",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Complete the chant. · Complète la comptine.",
+     "texte": "Summer, summer, sun and [[sea]],\nSwim and play, come [[with]] me!\nCars and stars and turtles [[too]],\nHave a great summer, me and [[you]]!",
+     "e": "Summer, summer, sun and sea, / Swim and play, come with me! / Cars and stars and turtles too, / Have a great summer, me and you!",
+     "notion": "Comptine"
+    }
+   ]
+  },
+  {
+   "titre": "3. My speaking task · Ma tâche orale",
+   "consigne": "Present your postcard and drawing (4 sentences). Say “Thank you for listening!”",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Write the 3 sentences you will say. · Écris les 3 phrases que tu vas dire.",
+     "modele": "Hello everyone! Today, I will talk about my summer plans. First, I will go to the lake with my family. Next, I will play soccer. Finally, I will visit my grandma. Do you have any questions?",
+     "notion": "Préparer ma tâche orale"
+    }
+   ]
+  },
+  {
+   "titre": "4. Partner checklist · Liste de vérification avec un partenaire",
+   "consigne": "Practise 3 times with a partner. Your partner checks: · Pratique 3 fois avec un partenaire. Ton partenaire vérifie :  I introduce and conclude my presentation. (J'ai une introduction et une conclusion.)  |  I use order words. (J'utilise les mots de séquence.)  |  I answer questions. (Je réponds aux questions.)  |  I speak loud, clear and with expression. (Je parle fort, clairement et avec expression.)",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Match each success criterion with its meaning. · Associe chaque critère à son sens.",
+     "paires": [
+      [
+       "I introduce and conclude my presentation.",
+       "J'ai une introduction et une conclusion."
+      ],
+      [
+       "I use order words.",
+       "J'utilise les mots de séquence."
+      ],
+      [
+       "I answer questions.",
+       "Je réponds aux questions."
+      ],
+      [
+       "I speak loud, clear and with expression.",
+       "Je parle fort, clairement et avec expression."
+      ]
+     ],
+     "e": "I introduce and conclude my presentation. = J'ai une introduction et une conclusion. · I use order words. = J'utilise les mots de séquence. · I answer questions. = Je réponds aux questions. · I speak loud, clear and with expression. = Je parle fort, clairement et avec expression.",
+     "notion": "Critères de réussite"
+    },
+    {
+     "t": "libre",
+     "q": "After practising: write one thing you did well and one thing to improve. · Après la pratique : écris une chose réussie et une chose à améliorer.",
+     "modele": "I did well: I spoke clearly. I can improve: I need to look at my partner.",
+     "notion": "Autoévaluation"
+    }
+   ]
+  }
+ ]
+}

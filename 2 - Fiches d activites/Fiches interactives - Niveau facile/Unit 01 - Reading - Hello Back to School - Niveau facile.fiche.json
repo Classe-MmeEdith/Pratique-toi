@@ -1,0 +1,194 @@
+{
+ "titre": "Unit 1 · Reading — Sam and the Cat (Niveau facile)",
+ "consigne": "I can read short sentences and answer questions about a text. · Je peux lire de courtes phrases et répondre à des questions sur un texte.  Read the text first, then answer. · Lis d'abord le texte, puis réponds.",
+ "couleur": "#0B7A75",
+ "sections": [
+  {
+   "titre": "📖 Sam and the Cat",
+   "consigne": "This is Sam.\nSam has a big red bag.\nIn the bag, there is a hat, a mug and a gift.\nA cat runs to Sam.\nThe cat sits on the bag!\n“Hello, cat!” says Sam.\nThe cat is happy.   ✏️ Read and circle. · Lis et encercle la bonne réponse.",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "Who has a bag?",
+     "o": [
+      "Sam",
+      "the cat",
+      "the teacher"
+     ],
+     "a": 0,
+     "e": "Answer · Réponse : Sam. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "What colour is the bag?",
+     "o": [
+      "blue",
+      "red",
+      "green"
+     ],
+     "a": 1,
+     "e": "Answer · Réponse : red. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "What is in the bag?",
+     "o": [
+      "a hat, a mug and a gift",
+      "a pig and a pin",
+      "a drum and a bus"
+     ],
+     "a": 0,
+     "e": "Answer · Réponse : a hat, a mug and a gift. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "Where does the cat sit?",
+     "o": [
+      "on the bus",
+      "on the mat",
+      "on the bag"
+     ],
+     "a": 2,
+     "e": "Answer · Réponse : on the bag. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "True or false?",
+   "consigne": "Vrai ou faux?",
+   "questions": [
+    {
+     "t": "vf",
+     "q": "The cat is sad.",
+     "a": false,
+     "e": "False · Faux. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "vf",
+     "q": "Sam has a big bag.",
+     "a": true,
+     "e": "True · Vrai. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Sort the words by sound.",
+   "consigne": "Classe les mots selon leur son.",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Which sound? Sort the words. · Quel son? Classe les mots.",
+     "paires": [
+      [
+       "cat",
+       "short a"
+      ],
+      [
+       "bus",
+       "short u"
+      ],
+      [
+       "pig",
+       "short i"
+      ],
+      [
+       "hat",
+       "short a"
+      ],
+      [
+       "sun",
+       "short u"
+      ],
+      [
+       "milk",
+       "short i"
+      ],
+      [
+       "bag",
+       "short a"
+      ],
+      [
+       "drum",
+       "short u"
+      ],
+      [
+       "gift",
+       "short i"
+      ]
+     ],
+     "e": "short a: cat, hat, bag | short u: bus, sun, drum | short i: pig, milk, gift",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Phonics",
+   "consigne": "Read the words aloud, then click. · Lis les mots à voix haute, puis clique.",
+   "questions": [
+    {
+     "t": "clic",
+     "q": "Click on the words with the “short a” sound. · Clique sur les mots avec le son « short a ».",
+     "w": [
+      "bag",
+      "run",
+      "tap",
+      "cat",
+      "mug",
+      "tub"
+     ],
+     "ok": [
+      0,
+      2,
+      3
+     ],
+     "e": "“short a”: bag, tap, cat",
+     "notion": "Phonics 1 – short a"
+    },
+    {
+     "t": "clic",
+     "q": "Click on the words with the “short u” sound. · Clique sur les mots avec le son « short u ».",
+     "w": [
+      "bat",
+      "bag",
+      "mug",
+      "tub",
+      "cat",
+      "bus"
+     ],
+     "ok": [
+      2,
+      3,
+      5
+     ],
+     "e": "“short u”: mug, bus, tub",
+     "notion": "Phonics 2 – short u"
+    },
+    {
+     "t": "clic",
+     "q": "Click on the words with the “short i” sound. · Clique sur les mots avec le son « short i ».",
+     "w": [
+      "pig",
+      "pin",
+      "bat",
+      "cat",
+      "bag",
+      "bib"
+     ],
+     "ok": [
+      0,
+      1,
+      5
+     ],
+     "e": "“short i”: pig, bib, pin",
+     "notion": "Phonics 3 – short i"
+    }
+   ]
+  }
+ ]
+}

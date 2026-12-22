@@ -1,0 +1,180 @@
+{
+ "titre": "Unit 8 · Reading — The Goose and the Moose (Niveau facile)",
+ "consigne": "I can find the main idea of a text. · Je peux trouver l'idée principale d'un texte.  Read the text first, then answer. · Lis d'abord le texte, puis réponds.",
+ "couleur": "#0B7A75",
+ "sections": [
+  {
+   "titre": "📖 The Goose and the Moose",
+   "consigne": "It is spring.\nA goose sits in the garden.\nA moose eats a leaf.\n“Let's play a game!” says the goose.\nThey play under the moon.\nThe goose is small. The moose is big.\nBut they are good friends!   ✏️ Read and circle. · Lis et encercle la bonne réponse.",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "Where is the goose?",
+     "o": [
+      "in the garden",
+      "in the sea",
+      "on the moon"
+     ],
+     "a": 0,
+     "e": "Answer · Réponse : in the garden. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "What does the moose eat?",
+     "o": [
+      "a leaf",
+      "a spoon",
+      "gum"
+     ],
+     "a": 0,
+     "e": "Answer · Réponse : a leaf. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "The goose is…",
+     "o": [
+      "big",
+      "small",
+      "sad"
+     ],
+     "a": 1,
+     "e": "Answer · Réponse : small. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "What is the main idea?",
+   "consigne": "Quelle est l'idée principale?",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "The text is mostly about…",
+     "o": [
+      "a big moose",
+      "a goose and a moose who are friends",
+      "the moon"
+     ],
+     "a": 1,
+     "e": "Answer · Réponse : a goose and a moose who are friends. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Sort the words by sound.",
+   "consigne": "Classe les mots selon leur son.",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Which sound? Sort the words. · Quel son? Classe les mots.",
+     "paires": [
+      [
+       "leaf",
+       "ea"
+      ],
+      [
+       "goat",
+       "g"
+      ],
+      [
+       "moon",
+       "oo"
+      ],
+      [
+       "sea",
+       "ea"
+      ],
+      [
+       "garden",
+       "g"
+      ],
+      [
+       "goose",
+       "oo"
+      ],
+      [
+       "peas",
+       "ea"
+      ],
+      [
+       "game",
+       "g"
+      ],
+      [
+       "spoon",
+       "oo"
+      ]
+     ],
+     "e": "ea: leaf, sea, peas | g: goat, garden, game | oo: moon, goose, spoon",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Phonics",
+   "consigne": "Read the words aloud, then click. · Lis les mots à voix haute, puis clique.",
+   "questions": [
+    {
+     "t": "clic",
+     "q": "Click on the words with the “ea” sound. · Clique sur les mots avec le son « ea ».",
+     "w": [
+      "gorilla",
+      "sea",
+      "garden",
+      "beard",
+      "gold",
+      "seats"
+     ],
+     "ok": [
+      1,
+      3,
+      5
+     ],
+     "e": "“ea”: beard, seats, sea",
+     "notion": "Phonics 16 – ea"
+    },
+    {
+     "t": "clic",
+     "q": "Click on the words with the “hard g” sound. · Clique sur les mots avec le son « hard g ».",
+     "w": [
+      "goat",
+      "gorilla",
+      "beard",
+      "garden",
+      "sea",
+      "leaf"
+     ],
+     "ok": [
+      0,
+      1,
+      3
+     ],
+     "e": "“hard g”: gorilla, goat, garden",
+     "notion": "Phonics 17 – hard g"
+    },
+    {
+     "t": "clic",
+     "q": "Click on the words with the “oo” sound. · Clique sur les mots avec le son « oo ».",
+     "w": [
+      "beard",
+      "sea",
+      "moose",
+      "leaf",
+      "goose",
+      "moon"
+     ],
+     "ok": [
+      2,
+      4,
+      5
+     ],
+     "e": "“oo”: goose, moose, moon",
+     "notion": "Phonics 18 – oo"
+    }
+   ]
+  }
+ ]
+}

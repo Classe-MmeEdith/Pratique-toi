@@ -1,0 +1,194 @@
+{
+ "titre": "Unit 3 · Reading — At the Farm (Niveau facile)",
+ "consigne": "I can find facts in an information text. · Je peux trouver des faits dans un texte informatif.  Read the text first, then answer. · Lis d'abord le texte, puis réponds.",
+ "couleur": "#0B7A75",
+ "sections": [
+  {
+   "titre": "📖 At the Farm",
+   "consigne": "Look at the farm!\nA big mule eats a prune.\nA dog has a bone.\nFive pigs play in the mud.\nA cat sits on a slide.\nA rose is on the dog's nose!\nThe farm is fun.   ✏️ Read and circle. · Lis et encercle la bonne réponse.",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "What does the mule eat?",
+     "o": [
+      "a bone",
+      "a prune",
+      "a rose"
+     ],
+     "a": 1,
+     "e": "Answer · Réponse : a prune. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "How many pigs are in the mud?",
+     "o": [
+      "two",
+      "five",
+      "ten"
+     ],
+     "a": 1,
+     "e": "Answer · Réponse : five. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "Where is the cat?",
+     "o": [
+      "on a slide",
+      "on a kite",
+      "on a tire"
+     ],
+     "a": 0,
+     "e": "Answer · Réponse : on a slide. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "What is on the dog's nose?",
+     "o": [
+      "a rose",
+      "a bone",
+      "a cube"
+     ],
+     "a": 0,
+     "e": "Answer · Réponse : a rose. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "True or false?",
+   "consigne": "Vrai ou faux?",
+   "questions": [
+    {
+     "t": "vf",
+     "q": "The dog has a bone.",
+     "a": true,
+     "e": "True · Vrai. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "vf",
+     "q": "The farm is boring.",
+     "a": false,
+     "e": "False · Faux. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Sort the words by sound.",
+   "consigne": "Classe les mots selon leur son.",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Which sound? Sort the words. · Quel son? Classe les mots.",
+     "paires": [
+      [
+       "mule",
+       "long u"
+      ],
+      [
+       "kite",
+       "long i"
+      ],
+      [
+       "rose",
+       "long o"
+      ],
+      [
+       "cube",
+       "long u"
+      ],
+      [
+       "five",
+       "long i"
+      ],
+      [
+       "bone",
+       "long o"
+      ],
+      [
+       "ruler",
+       "long u"
+      ],
+      [
+       "slide",
+       "long i"
+      ],
+      [
+       "nose",
+       "long o"
+      ]
+     ],
+     "e": "long u: mule, cube, ruler | long i: kite, five, slide | long o: rose, bone, nose",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Phonics",
+   "consigne": "Read the words aloud, then click. · Lis les mots à voix haute, puis clique.",
+   "questions": [
+    {
+     "t": "clic",
+     "q": "Click on the words with the “long u” sound. · Clique sur les mots avec le son « long u ».",
+     "w": [
+      "fuse",
+      "tie",
+      "mule",
+      "cube",
+      "pipe",
+      "fire"
+     ],
+     "ok": [
+      0,
+      2,
+      3
+     ],
+     "e": "“long u”: cube, fuse, mule",
+     "notion": "Phonics 7 – long u"
+    },
+    {
+     "t": "clic",
+     "q": "Click on the words with the “long i” sound. · Clique sur les mots avec le son « long i ».",
+     "w": [
+      "five",
+      "tie",
+      "mule",
+      "cube",
+      "pipe",
+      "tunic"
+     ],
+     "ok": [
+      0,
+      1,
+      4
+     ],
+     "e": "“long i”: tie, five, pipe",
+     "notion": "Phonics 8 – long i"
+    },
+    {
+     "t": "clic",
+     "q": "Click on the words with the “long o” sound. · Clique sur les mots avec le son « long o ».",
+     "w": [
+      "rose",
+      "mule",
+      "nose",
+      "smoke",
+      "cube",
+      "tunic"
+     ],
+     "ok": [
+      0,
+      2,
+      3
+     ],
+     "e": "“long o”: rose, nose, smoke",
+     "notion": "Phonics 9 – long o"
+    }
+   ]
+  }
+ ]
+}

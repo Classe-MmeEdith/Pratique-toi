@@ -1,0 +1,104 @@
+{
+ "titre": "Unit 3 · Speaking — Animals (Niveau facile)",
+ "consigne": "I can ask and answer questions about animals. · Je peux poser des questions et y répondre au sujet des animaux.",
+ "couleur": "#6A4C93",
+ "sections": [
+  {
+   "titre": "1. Phrase cards · Cartes de phrases",
+   "consigne": "Read each card aloud. · Lis chaque carte à voix haute :  Can it fly?  |  Can it swim?  |  Is it big?  |  Is it small?  |  Does it have four legs?  |  Does it have a tail?  |  Is it brown?  |  Can it jump?",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Match each phrase with its meaning. · Associe chaque expression à son sens.",
+     "paires": [
+      [
+       "What is your favourite animal?",
+       "Quel est ton animal préféré?"
+      ],
+      [
+       "My favourite animal is the …",
+       "Mon animal préféré est …"
+      ],
+      [
+       "Can it fly?",
+       "Est-ce qu'il peut voler?"
+      ],
+      [
+       "Yes, it can. / No, it can't.",
+       "Oui. / Non."
+      ]
+     ],
+     "e": "What is your favourite animal? = Quel est ton animal préféré? · My favourite animal is the … = Mon animal préféré est … · Can it fly? = Est-ce qu'il peut voler? · Yes, it can. / No, it can't. = Oui. / Non.",
+     "notion": "Expressions utiles"
+    },
+    {
+     "t": "libre",
+     "q": "Choose 2 phrase cards. Say them to a partner, then write your answer to each one. · Choisis 2 cartes. Dis-les à un partenaire, puis écris ta réponse à chacune.",
+     "modele": "A: I'm thinking of an animal. / B: Is it big?",
+     "notion": "Cartes de phrases"
+    }
+   ]
+  },
+  {
+   "titre": "2. Say it with me! (chant) · Récite avec moi! (comptine)",
+   "consigne": "Owl, owl, up in the tree,  /  What do you see? What do you see?  /  I see a mouse, I see a mule,  /  I see five kids going to school!   — Read the chant 3 times, then complete it. · Lis la comptine 3 fois, puis complète-la.",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Complete the chant. · Complète la comptine.",
+     "texte": "Owl, owl, up in the [[tree]],\nWhat do you see? What do you [[see]]?\nI see a mouse, I see a [[mule]],\nI see five kids going to [[school]]!",
+     "e": "Owl, owl, up in the tree, / What do you see? What do you see? / I see a mouse, I see a mule, / I see five kids going to school!",
+     "notion": "Comptine"
+    }
+   ]
+  },
+  {
+   "titre": "3. My speaking task · Ma tâche orale",
+   "consigne": "Play “Guess my animal”. Answer 3 questions with Yes, it can / No, it isn't.",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Write the 3 sentences you will say. · Écris les 3 phrases que tu vas dire.",
+     "modele": "I'm thinking of an animal. Is it big? No, it isn't.",
+     "notion": "Préparer ma tâche orale"
+    }
+   ]
+  },
+  {
+   "titre": "4. Partner checklist · Liste de vérification avec un partenaire",
+   "consigne": "Practise 3 times with a partner. Your partner checks: · Pratique 3 fois avec un partenaire. Ton partenaire vérifie :  I ask questions with a rising voice ↗. (Je monte la voix pour une question ↗.)  |  I answer with a short answer (Yes, it can). (Je réponds avec une réponse courte.)  |  I speak clearly. (Je parle clairement.)  |  I listen to my classmates. (J'écoute mes camarades.)",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Match each success criterion with its meaning. · Associe chaque critère à son sens.",
+     "paires": [
+      [
+       "I ask questions with a rising voice ↗.",
+       "Je monte la voix pour une question ↗."
+      ],
+      [
+       "I answer with a short answer (Yes, it can).",
+       "Je réponds avec une réponse courte."
+      ],
+      [
+       "I speak clearly.",
+       "Je parle clairement."
+      ],
+      [
+       "I listen to my classmates.",
+       "J'écoute mes camarades."
+      ]
+     ],
+     "e": "I ask questions with a rising voice ↗. = Je monte la voix pour une question ↗. · I answer with a short answer (Yes, it can). = Je réponds avec une réponse courte. · I speak clearly. = Je parle clairement. · I listen to my classmates. = J'écoute mes camarades.",
+     "notion": "Critères de réussite"
+    },
+    {
+     "t": "libre",
+     "q": "After practising: write one thing you did well and one thing to improve. · Après la pratique : écris une chose réussie et une chose à améliorer.",
+     "modele": "I did well: I spoke clearly. I can improve: I need to look at my partner.",
+     "notion": "Autoévaluation"
+    }
+   ]
+  }
+ ]
+}

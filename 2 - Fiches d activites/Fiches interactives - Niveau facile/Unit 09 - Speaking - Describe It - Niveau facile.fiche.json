@@ -1,0 +1,104 @@
+{
+ "titre": "Unit 9 · Speaking — Describe It! (Niveau facile)",
+ "consigne": "I can describe a picture so my partner can draw it. · Je peux décrire une image pour que mon partenaire puisse la dessiner.",
+ "couleur": "#6A4C93",
+ "sections": [
+  {
+   "titre": "1. Phrase cards · Cartes de phrases",
+   "consigne": "Read each card aloud. · Lis chaque carte à voix haute :  Draw a big red house.  |  On the left, draw a tree.  |  Draw three small cats.  |  At the top, draw the sun.  |  Under the table, draw a ball.  |  Next to the boy, draw a dog.  |  Draw a tall man with a hat.  |  In the middle, draw a car.",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Match each phrase with its meaning. · Associe chaque expression à son sens.",
+     "paires": [
+      [
+       "Draw a big red house.",
+       "Dessine une grande maison rouge."
+      ],
+      [
+       "It has four blue windows.",
+       "Elle a quatre fenêtres bleues."
+      ],
+      [
+       "On the left / On the right",
+       "À gauche / À droite"
+      ],
+      [
+       "In the middle / At the top / At the bottom",
+       "Au milieu / En haut / En bas"
+      ]
+     ],
+     "e": "Draw a big red house. = Dessine une grande maison rouge. · It has four blue windows. = Elle a quatre fenêtres bleues. · On the left / On the right = À gauche / À droite · In the middle / At the top / At the bottom = Au milieu / En haut / En bas",
+     "notion": "Expressions utiles"
+    },
+    {
+     "t": "libre",
+     "q": "Choose 2 phrase cards. Say them to a partner, then write your answer to each one. · Choisis 2 cartes. Dis-les à un partenaire, puis écris ta réponse à chacune.",
+     "modele": "A: Draw a big tree in the middle. / B: OK. What colour is it?",
+     "notion": "Cartes de phrases"
+    }
+   ]
+  },
+  {
+   "titre": "2. Say it with me! (chant) · Récite avec moi! (comptine)",
+   "consigne": "Three little chicks, yellow and small,  /  Sitting on the porch, by the wall.  /  Along came a baby, chubby and sweet,  /  Tickled the chicks on their tiny feet!   — Read the chant 3 times, then complete it. · Lis la comptine 3 fois, puis complète-la.",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Complete the chant. · Complète la comptine.",
+     "texte": "Three little chicks, yellow and [[small]],\nSitting on the porch, by the [[wall]].\nAlong came a baby, chubby and [[sweet]],\nTickled the chicks on their tiny [[feet]]!",
+     "e": "Three little chicks, yellow and small, / Sitting on the porch, by the wall. / Along came a baby, chubby and sweet, / Tickled the chicks on their tiny feet!",
+     "notion": "Comptine"
+    }
+   ]
+  },
+  {
+   "titre": "3. My speaking task · Ma tâche orale",
+   "consigne": "Describe your monster to a partner (4 sentences). Your partner draws it!",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Write the 3 sentences you will say. · Écris les 3 phrases que tu vas dire.",
+     "modele": "Draw a big tree in the middle. OK. What colour is it? It is green. Draw three red apples on the tree.",
+     "notion": "Préparer ma tâche orale"
+    }
+   ]
+  },
+  {
+   "titre": "4. Partner checklist · Liste de vérification avec un partenaire",
+   "consigne": "Practise 3 times with a partner. Your partner checks: · Pratique 3 fois avec un partenaire. Ton partenaire vérifie :  I use adjectives. (J'utilise des adjectifs.)  |  I use place words (next to, under…). (J'utilise des mots de position.)  |  I check that my partner understands. (Je vérifie que mon partenaire comprend.)  |  I speak clearly. (Je parle clairement.)",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Match each success criterion with its meaning. · Associe chaque critère à son sens.",
+     "paires": [
+      [
+       "I use adjectives.",
+       "J'utilise des adjectifs."
+      ],
+      [
+       "I use place words (next to, under…).",
+       "J'utilise des mots de position."
+      ],
+      [
+       "I check that my partner understands.",
+       "Je vérifie que mon partenaire comprend."
+      ],
+      [
+       "I speak clearly.",
+       "Je parle clairement."
+      ]
+     ],
+     "e": "I use adjectives. = J'utilise des adjectifs. · I use place words (next to, under…). = J'utilise des mots de position. · I check that my partner understands. = Je vérifie que mon partenaire comprend. · I speak clearly. = Je parle clairement.",
+     "notion": "Critères de réussite"
+    },
+    {
+     "t": "libre",
+     "q": "After practising: write one thing you did well and one thing to improve. · Après la pratique : écris une chose réussie et une chose à améliorer.",
+     "modele": "I did well: I spoke clearly. I can improve: I need to look at my partner.",
+     "notion": "Autoévaluation"
+    }
+   ]
+  }
+ ]
+}
