@@ -1,0 +1,101 @@
+{
+ "titre": "Unit 5 · Writing — Sentences 1-2 · Punctuation 1-2 · Verbs 1-2 (Niveau normal)",
+ "consigne": "I can write telling sentences and asking sentences with the right punctuation. · Je peux écrire des phrases déclaratives et interrogatives avec la bonne ponctuation.",
+ "couleur": "#D1553A",
+ "sections": [
+  {
+   "titre": "Add punctuation and name the type.",
+   "consigne": "💡 Sentences 1-2 · Punctuation 1-2 · Verbs 1-2\n• A declarative sentence tells something. It ends with a period ( . ). — e.g. My friend likes apples.\n• An interrogative sentence asks something. It ends with a question mark ( ? ). — e.g. Do you like apples?\n• An exclamation shows a strong feeling ( ! ). — e.g. Wow, this cake is yummy!\n• Negative form: do not / does not / cannot. — e.g. I do not like peas. She cannot cook.\n• Use commas ( , ) in a list. — e.g. I like apples, grapes and bananas.\n• A verb shows an action. He / She + verb + s. — e.g. I eat. → She eats.\n\n— Ajoute la ponctuation et nomme le type (D = déclarative, I = interrogative).",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Did you win a prize",
+     "modele": "? — interrogative",
+     "notion": "Sentences 1-2 · Punctuation 1-2 · Verbs 1-2"
+    },
+    {
+     "t": "libre",
+     "q": "Dad baked muffins for breakfast",
+     "modele": ". — declarative",
+     "notion": "Sentences 1-2 · Punctuation 1-2 · Verbs 1-2"
+    },
+    {
+     "t": "libre",
+     "q": "Is the beaver a symbol of Canada",
+     "modele": "? — interrogative",
+     "notion": "Sentences 1-2 · Punctuation 1-2 · Verbs 1-2"
+    }
+   ]
+  },
+  {
+   "titre": "Write the sentence in the negative form.",
+   "consigne": "Écris la phrase à la forme négative.",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "I have dirty hands.",
+     "modele": "I do not have dirty hands.",
+     "notion": "Sentences 1-2 · Punctuation 1-2 · Verbs 1-2"
+    },
+    {
+     "t": "libre",
+     "q": "She can ride a bike.",
+     "modele": "She cannot ride a bike.",
+     "notion": "Sentences 1-2 · Punctuation 1-2 · Verbs 1-2"
+    }
+   ]
+  },
+  {
+   "titre": "He / She + verb + s",
+   "consigne": "Ajoute le s au verbe.",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.",
+     "texte": "She (eat) [[eats]] an apple.",
+     "e": "Answer · Réponse : eats",
+     "notion": "Sentences 1-2 · Punctuation 1-2 · Verbs 1-2"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.",
+     "texte": "He (play) [[plays]] soccer.",
+     "e": "Answer · Réponse : plays",
+     "notion": "Sentences 1-2 · Punctuation 1-2 · Verbs 1-2"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.",
+     "texte": "Mom (cook) [[cooks]] rice.",
+     "e": "Answer · Réponse : cooks",
+     "notion": "Sentences 1-2 · Punctuation 1-2 · Verbs 1-2"
+    }
+   ]
+  },
+  {
+   "titre": "My menu",
+   "consigne": "Mon menu",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Write about your favourite meal (6 sentences). Include: a list with commas, a question, a negative sentence and an exclamation. · Écris sur ton repas préféré (6 phrases) : une liste avec virgules, une question, une phrase négative et une exclamation.",
+     "modele": "Use the model text from the lesson. · Utilise le texte modèle de la leçon.  Checklist: List with commas, 1 question ?, 1 negative sentence, 1 exclamation !, Verbs with s (he/she)",
+     "notion": "Sentences 1-2 · Punctuation 1-2 · Verbs 1-2"
+    }
+   ]
+  },
+  {
+   "titre": "Model text · Texte modèle",
+   "consigne": "My Lunch\nI eat a sandwich, an apple and a yogurt. I do not like peas! Do you like peas? My friend Ali eats rice. Wow, his lunch smells good!",
+   "questions": [
+    {
+     "t": "vf",
+     "q": "The model text starts with a capital letter and ends with punctuation. · Le texte modèle commence par une majuscule et finit par un signe de ponctuation.",
+     "a": true,
+     "e": "Yes! Every sentence starts with a capital and ends with . ? or ! · Oui!",
+     "notion": "Majuscule et ponctuation"
+    }
+   ]
+  }
+ ]
+}

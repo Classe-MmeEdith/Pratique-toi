@@ -1,0 +1,166 @@
+{
+ "titre": "Unit 2 · Reading — The Fox and the Cake (Niveau normal)",
+ "consigne": "I can find information about characters in a text. · Je peux trouver de l'information sur les personnages d'un texte.  Read the text first, then answer. · Lis d'abord le texte, puis réponds.",
+ "couleur": "#0B7A75",
+ "sections": [
+  {
+   "titre": "📖 The Fox and the Cake",
+   "consigne": "On Sunday, Ben and his family go to the lake. Dad has a big basket. Mom has a plate of grapes. Ben's sister, Emma, has a chocolate cake.\n\nThey put the food on a picnic table. Then they go to look at a frog in the water. “Look! A nest in the tree!” says Emma.\n\nWhen they come back, the cake is not on the table! Ben sees a red tail behind a log. It is a fox! The fox has chocolate on its nose.\n\nEverybody laughs. “Next time,” says Dad, “we will put the cake in a box!”   ✏️ Read and circle. · Lis et encercle la bonne réponse.",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "Where does the family go on Sunday?",
+     "o": [
+      "to the lake",
+      "to the zoo",
+      "to school"
+     ],
+     "a": 0,
+     "e": "Answer · Réponse : to the lake. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "Who has the cake?",
+     "o": [
+      "Dad",
+      "Mom",
+      "Emma"
+     ],
+     "a": 2,
+     "e": "Answer · Réponse : Emma. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "What does Ben see behind the log?",
+     "o": [
+      "a red tail",
+      "a frog",
+      "a nest"
+     ],
+     "a": 0,
+     "e": "Answer · Réponse : a red tail. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "True or false?",
+   "consigne": "Vrai ou faux?",
+   "questions": [
+    {
+     "t": "vf",
+     "q": "Mom has a plate of grapes.",
+     "a": true,
+     "e": "True · Vrai. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "vf",
+     "q": "The fox eats the grapes.",
+     "a": false,
+     "e": "False · Faux. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "vf",
+     "q": "The family is angry at the end.",
+     "a": false,
+     "e": "False · Faux. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Answer with a sentence.",
+   "consigne": "Réponds par une phrase.",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "How do we know the fox ate the cake? (Give a clue from the text.)",
+     "modele": "The fox has chocolate on its nose.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "libre",
+     "q": "What will the family do next time?",
+     "modele": "They will put the cake in a box.",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Phonics",
+   "consigne": "Read the words aloud, then click. · Lis les mots à voix haute, puis clique.",
+   "questions": [
+    {
+     "t": "clic",
+     "q": "Click on the words with the “short o” sound. · Clique sur les mots avec le son « short o ».",
+     "w": [
+      "dog",
+      "nest",
+      "mop",
+      "belt",
+      "ten",
+      "leg",
+      "log",
+      "cob"
+     ],
+     "ok": [
+      0,
+      2,
+      6,
+      7
+     ],
+     "e": "“short o”: mop, cob, log, dog",
+     "notion": "Phonics 4 – short o"
+    },
+    {
+     "t": "clic",
+     "q": "Click on the words with the “short e” sound. · Clique sur les mots avec le son « short e ».",
+     "w": [
+      "ten",
+      "frog",
+      "net",
+      "mop",
+      "log",
+      "leg",
+      "pen",
+      "fox"
+     ],
+     "ok": [
+      0,
+      2,
+      5,
+      6
+     ],
+     "e": "“short e”: leg, net, ten, pen",
+     "notion": "Phonics 5 – short e"
+    },
+    {
+     "t": "clic",
+     "q": "Click on the words with the “long a” sound. · Clique sur les mots avec le son « long a ».",
+     "w": [
+      "snake",
+      "fox",
+      "mop",
+      "frog",
+      "cake",
+      "lake",
+      "rake",
+      "log"
+     ],
+     "ok": [
+      0,
+      4,
+      5,
+      6
+     ],
+     "e": "“long a”: rake, snake, cake, lake",
+     "notion": "Phonics 6 – long a"
+    }
+   ]
+  }
+ ]
+}

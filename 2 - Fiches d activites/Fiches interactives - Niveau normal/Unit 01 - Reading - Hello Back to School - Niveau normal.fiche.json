@@ -1,0 +1,166 @@
+{
+ "titre": "Unit 1 · Reading — The First Day of School (Niveau normal)",
+ "consigne": "I can read short sentences and answer questions about a text. · Je peux lire de courtes phrases et répondre à des questions sur un texte.  Read the text first, then answer. · Lis d'abord le texte, puis réponds.",
+ "couleur": "#0B7A75",
+ "sections": [
+  {
+   "titre": "📖 The First Day of School",
+   "consigne": "It is the first day of school. The sun is hot. Mia gets on the yellow bus with her little brother, Tim. Tim has a new bag and a big drum!\n\n“Tim, you can't bring a drum to school!” says Mia. Tim is sad. He looks at his drum.\n\nAt school, the teacher smiles. “Hello, Tim! We have music today. You can play your drum!” Tim jumps. He is very happy.\n\nMia laughs. “OK, Tim. You win!”   ✏️ Read and circle. · Lis et encercle la bonne réponse.",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "Who is Tim?",
+     "o": [
+      "Mia's little brother",
+      "Mia's dad",
+      "the teacher"
+     ],
+     "a": 0,
+     "e": "Answer · Réponse : Mia's little brother. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "How do Mia and Tim go to school?",
+     "o": [
+      "by bus",
+      "by bike",
+      "on foot"
+     ],
+     "a": 0,
+     "e": "Answer · Réponse : by bus. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "Why is Tim sad at first?",
+     "o": [
+      "Mia says he can't bring his drum.",
+      "He lost his bag.",
+      "The bus is late."
+     ],
+     "a": 0,
+     "e": "Answer · Réponse : Mia says he can't bring his drum.. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "True or false?",
+   "consigne": "Vrai ou faux?",
+   "questions": [
+    {
+     "t": "vf",
+     "q": "The bus is yellow.",
+     "a": true,
+     "e": "True · Vrai. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "vf",
+     "q": "The teacher is angry.",
+     "a": false,
+     "e": "False · Faux. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "vf",
+     "q": "Tim can play his drum at school.",
+     "a": true,
+     "e": "True · Vrai. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Answer with a sentence.",
+   "consigne": "Réponds par une phrase.",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Why can Tim play his drum at school?",
+     "modele": "Because they have music today.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "libre",
+     "q": "Find 3 words with the short u sound in the text.",
+     "modele": "sun, bus, drum (also: jumps)",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Phonics",
+   "consigne": "Read the words aloud, then click. · Lis les mots à voix haute, puis clique.",
+   "questions": [
+    {
+     "t": "clic",
+     "q": "Click on the words with the “short a” sound. · Clique sur les mots avec le son « short a ».",
+     "w": [
+      "tub",
+      "cat",
+      "mat",
+      "tap",
+      "gum",
+      "mug",
+      "run",
+      "bag"
+     ],
+     "ok": [
+      1,
+      2,
+      3,
+      7
+     ],
+     "e": "“short a”: bag, tap, cat, mat",
+     "notion": "Phonics 1 – short a"
+    },
+    {
+     "t": "clic",
+     "q": "Click on the words with the “short u” sound. · Clique sur les mots avec le son « short u ».",
+     "w": [
+      "sun",
+      "cat",
+      "mug",
+      "tub",
+      "bat",
+      "bus",
+      "mask",
+      "bag"
+     ],
+     "ok": [
+      0,
+      2,
+      3,
+      5
+     ],
+     "e": "“short u”: mug, bus, tub, sun",
+     "notion": "Phonics 2 – short u"
+    },
+    {
+     "t": "clic",
+     "q": "Click on the words with the “short i” sound. · Clique sur les mots avec le son « short i ».",
+     "w": [
+      "tin",
+      "bag",
+      "bib",
+      "cat",
+      "pig",
+      "mask",
+      "pin",
+      "bat"
+     ],
+     "ok": [
+      0,
+      2,
+      4,
+      6
+     ],
+     "e": "“short i”: pig, bib, pin, tin",
+     "notion": "Phonics 3 – short i"
+    }
+   ]
+  }
+ ]
+}

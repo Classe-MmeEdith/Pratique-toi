@@ -1,0 +1,142 @@
+{
+ "titre": "Unit 1 · Writing — My first sentences + a / an (Niveau normal)",
+ "consigne": "I can write sentences about myself with a capital letter and a period. · Je peux écrire des phrases sur moi avec une majuscule et un point.",
+ "couleur": "#D1553A",
+ "sections": [
+  {
+   "titre": "Write a or an.",
+   "consigne": "💡 My first sentences + a / an\n• A sentence starts with a capital letter. — e.g. My name is Léa.\n• A sentence ends with a period ( . ). — e.g. I am 9 years old.\n• Use “a” before a consonant sound. — e.g. a cat, a bag, a drum\n• Use “an” before a vowel sound (a, e, i, o, u). — e.g. an apple, an egg, an elf\n\n— Écris a ou an.",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.  (a / an)",
+     "texte": "[[an]] orange",
+     "e": "Answer · Réponse : an",
+     "notion": "My first sentences + a / an"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.  (a / an)",
+     "texte": "[[a]] flag",
+     "e": "Answer · Réponse : a",
+     "notion": "My first sentences + a / an"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.  (a / an)",
+     "texte": "[[an]] umbrella",
+     "e": "Answer · Réponse : an",
+     "notion": "My first sentences + a / an"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.  (a / an)",
+     "texte": "[[a]] mask",
+     "e": "Answer · Réponse : a",
+     "notion": "My first sentences + a / an"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.  (a / an)",
+     "texte": "[[an]] igloo",
+     "e": "Answer · Réponse : an",
+     "notion": "My first sentences + a / an"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.  (a / an)",
+     "texte": "[[a]] gift",
+     "e": "Answer · Réponse : a",
+     "notion": "My first sentences + a / an"
+    }
+   ]
+  },
+  {
+   "titre": "Put the words in order.",
+   "consigne": "Remets les mots en ordre.",
+   "questions": [
+    {
+     "t": "ordre",
+     "q": "Put the words in order. · Remets les mots en ordre.",
+     "items": [
+      "I",
+      "have",
+      "a",
+      "brown",
+      "dog"
+     ],
+     "e": "I have a brown dog.",
+     "notion": "My first sentences + a / an"
+    },
+    {
+     "t": "ordre",
+     "q": "Put the words in order. · Remets les mots en ordre.",
+     "items": [
+      "I",
+      "take",
+      "the bus",
+      "to school"
+     ],
+     "e": "I take the bus to school.",
+     "notion": "My first sentences + a / an"
+    },
+    {
+     "t": "ordre",
+     "q": "Put the words in order. · Remets les mots en ordre.",
+     "items": [
+      "My",
+      "favourite",
+      "colour",
+      "is",
+      "red"
+     ],
+     "e": "My favourite colour is red.",
+     "notion": "My first sentences + a / an"
+    }
+   ]
+  },
+  {
+   "titre": "Correct the sentences.",
+   "consigne": "Corrige les phrases (majuscule et point).",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "my name is sam",
+     "modele": "My name is Sam.",
+     "notion": "My first sentences + a / an"
+    },
+    {
+     "t": "libre",
+     "q": "i have a pig",
+     "modele": "I have a pig.",
+     "notion": "My first sentences + a / an"
+    }
+   ]
+  },
+  {
+   "titre": "All about me",
+   "consigne": "Tout sur moi",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Write 5 sentences about yourself. Use a or an 2 times and 2 words from Phonics 1-3. · Écris 5 phrases sur toi. Utilise a ou an 2 fois et 2 mots des Phonics 1 à 3.",
+     "modele": "Use the model text from the lesson. · Utilise le texte modèle de la leçon.  Checklist: 5 sentences, Capital letters, Periods, a / an, 2 Phonics words",
+     "notion": "My first sentences + a / an"
+    }
+   ]
+  },
+  {
+   "titre": "Model text · Texte modèle",
+   "consigne": "All About Me\nMy name is Noah. I am 8 years old. I have a cat and a big red bag. I like milk and gum. I am happy at school!",
+   "questions": [
+    {
+     "t": "vf",
+     "q": "The model text starts with a capital letter and ends with punctuation. · Le texte modèle commence par une majuscule et finit par un signe de ponctuation.",
+     "a": true,
+     "e": "Yes! Every sentence starts with a capital and ends with . ? or ! · Oui!",
+     "notion": "Majuscule et ponctuation"
+    }
+   ]
+  }
+ ]
+}

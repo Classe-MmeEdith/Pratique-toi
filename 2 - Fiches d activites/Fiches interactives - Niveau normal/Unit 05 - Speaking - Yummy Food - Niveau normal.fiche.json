@@ -1,0 +1,139 @@
+{
+ "titre": "Unit 5 · Speaking — Yummy Food! (Niveau normal)",
+ "consigne": "I can ask for food politely and use the right intonation. · Je peux demander de la nourriture poliment et utiliser la bonne intonation.",
+ "couleur": "#6A4C93",
+ "sections": [
+  {
+   "titre": "1. Phrase cards · Cartes de phrases",
+   "consigne": "Read each card aloud. · Lis chaque carte à voix haute :  What would you like?  |  Can I have …, please?  |  Do you like cheese?  |  Are you hungry?  |  Here you are!  |  Thank you!  |  Do you want a drink?  |  This cake is yummy!",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Match each phrase with its meaning. · Associe chaque expression à son sens.",
+     "paires": [
+      [
+       "Can I have an apple, please?",
+       "Est-ce que je peux avoir une pomme, s'il te plaît?"
+      ],
+      [
+       "Here you are.",
+       "Voici."
+      ],
+      [
+       "Thank you! / You're welcome.",
+       "Merci! / De rien."
+      ],
+      [
+       "Do you like cheese?",
+       "Aimes-tu le fromage?"
+      ],
+      [
+       "Yes, I do. / No, I don't.",
+       "Oui. / Non."
+      ],
+      [
+       "I'm hungry. / I'm thirsty.",
+       "J'ai faim. / J'ai soif."
+      ]
+     ],
+     "e": "Can I have an apple, please? = Est-ce que je peux avoir une pomme, s'il te plaît? · Here you are. = Voici. · Thank you! / You're welcome. = Merci! / De rien. · Do you like cheese? = Aimes-tu le fromage? · Yes, I do. / No, I don't. = Oui. / Non. · I'm hungry. / I'm thirsty. = J'ai faim. / J'ai soif.",
+     "notion": "Expressions utiles"
+    },
+    {
+     "t": "libre",
+     "q": "Choose 2 phrase cards. Say them to a partner, then write your answer to each one. · Choisis 2 cartes. Dis-les à un partenaire, puis écris ta réponse à chacune.",
+     "modele": "Server: Hello! What would you like? / Client: I would like a sandwich and soup, please.",
+     "notion": "Cartes de phrases"
+    }
+   ]
+  },
+  {
+   "titre": "2. Practise the dialogue · Pratique le dialogue",
+   "consigne": "Server: Hello! What would you like?  /  Client: I would like a sandwich and soup, please.  /  Server: Here you are. Do you want a drink?  /  Client: Yes, I do. Can I have apple juice, please?  /  Server: Here you are!  /  Client: Thank you!  /  Server: You're welcome!   — Read it with a partner, then do the activities. · Lis-le avec un partenaire, puis fais les activités.",
+   "questions": [
+    {
+     "t": "ordre",
+     "q": "Put the dialogue in order. · Remets le dialogue en ordre.",
+     "items": [
+      "Server: Hello! What would you like?",
+      "Client: I would like a sandwich and soup, please.",
+      "Server: Here you are. Do you want a drink?",
+      "Client: Yes, I do. Can I have apple juice, please?",
+      "Server: Here you are!",
+      "Client: Thank you!",
+      "Server: You're welcome!"
+     ],
+     "e": "Server: Hello! What would you like? / Client: I would like a sandwich and soup, please. / Server: Here you are. Do you want a drink? / Client: Yes, I do. Can I have apple juice, please? / Server: Here you are! / Client: Thank you! / Server: You're welcome!",
+     "notion": "Dialogue"
+    },
+    {
+     "t": "trous",
+     "q": "Complete the dialogue. · Complète le dialogue.",
+     "texte": "Server: Hello! What would you [[like]]?\nClient: I would like a sandwich and soup, [[please]].\nServer: Here you are. Do you want a [[drink]]?\nClient: Yes, I do. Can I have apple juice, [[please]]?",
+     "e": "Server: Hello! What would you like? / Client: I would like a sandwich and soup, please. / Server: Here you are. Do you want a drink? / Client: Yes, I do. Can I have apple juice, please?",
+     "notion": "Dialogue"
+    }
+   ]
+  },
+  {
+   "titre": "3. Read aloud (fluency) · Lecture à voix haute",
+   "consigne": "Are you hungry? Come to Kim's Café! We have soup, sandwiches and the best fruit salad in town. Do you like cheese? Try our cheese pizza! Are you thirsty? We have milk, water and orange juice. Wow, the cake with icing is so yummy! See you soon!",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Read the text aloud in 1 minute. Then write 2 new words you learned. · Lis le texte à voix haute en 1 minute. Écris 2 nouveaux mots.",
+     "modele": "Are you hungry? Come to Kim's Café! We have soup, sandwiches and the best fruit salad in town. Do you like cheese? Try o…",
+     "notion": "Lecture à voix haute"
+    }
+   ]
+  },
+  {
+   "titre": "4. My speaking task — plan · Ma tâche orale — plan",
+   "consigne": "Role-play the café (server and client) with 6 lines. Use questions ↗, statements ↘ and an exclamation!",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Write your plan: what will you say? (5 to 6 sentences) · Écris ton plan : que vas-tu dire? (5 à 6 phrases)",
+     "modele": "Hello! What would you like? I would like a sandwich and soup, please. Here you are. Do you want a drink? Yes, I do. Can I have apple juice, please? Here you are! Thank you! You're welcome!",
+     "notion": "Préparer ma tâche orale"
+    }
+   ]
+  },
+  {
+   "titre": "5. Partner checklist · Liste de vérification avec un partenaire",
+   "consigne": "Practise 3 times with a partner. Your partner checks: · Pratique 3 fois avec un partenaire. Ton partenaire vérifie :  My voice goes up ↗ for questions. (Ma voix monte ↗ pour les questions.)  |  I am polite (please, thank you). (Je suis poli(e).)  |  I name the food correctly. (Je nomme bien les aliments.)  |  I speak with expression. (Je parle avec expression.)",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Match each success criterion with its meaning. · Associe chaque critère à son sens.",
+     "paires": [
+      [
+       "My voice goes up ↗ for questions.",
+       "Ma voix monte ↗ pour les questions."
+      ],
+      [
+       "I am polite (please, thank you).",
+       "Je suis poli(e)."
+      ],
+      [
+       "I name the food correctly.",
+       "Je nomme bien les aliments."
+      ],
+      [
+       "I speak with expression.",
+       "Je parle avec expression."
+      ]
+     ],
+     "e": "My voice goes up ↗ for questions. = Ma voix monte ↗ pour les questions. · I am polite (please, thank you). = Je suis poli(e). · I name the food correctly. = Je nomme bien les aliments. · I speak with expression. = Je parle avec expression.",
+     "notion": "Critères de réussite"
+    },
+    {
+     "t": "libre",
+     "q": "After practising: write one thing you did well and one thing to improve. · Après la pratique : écris une chose réussie et une chose à améliorer.",
+     "modele": "I did well: I spoke clearly. I can improve: I need to look at my partner.",
+     "notion": "Autoévaluation"
+    }
+   ]
+  }
+ ]
+}

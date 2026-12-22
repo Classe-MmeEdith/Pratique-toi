@@ -1,0 +1,116 @@
+{
+ "titre": "Unit 7 · Writing — Nouns/Pronouns 1-2 · Verbs 6-8 · Synonyms 1-2 (Niveau normal)",
+ "consigne": "I can use pronouns, question words and the verbs to be and to have. · Je peux utiliser les pronoms, les mots interrogatifs et les verbes to be et to have.",
+ "couleur": "#D1553A",
+ "sections": [
+  {
+   "titre": "To be or to have? (present)",
+   "consigne": "💡 Nouns/Pronouns 1-2 · Verbs 6-8 · Synonyms 1-2\n• A pronoun replaces a noun: I, you, he, she, it, we, they. — e.g. Ann and Jill painted a mural. → They painted a mural.\n• Question words: Who, What, Where, When, Why, Which, How. — e.g. Where is the fire station?\n• To be: I am, you are, he/she/it is, we/they are (was/were, will be). — e.g. She is a nurse. They were tired.\n• To have: I have, he/she/it has, we/they have (had, will have). — e.g. He has a truck. We had fun.\n• Synonyms are words that mean almost the same thing. — e.g. happy = glad   big = huge\n\n— To be ou to have? (présent)",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.  (are / have)",
+     "texte": "You [[are]] going to finish first.",
+     "e": "Answer · Réponse : are",
+     "notion": "Nouns/Pronouns 1-2 · Verbs 6-8 · Synonyms 1-2"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.  (are / have)",
+     "texte": "The butterflies [[have]] two pairs of wings.",
+     "e": "Answer · Réponse : have",
+     "notion": "Nouns/Pronouns 1-2 · Verbs 6-8 · Synonyms 1-2"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.  (am / have)",
+     "texte": "I [[am]] going to the circus.",
+     "e": "Answer · Réponse : am",
+     "notion": "Nouns/Pronouns 1-2 · Verbs 6-8 · Synonyms 1-2"
+    }
+   ]
+  },
+  {
+   "titre": "Write the verb at the tense indicated.",
+   "consigne": "Écris le verbe au temps indiqué.",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.",
+     "texte": "The children (to have – past) [[had]] a nice lunch.",
+     "e": "Answer · Réponse : had",
+     "notion": "Nouns/Pronouns 1-2 · Verbs 6-8 · Synonyms 1-2"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.",
+     "texte": "They (to have – future) [[will have]] to practise more.",
+     "e": "Answer · Réponse : will have",
+     "notion": "Nouns/Pronouns 1-2 · Verbs 6-8 · Synonyms 1-2"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.",
+     "texte": "It (to be – past) [[was]] a wonderful trip.",
+     "e": "Answer · Réponse : was",
+     "notion": "Nouns/Pronouns 1-2 · Verbs 6-8 · Synonyms 1-2"
+    }
+   ]
+  },
+  {
+   "titre": "Find a synonym.",
+   "consigne": "Trouve un synonyme.",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Match the pairs. · Associe les paires.",
+     "paires": [
+      [
+       "afraid",
+       "scared"
+      ],
+      [
+       "happy",
+       "glad"
+      ],
+      [
+       "big",
+       "huge"
+      ],
+      [
+       "talk",
+       "chat"
+      ]
+     ],
+     "e": "afraid = scared · happy = glad · big = huge · talk = chat",
+     "notion": "Nouns/Pronouns 1-2 · Verbs 6-8 · Synonyms 1-2"
+    }
+   ]
+  },
+  {
+   "titre": "Interview questions",
+   "consigne": "Questions d'entrevue",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Choose a job. Write 5 interview questions with 5 different question words. Then write the answers. · Choisis un métier. Écris 5 questions d'entrevue avec 5 mots interrogatifs différents, puis les réponses.",
+     "modele": "Use the model text from the lesson. · Utilise le texte modèle de la leçon.  Checklist: 5 question words, Question marks, Pronouns in the answers, to be / to have",
+     "notion": "Nouns/Pronouns 1-2 · Verbs 6-8 · Synonyms 1-2"
+    }
+   ]
+  },
+  {
+   "titre": "Model text · Texte modèle",
+   "consigne": "When I Grow Up\nWhen I grow up, I will be a vet. I will have a big clinic. Animals are my friends. They will be happy and healthy. My job will be great — no, fantastic!",
+   "questions": [
+    {
+     "t": "vf",
+     "q": "The model text starts with a capital letter and ends with punctuation. · Le texte modèle commence par une majuscule et finit par un signe de ponctuation.",
+     "a": true,
+     "e": "Yes! Every sentence starts with a capital and ends with . ? or ! · Oui!",
+     "notion": "Majuscule et ponctuation"
+    }
+   ]
+  }
+ ]
+}

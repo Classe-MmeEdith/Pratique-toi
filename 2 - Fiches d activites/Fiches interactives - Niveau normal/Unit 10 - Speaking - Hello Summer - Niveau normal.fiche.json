@@ -1,0 +1,137 @@
+{
+ "titre": "Unit 10 · Speaking — Hello Summer! (Niveau normal)",
+ "consigne": "I can present a short project to the class. · Je peux présenter un court projet à la classe.",
+ "couleur": "#6A4C93",
+ "sections": [
+  {
+   "titre": "1. Phrase cards · Cartes de phrases",
+   "consigne": "Read each card aloud. · Lis chaque carte à voix haute :  Where will you go this summer?  |  What is your favourite season?  |  What did you learn this year?  |  Do you like to swim?  |  What will you eat?  |  Who will you visit?  |  What is your favourite English word?  |  Why?",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Match each phrase with its meaning. · Associe chaque expression à son sens.",
+     "paires": [
+      [
+       "Hello everyone! Today, I will talk about…",
+       "Bonjour tout le monde! Aujourd'hui, je vais parler de…"
+      ],
+      [
+       "First, … / Next, … / Finally, …",
+       "D'abord… / Ensuite… / Enfin…"
+      ],
+      [
+       "This summer, I will…",
+       "Cet été, je vais…"
+      ],
+      [
+       "My favourite … is …",
+       "Mon/Ma … préféré(e) est…"
+      ],
+      [
+       "Look at my picture.",
+       "Regardez mon image."
+      ],
+      [
+       "Do you have any questions?",
+       "Avez-vous des questions?"
+      ]
+     ],
+     "e": "Hello everyone! Today, I will talk about… = Bonjour tout le monde! Aujourd'hui, je vais parler de… · First, … / Next, … / Finally, … = D'abord… / Ensuite… / Enfin… · This summer, I will… = Cet été, je vais… · My favourite … is … = Mon/Ma … préféré(e) est… · Look at my picture. = Regardez mon image. · Do you have any questions? = Avez-vous des questions?",
+     "notion": "Expressions utiles"
+    },
+    {
+     "t": "libre",
+     "q": "Choose 2 phrase cards. Say them to a partner, then write your answer to each one. · Choisis 2 cartes. Dis-les à un partenaire, puis écris ta réponse à chacune.",
+     "modele": "Presenter: Hello everyone! Today, I will talk about my summer plans. / Presenter: First, I will go to the lake with my family. Next, I will play soccer. Finally, I will visit my grandma.",
+     "notion": "Cartes de phrases"
+    }
+   ]
+  },
+  {
+   "titre": "2. Practise the dialogue · Pratique le dialogue",
+   "consigne": "Presenter: Hello everyone! Today, I will talk about my summer plans.  /  Presenter: First, I will go to the lake with my family. Next, I will play soccer. Finally, I will visit my grandma.  /  Presenter: Do you have any questions?  /  Classmate: Where is the lake?  /  Presenter: It's in Muskoka. Thank you for listening!   — Read it with a partner, then do the activities. · Lis-le avec un partenaire, puis fais les activités.",
+   "questions": [
+    {
+     "t": "ordre",
+     "q": "Put the dialogue in order. · Remets le dialogue en ordre.",
+     "items": [
+      "Presenter: Hello everyone! Today, I will talk about my summer plans.",
+      "Presenter: First, I will go to the lake with my family. Next, I will play soccer. Finally, I will visit my grandma.",
+      "Presenter: Do you have any questions?",
+      "Classmate: Where is the lake?",
+      "Presenter: It's in Muskoka. Thank you for listening!"
+     ],
+     "e": "Presenter: Hello everyone! Today, I will talk about my summer plans. / Presenter: First, I will go to the lake with my family. Next, I will play soccer. Finally, I will visit my grandma. / Presenter: Do you have any questions? / Classmate: Where is the lake? / Presenter: It's in Muskoka. Thank you for listening!",
+     "notion": "Dialogue"
+    },
+    {
+     "t": "trous",
+     "q": "Complete the dialogue. · Complète le dialogue.",
+     "texte": "Presenter: Hello everyone! Today, I will talk about my summer [[plans]].\nPresenter: First, I will go to the lake with my family. Next, I will play soccer. Finally, I will visit my [[grandma]].\nPresenter: Do you have any [[questions]]?\nClassmate: Where is the [[lake]]?",
+     "e": "Presenter: Hello everyone! Today, I will talk about my summer plans. / Presenter: First, I will go to the lake with my family. Next, I will play soccer. Finally, I will visit my grandma. / Presenter: Do you have any questions? / Classmate: Where is the lake?",
+     "notion": "Dialogue"
+    }
+   ]
+  },
+  {
+   "titre": "3. Read aloud (fluency) · Lecture à voix haute",
+   "consigne": "Summer is my favourite season. The days are long and the nights are warm. I love to swim in the lake, ride my bike and eat ice cream. This year, I will go camping with my family. We will sleep in a tent and look at the stars. I learned a lot of English this year. See you in September!",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Read the text aloud in 1 minute. Then write 2 new words you learned. · Lis le texte à voix haute en 1 minute. Écris 2 nouveaux mots.",
+     "modele": "Summer is my favourite season. The days are long and the nights are warm. I love to swim in the lake, ride my bike and e…",
+     "notion": "Lecture à voix haute"
+    }
+   ]
+  },
+  {
+   "titre": "4. My speaking task — plan · Ma tâche orale — plan",
+   "consigne": "Final presentation (1-2 minutes): my summer plans + what I learned in English this year. Answer 2 questions.",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Write your plan: what will you say? (5 to 6 sentences) · Écris ton plan : que vas-tu dire? (5 à 6 phrases)",
+     "modele": "Hello everyone! Today, I will talk about my summer plans. First, I will go to the lake with my family. Next, I will play soccer. Finally, I will visit my grandma. Do you have any questions? Where is the lake? It's in Muskoka. Thank you for listening!",
+     "notion": "Préparer ma tâche orale"
+    }
+   ]
+  },
+  {
+   "titre": "5. Partner checklist · Liste de vérification avec un partenaire",
+   "consigne": "Practise 3 times with a partner. Your partner checks: · Pratique 3 fois avec un partenaire. Ton partenaire vérifie :  I introduce and conclude my presentation. (J'ai une introduction et une conclusion.)  |  I use order words. (J'utilise les mots de séquence.)  |  I answer questions. (Je réponds aux questions.)  |  I speak loud, clear and with expression. (Je parle fort, clairement et avec expression.)",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Match each success criterion with its meaning. · Associe chaque critère à son sens.",
+     "paires": [
+      [
+       "I introduce and conclude my presentation.",
+       "J'ai une introduction et une conclusion."
+      ],
+      [
+       "I use order words.",
+       "J'utilise les mots de séquence."
+      ],
+      [
+       "I answer questions.",
+       "Je réponds aux questions."
+      ],
+      [
+       "I speak loud, clear and with expression.",
+       "Je parle fort, clairement et avec expression."
+      ]
+     ],
+     "e": "I introduce and conclude my presentation. = J'ai une introduction et une conclusion. · I use order words. = J'utilise les mots de séquence. · I answer questions. = Je réponds aux questions. · I speak loud, clear and with expression. = Je parle fort, clairement et avec expression.",
+     "notion": "Critères de réussite"
+    },
+    {
+     "t": "libre",
+     "q": "After practising: write one thing you did well and one thing to improve. · Après la pratique : écris une chose réussie et une chose à améliorer.",
+     "modele": "I did well: I spoke clearly. I can improve: I need to look at my partner.",
+     "notion": "Autoévaluation"
+    }
+   ]
+  }
+ ]
+}

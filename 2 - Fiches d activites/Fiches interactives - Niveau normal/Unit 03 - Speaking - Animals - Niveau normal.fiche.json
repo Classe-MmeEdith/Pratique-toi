@@ -1,0 +1,139 @@
+{
+ "titre": "Unit 3 · Speaking — Animals (Niveau normal)",
+ "consigne": "I can ask and answer questions about animals. · Je peux poser des questions et y répondre au sujet des animaux.",
+ "couleur": "#6A4C93",
+ "sections": [
+  {
+   "titre": "1. Phrase cards · Cartes de phrases",
+   "consigne": "Read each card aloud. · Lis chaque carte à voix haute :  Can it fly?  |  Can it swim?  |  Is it big?  |  Is it small?  |  Does it have four legs?  |  Does it have a tail?  |  Is it brown?  |  Can it jump?",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Match each phrase with its meaning. · Associe chaque expression à son sens.",
+     "paires": [
+      [
+       "What is your favourite animal?",
+       "Quel est ton animal préféré?"
+      ],
+      [
+       "My favourite animal is the …",
+       "Mon animal préféré est …"
+      ],
+      [
+       "Can it fly?",
+       "Est-ce qu'il peut voler?"
+      ],
+      [
+       "Yes, it can. / No, it can't.",
+       "Oui. / Non."
+      ],
+      [
+       "Is it big?",
+       "Est-ce qu'il est gros?"
+      ],
+      [
+       "Yes, it is. / No, it isn't.",
+       "Oui. / Non."
+      ]
+     ],
+     "e": "What is your favourite animal? = Quel est ton animal préféré? · My favourite animal is the … = Mon animal préféré est … · Can it fly? = Est-ce qu'il peut voler? · Yes, it can. / No, it can't. = Oui. / Non. · Is it big? = Est-ce qu'il est gros? · Yes, it is. / No, it isn't. = Oui. / Non.",
+     "notion": "Expressions utiles"
+    },
+    {
+     "t": "libre",
+     "q": "Choose 2 phrase cards. Say them to a partner, then write your answer to each one. · Choisis 2 cartes. Dis-les à un partenaire, puis écris ta réponse à chacune.",
+     "modele": "A: I'm thinking of an animal. / B: Is it big?",
+     "notion": "Cartes de phrases"
+    }
+   ]
+  },
+  {
+   "titre": "2. Practise the dialogue · Pratique le dialogue",
+   "consigne": "A: I'm thinking of an animal.  /  B: Is it big?  /  A: No, it isn't.  /  B: Can it jump?  /  A: Yes, it can. It is green.  /  B: Is it a frog?  /  A: Yes! Your turn!   — Read it with a partner, then do the activities. · Lis-le avec un partenaire, puis fais les activités.",
+   "questions": [
+    {
+     "t": "ordre",
+     "q": "Put the dialogue in order. · Remets le dialogue en ordre.",
+     "items": [
+      "A: I'm thinking of an animal.",
+      "B: Is it big?",
+      "A: No, it isn't.",
+      "B: Can it jump?",
+      "A: Yes, it can. It is green.",
+      "B: Is it a frog?",
+      "A: Yes! Your turn!"
+     ],
+     "e": "A: I'm thinking of an animal. / B: Is it big? / A: No, it isn't. / B: Can it jump? / A: Yes, it can. It is green. / B: Is it a frog? / A: Yes! Your turn!",
+     "notion": "Dialogue"
+    },
+    {
+     "t": "trous",
+     "q": "Complete the dialogue. · Complète le dialogue.",
+     "texte": "A: I'm thinking of an [[animal]].\nB: Is it [[big]]?\nA: No, it [[isn't|isn’t]].\nB: Can it [[jump]]?",
+     "e": "A: I'm thinking of an animal. / B: Is it big? / A: No, it isn't. / B: Can it jump?",
+     "notion": "Dialogue"
+    }
+   ]
+  },
+  {
+   "titre": "3. Read aloud (fluency) · Lecture à voix haute",
+   "consigne": "Did you know? Owls can't move their eyes, so they turn their heads. Mules are very strong. They can carry heavy things up a hill. Snakes can't hear like we do, but they can feel the ground move. Animals are amazing!",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Read the text aloud in 1 minute. Then write 2 new words you learned. · Lis le texte à voix haute en 1 minute. Écris 2 nouveaux mots.",
+     "modele": "Did you know? Owls can't move their eyes, so they turn their heads. Mules are very strong. They can carry heavy things u…",
+     "notion": "Lecture à voix haute"
+    }
+   ]
+  },
+  {
+   "titre": "4. My speaking task — plan · Ma tâche orale — plan",
+   "consigne": "Present your animal fact file to the class (6 sentences) and answer 2 questions.",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Write your plan: what will you say? (5 to 6 sentences) · Écris ton plan : que vas-tu dire? (5 à 6 phrases)",
+     "modele": "I'm thinking of an animal. Is it big? No, it isn't. Can it jump? Yes, it can. It is green. Is it a frog? Yes! Your turn!",
+     "notion": "Préparer ma tâche orale"
+    }
+   ]
+  },
+  {
+   "titre": "5. Partner checklist · Liste de vérification avec un partenaire",
+   "consigne": "Practise 3 times with a partner. Your partner checks: · Pratique 3 fois avec un partenaire. Ton partenaire vérifie :  I ask questions with a rising voice ↗. (Je monte la voix pour une question ↗.)  |  I answer with a short answer (Yes, it can). (Je réponds avec une réponse courte.)  |  I speak clearly. (Je parle clairement.)  |  I listen to my classmates. (J'écoute mes camarades.)",
+   "questions": [
+    {
+     "t": "associer",
+     "q": "Match each success criterion with its meaning. · Associe chaque critère à son sens.",
+     "paires": [
+      [
+       "I ask questions with a rising voice ↗.",
+       "Je monte la voix pour une question ↗."
+      ],
+      [
+       "I answer with a short answer (Yes, it can).",
+       "Je réponds avec une réponse courte."
+      ],
+      [
+       "I speak clearly.",
+       "Je parle clairement."
+      ],
+      [
+       "I listen to my classmates.",
+       "J'écoute mes camarades."
+      ]
+     ],
+     "e": "I ask questions with a rising voice ↗. = Je monte la voix pour une question ↗. · I answer with a short answer (Yes, it can). = Je réponds avec une réponse courte. · I speak clearly. = Je parle clairement. · I listen to my classmates. = J'écoute mes camarades.",
+     "notion": "Critères de réussite"
+    },
+    {
+     "t": "libre",
+     "q": "After practising: write one thing you did well and one thing to improve. · Après la pratique : écris une chose réussie et une chose à améliorer.",
+     "modele": "I did well: I spoke clearly. I can improve: I need to look at my partner.",
+     "notion": "Autoévaluation"
+    }
+   ]
+  }
+ ]
+}

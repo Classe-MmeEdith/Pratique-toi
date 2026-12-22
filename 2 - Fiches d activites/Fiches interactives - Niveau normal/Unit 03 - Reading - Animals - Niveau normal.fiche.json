@@ -1,0 +1,166 @@
+{
+ "titre": "Unit 3 · Reading — All About Owls (Niveau normal)",
+ "consigne": "I can find facts in an information text. · Je peux trouver des faits dans un texte informatif.  Read the text first, then answer. · Lis d'abord le texte, puis réponds.",
+ "couleur": "#0B7A75",
+ "sections": [
+  {
+   "titre": "📖 All About Owls",
+   "consigne": "WHAT DO OWLS LOOK LIKE?  Owls are birds. They have big eyes, a short beak and soft feathers. Some owls are white, and some owls are brown.\n\nWHEN DO OWLS HUNT?  Most owls sleep in the day. They hunt at night. Their big eyes help them see in the dark.\n\nWHAT DO OWLS EAT?  Owls eat mice, insects and small fish. They swallow their food whole!\n\nFUN FACT  An owl cannot move its eyes. But it can turn its head very far — almost all the way around!   ✏️ Read and circle. · Lis et encercle la bonne réponse.",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "When do most owls hunt?",
+     "o": [
+      "in the morning",
+      "at night",
+      "at lunch"
+     ],
+     "a": 1,
+     "e": "Answer · Réponse : at night. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "What helps owls see in the dark?",
+     "o": [
+      "their feathers",
+      "their big eyes",
+      "their beak"
+     ],
+     "a": 1,
+     "e": "Answer · Réponse : their big eyes. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "Which one is NOT food for owls?",
+     "o": [
+      "mice",
+      "insects",
+      "grapes"
+     ],
+     "a": 2,
+     "e": "Answer · Réponse : grapes. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "True or false?",
+   "consigne": "Vrai ou faux?",
+   "questions": [
+    {
+     "t": "vf",
+     "q": "Owls are birds.",
+     "a": true,
+     "e": "True · Vrai. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "vf",
+     "q": "An owl can move its eyes.",
+     "a": false,
+     "e": "False · Faux. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "vf",
+     "q": "Owls swallow their food whole.",
+     "a": true,
+     "e": "True · Vrai. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Answer with a sentence.",
+   "consigne": "Réponds par une phrase.",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Write 2 facts about what owls look like.",
+     "modele": "Owls have big eyes. They have soft feathers. (short beak, white or brown)",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "libre",
+     "q": "What is the fun fact about owls?",
+     "modele": "An owl can turn its head almost all the way around.",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Phonics",
+   "consigne": "Read the words aloud, then click. · Lis les mots à voix haute, puis clique.",
+   "questions": [
+    {
+     "t": "clic",
+     "q": "Click on the words with the “long u” sound. · Clique sur les mots avec le son « long u ».",
+     "w": [
+      "fire",
+      "pipe",
+      "tie",
+      "fuse",
+      "cube",
+      "kite",
+      "mule",
+      "ruler"
+     ],
+     "ok": [
+      3,
+      4,
+      6,
+      7
+     ],
+     "e": "“long u”: cube, fuse, mule, ruler",
+     "notion": "Phonics 7 – long u"
+    },
+    {
+     "t": "clic",
+     "q": "Click on the words with the “long i” sound. · Clique sur les mots avec le son « long i ».",
+     "w": [
+      "cube",
+      "dime",
+      "bugle",
+      "five",
+      "tunic",
+      "pipe",
+      "mule",
+      "tie"
+     ],
+     "ok": [
+      1,
+      3,
+      5,
+      7
+     ],
+     "e": "“long i”: tie, five, pipe, dime",
+     "notion": "Phonics 8 – long i"
+    },
+    {
+     "t": "clic",
+     "q": "Click on the words with the “long o” sound. · Clique sur les mots avec le son « long o ».",
+     "w": [
+      "cube",
+      "tunic",
+      "bugle",
+      "hose",
+      "mule",
+      "rose",
+      "smoke",
+      "nose"
+     ],
+     "ok": [
+      3,
+      5,
+      6,
+      7
+     ],
+     "e": "“long o”: rose, nose, smoke, hose",
+     "notion": "Phonics 9 – long o"
+    }
+   ]
+  }
+ ]
+}

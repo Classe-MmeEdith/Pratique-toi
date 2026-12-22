@@ -1,0 +1,125 @@
+{
+ "titre": "Unit 9 · Writing — Nouns/Pronouns 5-8 · Synonyms 5-7 (Niveau normal)",
+ "consigne": "I can describe with adjectives and write nouns in the plural. · Je peux décrire avec des adjectifs et écrire les noms au pluriel.",
+ "couleur": "#D1553A",
+ "sections": [
+  {
+   "titre": "Write the plural.",
+   "consigne": "💡 Nouns/Pronouns 5-8 · Synonyms 5-7\n• Most nouns: add -s. — e.g. arm → arms, truck → trucks\n• Nouns ending in s, x, z, ch, sh: add -es. — e.g. box → boxes, church → churches, dish → dishes\n• Consonant + y → -ies. Vowel + y → -s. — e.g. baby → babies, lady → ladies, toy → toys\n• Some nouns change. — e.g. child → children, tooth → teeth, mouse → mice, man → men\n• Articles: a (consonant), an (vowel), the (specific). — e.g. a tree, an apple, the sun\n• An adjective describes a noun. It goes before the noun. — e.g. a small, white and furry cat\n\n— Écris le pluriel.",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.",
+     "texte": "wish → [[wishes]]",
+     "e": "Answer · Réponse : wishes",
+     "notion": "Nouns/Pronouns 5-8 · Synonyms 5-7"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.",
+     "texte": "fox → [[foxes]]",
+     "e": "Answer · Réponse : foxes",
+     "notion": "Nouns/Pronouns 5-8 · Synonyms 5-7"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.",
+     "texte": "family → [[families]]",
+     "e": "Answer · Réponse : families",
+     "notion": "Nouns/Pronouns 5-8 · Synonyms 5-7"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.",
+     "texte": "toy → [[toys]]",
+     "e": "Answer · Réponse : toys",
+     "notion": "Nouns/Pronouns 5-8 · Synonyms 5-7"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.",
+     "texte": "child → [[children]]",
+     "e": "Answer · Réponse : children",
+     "notion": "Nouns/Pronouns 5-8 · Synonyms 5-7"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.",
+     "texte": "mouse → [[mice]]",
+     "e": "Answer · Réponse : mice",
+     "notion": "Nouns/Pronouns 5-8 · Synonyms 5-7"
+    }
+   ]
+  },
+  {
+   "titre": "Write a, an or the.",
+   "consigne": "Écris a, an ou the.",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.",
+     "texte": "I wrote [[a]] story about [[an]] owl.",
+     "e": "Answer · Réponse : a / an",
+     "notion": "Nouns/Pronouns 5-8 · Synonyms 5-7"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.",
+     "texte": "[[The]] bird has [[a]] red tail.",
+     "e": "Answer · Réponse : The / a",
+     "notion": "Nouns/Pronouns 5-8 · Synonyms 5-7"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.",
+     "texte": "Max is [[an]] inch taller than me.",
+     "e": "Answer · Réponse : an",
+     "notion": "Nouns/Pronouns 5-8 · Synonyms 5-7"
+    }
+   ]
+  },
+  {
+   "titre": "Underline the adjectives.",
+   "consigne": "Souligne les adjectifs.",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "The little brown chipmunk ran across the huge lawn.",
+     "modele": "little, brown, huge",
+     "notion": "Nouns/Pronouns 5-8 · Synonyms 5-7"
+    },
+    {
+     "t": "libre",
+     "q": "Sam lost his old brown cap.",
+     "modele": "old, brown",
+     "notion": "Nouns/Pronouns 5-8 · Synonyms 5-7"
+    }
+   ]
+  },
+  {
+   "titre": "Describe a place",
+   "consigne": "Décris un lieu",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Describe your dream place (bedroom, park, school…) in 8 sentences. Use 8 adjectives, 4 plurals and a/an/the. · Décris ton lieu de rêve en 8 phrases : 8 adjectifs, 4 pluriels, a/an/the.",
+     "modele": "Use the model text from the lesson. · Utilise le texte modèle de la leçon.  Checklist: 8 sentences, 8 adjectives, 4 plural nouns, a / an / the, Capitals and periods",
+     "notion": "Nouns/Pronouns 5-8 · Synonyms 5-7"
+    }
+   ]
+  },
+  {
+   "titre": "Model text · Texte modèle",
+   "consigne": "My Dream Bedroom\nMy dream bedroom is big and bright. It has two soft beds and three tall bookshelves full of books. The walls are light blue. There is an old wooden chest with toys and games. On the window, there are tiny glass stars. It is a cozy place!",
+   "questions": [
+    {
+     "t": "vf",
+     "q": "The model text starts with a capital letter and ends with punctuation. · Le texte modèle commence par une majuscule et finit par un signe de ponctuation.",
+     "a": true,
+     "e": "Yes! Every sentence starts with a capital and ends with . ? or ! · Oui!",
+     "notion": "Majuscule et ponctuation"
+    }
+   ]
+  }
+ ]
+}

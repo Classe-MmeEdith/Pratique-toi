@@ -1,0 +1,111 @@
+{
+ "titre": "Unit 6 · Writing — Verbs 3-5 · Sentences 3-5 · Punctuation 3-5 (Niveau normal)",
+ "consigne": "I can write about my day with verbs in the past, present and future. · Je peux écrire sur ma journée avec des verbes au passé, au présent et au futur.",
+ "couleur": "#D1553A",
+ "sections": [
+  {
+   "titre": "Write the verb in the right tense.",
+   "consigne": "💡 Verbs 3-5 · Sentences 3-5 · Punctuation 3-5\n• Present: I play / He plays (now) — e.g. She walks to school every day.\n• Past: add -ed (yesterday) — e.g. Yesterday, I played hockey.\n• Future: will + verb (tomorrow) — e.g. Tomorrow, I will visit Sara.\n• Connecting words: and, but, or (comma before but/or). — e.g. I like soccer, but I don't like hockey.\n• Contractions: the apostrophe replaces letters. — e.g. I am → I'm   do not → don't   it is → it's\n• The subject tells who does the action. — e.g. Sara is sick. → She is sick.\n\n— Écris le verbe au bon temps.",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.",
+     "texte": "Troy (work – past) [[worked]] at the store.",
+     "e": "Answer · Réponse : worked",
+     "notion": "Verbs 3-5 · Sentences 3-5 · Punctuation 3-5"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.",
+     "texte": "The store (open – future) [[will open]] at 7:30.",
+     "e": "Answer · Réponse : will open",
+     "notion": "Verbs 3-5 · Sentences 3-5 · Punctuation 3-5"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.",
+     "texte": "He (love – present) [[loves]] his job.",
+     "e": "Answer · Réponse : loves",
+     "notion": "Verbs 3-5 · Sentences 3-5 · Punctuation 3-5"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.",
+     "texte": "He (walk – past) [[walked]] to work.",
+     "e": "Answer · Réponse : walked",
+     "notion": "Verbs 3-5 · Sentences 3-5 · Punctuation 3-5"
+    }
+   ]
+  },
+  {
+   "titre": "Combine with and, but or or.",
+   "consigne": "Combine avec and, but ou or.",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Bob made popcorn. Louise thanked him.",
+     "modele": "Bob made popcorn, and Louise thanked him.",
+     "notion": "Verbs 3-5 · Sentences 3-5 · Punctuation 3-5"
+    },
+    {
+     "t": "libre",
+     "q": "Matt likes ice cream. He does not like caramel.",
+     "modele": "Matt likes ice cream, but he does not like caramel.",
+     "notion": "Verbs 3-5 · Sentences 3-5 · Punctuation 3-5"
+    }
+   ]
+  },
+  {
+   "titre": "Write the contraction.",
+   "consigne": "Écris la contraction.",
+   "questions": [
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.",
+     "texte": "We are → [[We're|We’re]]",
+     "e": "Answer · Réponse : We're",
+     "notion": "Verbs 3-5 · Sentences 3-5 · Punctuation 3-5"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.",
+     "texte": "She is → [[She's|She’s]]",
+     "e": "Answer · Réponse : She's",
+     "notion": "Verbs 3-5 · Sentences 3-5 · Punctuation 3-5"
+    },
+    {
+     "t": "trous",
+     "q": "Write the missing word. · Écris le mot qui manque.",
+     "texte": "have not → [[haven't|haven’t]]",
+     "e": "Answer · Réponse : haven't",
+     "notion": "Verbs 3-5 · Sentences 3-5 · Punctuation 3-5"
+    }
+   ]
+  },
+  {
+   "titre": "My diary",
+   "consigne": "Mon journal",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Write a diary entry (8 sentences): yesterday, today and tomorrow. Use and/but, 2 contractions and the date with a comma. · Écris une page de journal (8 phrases) : hier, aujourd'hui, demain. Utilise and/but, 2 contractions et la date avec une virgule.",
+     "modele": "Use the model text from the lesson. · Utilise le texte modèle de la leçon.  Checklist: Date: February 10, 2027, Past (-ed), Present, Future (will), and / but, 2 contractions",
+     "notion": "Verbs 3-5 · Sentences 3-5 · Punctuation 3-5"
+    }
+   ]
+  },
+  {
+   "titre": "Model text · Texte modèle",
+   "consigne": "My Diary\nYesterday, I played with my cousin and we watched a movie. Today, I'm at school, but I'm tired! Tomorrow, I will skate with my dad. I can't wait!",
+   "questions": [
+    {
+     "t": "vf",
+     "q": "The model text starts with a capital letter and ends with punctuation. · Le texte modèle commence par une majuscule et finit par un signe de ponctuation.",
+     "a": true,
+     "e": "Yes! Every sentence starts with a capital and ends with . ? or ! · Oui!",
+     "notion": "Majuscule et ponctuation"
+    }
+   ]
+  }
+ ]
+}

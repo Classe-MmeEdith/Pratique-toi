@@ -1,0 +1,157 @@
+{
+ "titre": "Unit 8 · Reading — Earth Day at Maple Street School (Niveau normal)",
+ "consigne": "I can find the main idea of a text. · Je peux trouver l'idée principale d'un texte.  Read the text first, then answer. · Lis d'abord le texte, puis réponds.",
+ "couleur": "#0B7A75",
+ "sections": [
+  {
+   "titre": "📖 Earth Day at Maple Street School",
+   "consigne": "Every year on April 22, people all over the world celebrate Earth Day. At Maple Street School in Sudbury, the students have a big plan.\n\nIn the morning, the Grade 4 class goes to Bell Park. They pick up garbage: plastic bottles, papers and even an old balloon! Mrs. Gagnon says, “Never leave garbage on the ground.”\n\nIn the afternoon, the students plant beans and peas in the school garden. They also make posters: “Turn off the lights!” and “Use less water!”\n\nSmall actions can make a big difference. What will you do for our planet?   ✏️ Read and circle. · Lis et encercle la bonne réponse.",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "When is Earth Day?",
+     "o": [
+      "April 22",
+      "March 22",
+      "May 1"
+     ],
+     "a": 0,
+     "e": "Answer · Réponse : April 22. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "Where do the students pick up garbage?",
+     "o": [
+      "at the beach",
+      "at Bell Park",
+      "in the gym"
+     ],
+     "a": 1,
+     "e": "Answer · Réponse : at Bell Park. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "What do they plant?",
+     "o": [
+      "trees",
+      "beans and peas",
+      "flowers"
+     ],
+     "a": 1,
+     "e": "Answer · Réponse : beans and peas. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Main idea",
+   "consigne": "Idée principale",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "What is the main idea?",
+     "o": [
+      "Students help the planet on Earth Day.",
+      "Students play in the park.",
+      "Mrs. Gagnon likes posters."
+     ],
+     "a": 0,
+     "e": "Answer · Réponse : Students help the planet on Earth Day.. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "libre",
+     "q": "Write 2 details that support the main idea.",
+     "modele": "They pick up garbage; they plant beans and peas; they make posters.",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Find in the text.",
+   "consigne": "Trouve dans le texte.",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Write 3 proper nouns from the text.",
+     "modele": "Earth Day, Maple Street School, Sudbury, Bell Park, Mrs. Gagnon, April",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Phonics",
+   "consigne": "Read the words aloud, then click. · Lis les mots à voix haute, puis clique.",
+   "questions": [
+    {
+     "t": "clic",
+     "q": "Click on the words with the “ea” sound. · Clique sur les mots avec le son « ea ».",
+     "w": [
+      "garden",
+      "beard",
+      "beans",
+      "grapes",
+      "sea",
+      "gorilla",
+      "gold",
+      "seats"
+     ],
+     "ok": [
+      1,
+      2,
+      4,
+      7
+     ],
+     "e": "“ea”: beard, seats, sea, beans",
+     "notion": "Phonics 16 – ea"
+    },
+    {
+     "t": "clic",
+     "q": "Click on the words with the “hard g” sound. · Clique sur les mots avec le son « hard g ».",
+     "w": [
+      "gorilla",
+      "beard",
+      "sea",
+      "goat",
+      "peas",
+      "gum",
+      "leaf",
+      "garden"
+     ],
+     "ok": [
+      0,
+      3,
+      5,
+      7
+     ],
+     "e": "“hard g”: gorilla, goat, garden, gum",
+     "notion": "Phonics 17 – hard g"
+    },
+    {
+     "t": "clic",
+     "q": "Click on the words with the “oo” sound. · Clique sur les mots avec le son « oo ».",
+     "w": [
+      "sea",
+      "moon",
+      "leaf",
+      "goose",
+      "spoon",
+      "peas",
+      "beard",
+      "moose"
+     ],
+     "ok": [
+      1,
+      3,
+      4,
+      7
+     ],
+     "e": "“oo”: goose, moose, moon, spoon",
+     "notion": "Phonics 18 – oo"
+    }
+   ]
+  }
+ ]
+}

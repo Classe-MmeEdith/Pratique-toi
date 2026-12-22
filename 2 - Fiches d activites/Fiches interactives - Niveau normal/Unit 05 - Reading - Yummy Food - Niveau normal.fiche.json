@@ -1,0 +1,151 @@
+{
+ "titre": "Unit 5 · Reading — How to Make a Fruit Salad (Niveau normal)",
+ "consigne": "I can follow the steps of a recipe and find the order of events. · Je peux suivre les étapes d'une recette et trouver l'ordre des événements.  Read the text first, then answer. · Lis d'abord le texte, puis réponds.",
+ "couleur": "#0B7A75",
+ "sections": [
+  {
+   "titre": "📖 How to Make a Fruit Salad",
+   "consigne": "YOU NEED:  2 apples, 1 banana, a bowl of grapes, 1 orange, a spoon, a knife and a big bowl. Ask an adult to help you with the knife!\n\nFIRST, wash the apples and the grapes. NEXT, peel the banana and the orange.\n\nTHEN, cut the fruit into small pieces. Put all the pieces in the big bowl.\n\nFINALLY, mix with a spoon. Is it yummy? Share your fruit salad with your family!   ✏️ Read and circle. · Lis et encercle la bonne réponse.",
+   "questions": [
+    {
+     "t": "qcm",
+     "q": "What do you do FIRST?",
+     "o": [
+      "Mix with a spoon.",
+      "Wash the apples and the grapes.",
+      "Cut the fruit."
+     ],
+     "a": 1,
+     "e": "Answer · Réponse : Wash the apples and the grapes.. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "Who should help you with the knife?",
+     "o": [
+      "your friend",
+      "an adult",
+      "your brother"
+     ],
+     "a": 1,
+     "e": "Answer · Réponse : an adult. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "qcm",
+     "q": "How many apples do you need?",
+     "o": [
+      "1",
+      "2",
+      "3"
+     ],
+     "a": 1,
+     "e": "Answer · Réponse : 2. Look in the text! · Regarde dans le texte.",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Put the steps in order (1-4).",
+   "consigne": "Mets les étapes en ordre (1 à 4).",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "___ Cut the fruit.   ___ Mix with a spoon.   ___ Wash the fruit.   ___ Peel the banana.",
+     "modele": "3 – 4 – 1 – 2",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Answer with a sentence.",
+   "consigne": "Réponds par une phrase.",
+   "questions": [
+    {
+     "t": "libre",
+     "q": "Why is the word FINALLY important?",
+     "modele": "It tells us it is the last step.",
+     "notion": "Compréhension de texte"
+    },
+    {
+     "t": "libre",
+     "q": "Find 2 order words in the text.",
+     "modele": "First, Next, Then, Finally",
+     "notion": "Compréhension de texte"
+    }
+   ]
+  },
+  {
+   "titre": "Phonics",
+   "consigne": "Read the words aloud, then click. · Lis les mots à voix haute, puis clique.",
+   "questions": [
+    {
+     "t": "clic",
+     "q": "Click on the words with the “ee” sound. · Clique sur les mots avec le son « ee ».",
+     "w": [
+      "beet",
+      "tree",
+      "knit",
+      "knuckle",
+      "knot",
+      "knob",
+      "feet",
+      "deer"
+     ],
+     "ok": [
+      0,
+      1,
+      6,
+      7
+     ],
+     "e": "“ee”: feet, tree, beet, deer",
+     "notion": "Phonics 13 – ee"
+    },
+    {
+     "t": "clic",
+     "q": "Click on the words with the “kn” sound. · Clique sur les mots avec le son « kn ».",
+     "w": [
+      "heel",
+      "knob",
+      "knife",
+      "kneel",
+      "asleep",
+      "feet",
+      "beet",
+      "knit"
+     ],
+     "ok": [
+      1,
+      2,
+      3,
+      7
+     ],
+     "e": "“kn”: knit, knife, knob, kneel",
+     "notion": "Phonics 14 – kn"
+    },
+    {
+     "t": "clic",
+     "q": "Click on the words with the “ng” sound. · Clique sur les mots avec le son « ng ».",
+     "w": [
+      "beet",
+      "king",
+      "wing",
+      "ring",
+      "asleep",
+      "swing",
+      "heel",
+      "feet"
+     ],
+     "ok": [
+      1,
+      2,
+      3,
+      5
+     ],
+     "e": "“ng”: king, swing, ring, wing",
+     "notion": "Phonics 15 – ng"
+    }
+   ]
+  }
+ ]
+}
