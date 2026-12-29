@@ -1,6 +1,8 @@
 <?php
 /* API de l'espace enseignant. Toutes les actions exigent le jeton GitHub (en-tête X-Jeton).
-   GET  admin.php?a=etat | stats | questions&activite= | eleve&id= | export
+   Le paramètre niveau=1…6 (dans l'adresse) choisit la classe ; sans lui, la 4e année.
+   GET  admin.php?a=niveaux  (les 6 niveaux : code, nombre d'élèves, activité)
+   GET  admin.php?a=etat | stats | questions&activite= | eleve&id= | export | soutien
    POST admin.php?a=eleves_ajouter | eleve_modifier | eleve_supprimer | reglages | devoir_ajouter | devoir_supprimer
                     | annonce_ajouter | annonce_supprimer | tentative_supprimer | purger
    GET  admin.php?a=appli_lien&asset=<id>  (lien signé vers une application enseignant, brouillon de release) */
@@ -9,17 +11,28 @@ enseignant();
 $a = (string)($_GET['a'] ?? '');
 $post = $_SERVER['REQUEST_METHOD'] === 'POST';
 $b = $post ? corps() : [];
+$niveau = (int)($_GET['niveau'] ?? NIVEAU_DEFAUT);
+if (!in_array($niveau, NIVEAUX, true)) erreur('Niveau inconnu.');
 
 function filtres(): array {
-  $w = []; $p = [];
+  global $niveau;
+  $w = ['t.eleve_id IN (SELECT id FROM eleves WHERE niveau = ?)']; $p = [$niveau];
   if (!empty($_GET['matiere'])) { $w[] = 't.matiere = ?'; $p[] = txt($_GET['matiere'], 60); }
   if (!empty($_GET['depuis']) && preg_match('/^\d{4}-\d\d-\d\d$/', $_GET['depuis'])) { $w[] = 't.cree_le >= ?'; $p[] = $_GET['depuis'] . ' 00:00:00'; }
   if (!empty($_GET['jusqu']) && preg_match('/^\d{4}-\d\d-\d\d$/', $_GET['jusqu'])) { $w[] = 't.cree_le <= ?'; $p[] = $_GET['jusqu'] . ' 23:59:59'; }
-  return [$w ? ' AND ' . implode(' AND ', $w) : '', $p];
+  return [' AND ' . implode(' AND ', $w), $p];
 }
 function date_ok($d): string {
   if (!is_string($d) || !preg_match('/^\d{4}-\d\d-\d\d$/', $d)) erreur('Date invalide (AAAA-MM-JJ).');
   return $d;
+}
+/* Identifiants d'élèves valides de ce niveau, « 3,8,12 » (vide = toute la classe). */
+function eleves_cibles($liste, int $niveau): string {
+  if (!is_array($liste) || !$liste) return '';
+  $ids = array_values(array_unique(array_filter(array_map('intval', array_slice($liste, 0, 200)))));
+  if ($ids) $ids = q('SELECT id FROM eleves WHERE niveau=? AND id IN (' . implode(',', array_fill(0, count($ids), '?')) . ')', array_merge([$niveau], $ids))->fetchAll(PDO::FETCH_COLUMN);
+  if (!$ids) erreur('Aucun de ces élèves n’est dans cette classe.');
+  return implode(',', $ids);
 }
 function nombres(array $rows, array $cles): array {
   foreach ($rows as &$r) foreach ($cles as $c) if (isset($r[$c])) $r[$c] = is_numeric($r[$c]) ? $r[$c] + 0 : $r[$c];
@@ -27,14 +40,25 @@ function nombres(array $rows, array $cles): array {
 }
 
 switch ($a) {
+case 'niveaux':
+  $n = [];
+  foreach (NIVEAUX as $x) $n[$x] = ['niveau' => $x, 'code' => code_niveau($x), 'eleves' => 0, 'semaine' => 0];
+  foreach (q('SELECT niveau, COUNT(*) n FROM eleves WHERE actif=1 GROUP BY niveau')->fetchAll() as $r) if (isset($n[$r['niveau']])) $n[$r['niveau']]['eleves'] = (int)$r['n'];
+  foreach (q('SELECT e.niveau, COUNT(*) n FROM tentatives t JOIN eleves e ON e.id=t.eleve_id WHERE t.cree_le >= UTC_TIMESTAMP() - INTERVAL 7 DAY GROUP BY e.niveau')->fetchAll() as $r) if (isset($n[$r['niveau']])) $n[$r['niveau']]['semaine'] = (int)$r['n'];
+  repondre(['niveaux' => array_values($n)]);
+
 case 'etat':
+  $devoirs = q('SELECT id, activite, titre, matiere, consigne, echeance, eleves, cree_le FROM devoirs WHERE niveau=? ORDER BY echeance DESC LIMIT 100', [$niveau])->fetchAll();
+  foreach ($devoirs as &$d) { $d['cree_le'] = iso($d['cree_le']); $d['eleves'] = $d['eleves'] === '' ? [] : array_map('intval', explode(',', $d['eleves'])); }
+  unset($d);
   repondre([
-    'code_classe' => code_classe(),
+    'niveau' => $niveau,
+    'code_classe' => code_niveau($niveau),
     'seuil' => (int)reglage('seuil', '60'),
-    'eleves' => nombres(q('SELECT id, prenom, initiale, actif FROM eleves ORDER BY actif DESC, prenom, initiale')->fetchAll(), ['id', 'actif']),
-    'devoirs' => nombres(q('SELECT id, activite, titre, matiere, consigne, echeance FROM devoirs ORDER BY echeance DESC LIMIT 100')->fetchAll(), ['id']),
-    'annonces' => nombres(q('SELECT id, texte, debut, fin FROM annonces ORDER BY fin DESC LIMIT 50')->fetchAll(), ['id']),
-    'nb_tentatives' => (int)q('SELECT COUNT(*) FROM tentatives')->fetchColumn(),
+    'eleves' => nombres(q('SELECT id, prenom, initiale, actif FROM eleves WHERE niveau=? ORDER BY actif DESC, prenom, initiale', [$niveau])->fetchAll(), ['id', 'actif']),
+    'devoirs' => nombres($devoirs, ['id']),
+    'annonces' => nombres(q('SELECT id, texte, debut, fin, niveau FROM annonces WHERE niveau IN (0, ?) ORDER BY fin DESC LIMIT 50', [$niveau])->fetchAll(), ['id', 'niveau']),
+    'nb_tentatives' => (int)q('SELECT COUNT(*) FROM tentatives t JOIN eleves e ON e.id=t.eleve_id WHERE e.niveau=?', [$niveau])->fetchColumn(),
   ]);
 
 case 'stats':
@@ -67,6 +91,17 @@ case 'questions':
   $rows = q("SELECT r.idx, MAX(r.enonce) enonce, MAX(r.notion) notion, COUNT(*) n, SUM(r.correct) ok
     FROM reponses r JOIN tentatives t ON t.id = r.tentative_id WHERE t.activite = ? $w GROUP BY r.idx ORDER BY r.idx", array_merge([$act], $p))->fetchAll();
   repondre(['questions' => nombres($rows, ['idx', 'n', 'ok'])]);
+
+case 'soutien':
+  /* Réussite de chaque élève par notion. Seul le dernier essai de chaque activité compte : un élève qui a compris
+     depuis n'est plus signalé. « activites » : où cette notion est travaillée (pour proposer un devoir). */
+  [$w, $p] = filtres();
+  $dernier = "JOIN (SELECT MAX(t.id) id FROM tentatives t WHERE 1=1 $w GROUP BY t.eleve_id, t.activite) d ON d.id = t.id";
+  $rows = q("SELECT t.matiere, r.notion, t.eleve_id, COUNT(*) n, SUM(r.correct) ok FROM reponses r JOIN tentatives t ON t.id = r.tentative_id $dernier
+    WHERE r.notion <> '' GROUP BY t.matiere, r.notion, t.eleve_id", $p)->fetchAll();
+  $acts = q("SELECT t.matiere, r.notion, t.activite, MAX(t.titre) titre, COUNT(DISTINCT r.idx) questions FROM reponses r JOIN tentatives t ON t.id = r.tentative_id $dernier
+    WHERE r.notion <> '' GROUP BY t.matiere, r.notion, t.activite ORDER BY questions DESC", $p)->fetchAll();
+  repondre(['seuil' => (int)reglage('seuil', '60'), 'notions' => nombres($rows, ['eleve_id', 'n', 'ok']), 'activites' => nombres($acts, ['questions'])]);
 
 case 'eleve':
   $id = (int)($_GET['id'] ?? 0);
@@ -120,12 +155,20 @@ case 'eleves_ajouter':
     if ($nom === '') continue;
     $ini = '';
     if (preg_match('/^(.+?)\s+(\p{Lu})\.?$/u', $nom, $m)) { $nom = $m[1]; $ini = $m[2] . '.'; }
-    q('INSERT INTO eleves (prenom, initiale) VALUES (?, ?)', [mb_substr($nom, 0, 60), $ini]); $n++;
+    q('INSERT INTO eleves (prenom, initiale, niveau) VALUES (?, ?, ?)', [mb_substr($nom, 0, 60), $ini, $niveau]); $n++;
   }
   repondre(['ok' => true, 'ajoutes' => $n]);
 case 'eleve_modifier':
   q('UPDATE eleves SET prenom=?, initiale=?, actif=? WHERE id=?', [txt($b['prenom'] ?? '', 60) ?: '?', txt($b['initiale'] ?? '', 4), empty($b['actif']) ? 0 : 1, (int)($b['id'] ?? 0)]);
   repondre(['ok' => true]);
+case 'eleves_deplacer':
+  /* Changer des élèves de classe (ex. : passage à l'année suivante). Leurs résultats les suivent. */
+  $vers = (int)($b['vers'] ?? 0);
+  if (!in_array($vers, NIVEAUX, true)) erreur('Niveau inconnu.');
+  $ids = is_array($b['ids'] ?? null) ? array_slice(array_map('intval', $b['ids']), 0, 200) : [];
+  $n = 0;
+  foreach ($ids as $id) $n += q('UPDATE eleves SET niveau=? WHERE id=? AND niveau=?', [$vers, $id, $niveau])->rowCount();
+  repondre(['ok' => true, 'deplaces' => $n]);
 case 'eleve_supprimer':
   $id = (int)($b['id'] ?? 0);
   q('DELETE r FROM reponses r JOIN tentatives t ON t.id=r.tentative_id WHERE t.eleve_id=?', [$id]);
@@ -133,25 +176,26 @@ case 'eleve_supprimer':
   q('DELETE FROM eleves WHERE id=?', [$id]);
   repondre(['ok' => true]);
 case 'reglages':
-  if (!empty($b['nouveau_code'])) regler('code_classe', strtoupper(substr(str_shuffle('ABCDEFGHJKMNPQRSTUVWXYZ23456789'), 0, 5)));
+  if (!empty($b['nouveau_code'])) regler(cle_code($niveau), code_au_hasard());
   elseif (isset($b['code_classe'])) {
     $c = strtoupper(preg_replace('/[^A-Za-z0-9]/', '', (string)$b['code_classe']));
     if (strlen($c) < 4 || strlen($c) > 12) erreur('Le code doit avoir de 4 à 12 lettres ou chiffres.');
-    regler('code_classe', $c);
+    foreach (NIVEAUX as $x) if ($x !== $niveau && mb_strtoupper(code_niveau($x)) === $c) erreur('Ce code est déjà celui d’une autre classe. Choisissez-en un autre.');
+    regler(cle_code($niveau), $c);
   }
   if (isset($b['seuil'])) regler('seuil', (string)max(10, min(100, (int)$b['seuil'])));
-  repondre(['ok' => true, 'code_classe' => code_classe(), 'seuil' => (int)reglage('seuil', '60')]);
+  repondre(['ok' => true, 'code_classe' => code_niveau($niveau), 'seuil' => (int)reglage('seuil', '60')]);
 case 'devoir_ajouter':
   $act = txt($b['activite'] ?? '', 300);
   if ($act === '') erreur('Choisissez une activité.');
-  q('INSERT INTO devoirs (activite, titre, matiere, consigne, echeance) VALUES (?,?,?,?,?)', [$act, txt($b['titre'] ?? '', 200) ?: $act, txt($b['matiere'] ?? '', 60), txt($b['consigne'] ?? '', 300), date_ok($b['echeance'] ?? '')]);
+  q('INSERT INTO devoirs (activite, titre, matiere, consigne, echeance, niveau, eleves) VALUES (?,?,?,?,?,?,?)', [$act, txt($b['titre'] ?? '', 200) ?: $act, txt($b['matiere'] ?? '', 60), txt($b['consigne'] ?? '', 300), date_ok($b['echeance'] ?? ''), $niveau, eleves_cibles($b['eleves'] ?? null, $niveau)]);
   repondre(['ok' => true]);
 case 'devoir_supprimer':
   q('DELETE FROM devoirs WHERE id=?', [(int)($b['id'] ?? 0)]); repondre(['ok' => true]);
 case 'annonce_ajouter':
   $t = txt($b['texte'] ?? '', 500);
   if ($t === '') erreur('Le message est vide.');
-  q('INSERT INTO annonces (texte, debut, fin) VALUES (?,?,?)', [$t, date_ok($b['debut'] ?? ''), date_ok($b['fin'] ?? '')]);
+  q('INSERT INTO annonces (texte, debut, fin, niveau) VALUES (?,?,?,?)', [$t, date_ok($b['debut'] ?? ''), date_ok($b['fin'] ?? ''), empty($b['toutes']) ? $niveau : 0]);
   repondre(['ok' => true]);
 case 'annonce_supprimer':
   q('DELETE FROM annonces WHERE id=?', [(int)($b['id'] ?? 0)]); repondre(['ok' => true]);
@@ -161,8 +205,10 @@ case 'tentative_supprimer':
   repondre(['ok' => true]);
 case 'purger':
   if (($b['confirmer'] ?? '') !== 'EFFACER') erreur('Confirmation manquante.');
-  db()->exec('DELETE FROM reponses'); db()->exec('DELETE FROM tentatives');
-  if (!empty($b['eleves'])) db()->exec('DELETE FROM eleves');
+  /* Seulement cette classe : les autres niveaux gardent leurs résultats. */
+  q('DELETE r FROM reponses r JOIN tentatives t ON t.id=r.tentative_id JOIN eleves e ON e.id=t.eleve_id WHERE e.niveau=?', [$niveau]);
+  q('DELETE t FROM tentatives t JOIN eleves e ON e.id=t.eleve_id WHERE e.niveau=?', [$niveau]);
+  if (!empty($b['eleves'])) q('DELETE FROM eleves WHERE niveau=?', [$niveau]);
   repondre(['ok' => true]);
 }
 erreur('Action inconnue.', 404);

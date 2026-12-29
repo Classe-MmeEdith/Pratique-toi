@@ -1,0 +1,15 @@
+{
+  "name": "pratique-toi-ios",
+  "version": "1.1.0",
+  "private": true,
+  "description": "Applications iPad/iPhone du site de la classe (Capacitor). Construites par GitHub Actions (.github/workflows/ios.yml) : aucun Mac nécessaire.",
+  "dependencies": {
+    "@capacitor/app": "^6.0.3",
+    "@capacitor/core": "^6.2.4",
+    "@capacitor/ios": "^6.2.4"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^6.2.4"
+  }
+}

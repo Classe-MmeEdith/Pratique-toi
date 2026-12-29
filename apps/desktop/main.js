@@ -31,7 +31,11 @@ function isSiteUrl(url) {
   }
 }
 
+// Seule page des réglages que le site peut ouvrir : l'ajout d'une voix française (commun/voix.js).
+const REGLAGES_VOIX = 'ms-settings:speech';
+
 function openExternal(url) {
+  if (url === REGLAGES_VOIX) { shell.openExternal(url); return; }
   try {
     const { protocol } = new URL(url);
     if (['https:', 'http:', 'mailto:'].includes(protocol)) shell.openExternal(url);

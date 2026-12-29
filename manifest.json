@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "Pratique-toi — classe de Mme Edith",
+  "short_name": "Pratique-toi",
+  "description": "Le site de la classe : documents, fiches interactives et applications.",
+  "lang": "fr-CA",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#14213d",
+  "theme_color": "#14213d",
+  "icons": [
+    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

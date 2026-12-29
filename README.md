@@ -23,8 +23,10 @@ Quand vous téléversez un fichier dans une de ces branches, l’action **« Sit
 
 ## L’espace enseignant (`/admin/`)
 
-Connexion avec un jeton GitHub (autorisations *Contents* et *Actions* en lecture et écriture sur ce dépôt). Onglets :
+Connexion avec un jeton GitHub (autorisations *Contents* et *Actions* en lecture et écriture sur ce dépôt). Onglets (le menu **Niveau**, en haut, choisit la classe affichée partout) :
 
+- **Niveaux** : les classes de la 1re à la 6e année, avec leur code, leur affiche et la création des matières en un clic.
+- **Soutien** : les notions difficiles, les élèves qui en ont besoin, et un devoir donné seulement à ces élèves.
 - **Tableau de bord** : taux de réussite et d’échec de chaque quiz et fiche, score moyen, questions et notions les plus ratées, résultats de chaque élève (tableau de couleurs), activité des 30 derniers jours, export CSV, impression. Filtres par matière et par période.
 - **Fichiers** : bouton **Téléverser ou créer des fichier(s)**, bouton **Téléverser un quiz** (un quiz en plusieurs fichiers : HTML, JS, CSS, images, sons… ; le suivi des résultats peut être ajouté automatiquement), recherche dans tous les dossiers, **dupliquer** un fichier ou le **déplacer** vers une autre matière ; ajouter, renommer, supprimer des fichiers et des dossiers ; **masquer** un fichier ou un dossier (il reste dans GitHub mais disparaît du site) ; **programmer** la date de publication d’un fichier ; modifier une fiche interactive ; donner un quiz ou une fiche en devoir.
 - **Élèves** : liste de la classe (prénom + initiale), mot de passe de la classe, seuil de réussite, affiche à imprimer, remise à zéro de fin d’année.
@@ -36,6 +38,24 @@ Connexion avec un jeton GitHub (autorisations *Contents* et *Actions* en lecture
 ## Les fiches interactives
 
 Une fiche est un fichier `Nom.fiche.json` dans la branche d’une matière (l’éditeur les crée pour vous). L’élève répond, clique sur **Vérifier mes réponses**, voit ses corrections et peut **refaire ses erreurs**. Ses réponses sont gardées sur l’appareil s’il revient plus tard. Types de questions : texte à trous, choix multiple, vrai ou faux, cliquer sur les mots, associer, remettre en ordre, disposition rectangulaire, réponse libre. Le format est décrit en tête de `commun/fiche.js`.
+
+## Les niveaux (1re à 6e année)
+
+Chaque niveau est une classe séparée : son code, ses élèves, ses matières, ses devoirs, ses annonces et ses résultats. **Le code écrit par l’élève choisit sa classe** ; l’élève ne voit que son niveau, et rien ne lui montre que d’autres niveaux existent. Une page d’un autre niveau est bloquée. Seule l’enseignante connectée voit la liste des niveaux.
+
+- La **4e année** est la classe d’origine : elle garde son mot de passe, ses élèves et ses résultats.
+- Une matière appartient à un niveau par le champ `niveau` de `matieres.json` (1 à 6 ; absent = 4). Hors de la 4e année, la branche et l’id commencent par le niveau : `3e-Français`, `3e-francais`.
+- Pour ouvrir un niveau : onglet **Niveaux** › *Créer les matières*, puis **Élèves** pour la liste, puis donner le code aux élèves.
+- Passage à l’année suivante : onglet **Élèves** › *Changer des élèves de niveau* ; leurs résultats les suivent.
+- Comme pour le mot de passe (voir plus bas), c’est un accès par l’interface : les fichiers d’un site statique ne sont pas chiffrés.
+
+## La lecture à voix haute
+
+`commun/voix.js` est ajouté par l’assembleur au début de toutes les pages HTML des matières : les quiz qui utilisent `speechSynthesis` n’ont rien à changer. Sur Android, la WebView n’a pas de voix : l’application (1.2.0 et plus) utilise celle de la tablette (`VoixPlugin.java`). Si aucune voix française n’est installée, un message explique comment l’ajouter. Dans une fiche, le texte d’une partie (sa consigne) a son propre bouton **Écouter** ; les fiches de la matière Anglais sont lues en anglais, et les consignes bilingues séparées par « · » dans les deux langues. Pour forcer une langue : champ `"langue": "en-CA"` dans la fiche.
+
+## « Mon coin » et « Ma révision » (élèves)
+
+Sur l’accueil, l’élève voit ses progrès et sa **révision du jour** : les questions ratées dans les fiches interactives reviennent (jusqu’à 8 à la fois), de plus en plus espacées ; après trois réussites, la question est maîtrisée. Ces données restent sur l’appareil, séparées par élève. Les questions des quiz HTML n’y entrent pas (elles sont écrites dans la page du quiz).
 
 ## Le mot de passe, le profil et les résultats des élèves
 
@@ -49,7 +69,7 @@ Le score de chaque quiz et fiche est envoyé au serveur de la classe et apparaî
 
 > Le site est statique (GitHub Pages) : ce mot de passe cache le site et empêche l'accès normal, mais il ne chiffre pas les fichiers. Une personne qui connaîtrait l'adresse directe d'un PDF pourrait encore l'ouvrir. Pour un vrai contrôle d'accès, il faudrait servir les fichiers par le serveur de la classe.
 
-Le serveur de la classe est sur o2switch : `https://api.classemadameedith.net` (PHP + MySQL, base `rewo5703_pratique`). Son code est dans `api/`. Le fichier `api/config.php` (identifiants de la base) n’est **pas** dans GitHub : il existe seulement sur le serveur (modèle : `api/config.exemple.php`). Pour mettre l’API à jour, copiez les fichiers de `api/` dans le dossier `api.classemadameedith.net` du gestionnaire de fichiers cPanel ; les tables se créent ou se mettent à jour toutes seules à la connexion de l’enseignante (`installer.php`).
+Le serveur de la classe est sur o2switch : `https://api.classemadameedith.net` (PHP + MySQL, base `rewo5703_pratique`). Son code est dans `api/`. Le fichier `api/config.php` (identifiants de la base) n’est **pas** dans GitHub : il existe seulement sur le serveur (modèle : `api/config.exemple.php`). Pour mettre l’API à jour, copiez les fichiers de `api/` dans le dossier `api.classemadameedith.net` du gestionnaire de fichiers cPanel ; ne copiez jamais `config.php` par-dessus celui du serveur ; les tables se mettent à jour toutes seules à la première visite (`migrer()` dans `_base.php`). **Mettez l’API à jour avant le site** : tant qu’elle est ancienne, l’espace enseignant cache les niveaux.
 
 Les quiz téléversés peuvent contenir plusieurs fichiers (HTML, JS, CSS, JSON, images, sons, vidéos, polices) : ils sont tous publiés. Les fichiers **PHP** sont gardés dans GitHub mais **ne s'exécutent pas** sur le site (GitHub Pages est statique).
 
@@ -90,12 +110,13 @@ Pour relancer le site à la main : onglet **Actions › Site de la classe › Ru
 - `.github/workflows/site.yml` : l’action qui reconstruit et publie le site.
 - `.github/scripts/assembler.py` : le script qui va chercher les fichiers des branches et crée `contenu.json`, la liste lue par la page d’accueil et par les quiz. Il saute les fichiers masqués et ceux dont la date de publication n’est pas arrivée.
 - `masques.json` : fichiers et dossiers masqués, publications programmées (géré par l’espace enseignant).
+- `revision.html` : la révision du jour de l’élève (`commun/revision.js`).
 - `fiche.html` et `commun/` : la page des fiches interactives, leur moteur, le mot de passe d’entrée (`commun/acces.js`) et le suivi des résultats.
 - `admin/` : l’espace enseignant. `api/` : le serveur de la classe (o2switch).
 
 Pour tester l’assembleur avec des branches locales : `PREFIXE_REF= python .github/scripts/assembler.py`, puis servir le dossier `_site`.
 
-## Les applications (Android et Windows)
+## Les applications (Android, Windows et iPad)
 
 Le dossier `apps/` contient deux applications qui ouvrent le site en ligne (https://classemadameedith.net) dans leur propre fenêtre. Elles n’ont pas besoin d’être refaites quand un document est ajouté : seul un changement de l’application elle-même demande une nouvelle version. Le dossier `apps/` n’est pas publié sur le site.
 
@@ -115,3 +136,22 @@ La page d’accueil relit aussi la liste des documents toutes les ~6 minutes : u
 Elles ouvrent l’espace enseignant et se téléchargent **seulement** depuis l’onglet **Applications** de `/admin/`. La connexion se fait comme sur le site (jeton GitHub) ; « Se souvenir sur cet appareil » est conservé lors des mises à jour tant que l’identifiant de l’application (`net.classemadameedith.pratiquetoi.admin`, nom « Pratique-toi Admin ») et la clé de signature Android ne changent pas.
 
 **Publier une version enseignant** : changez la version (`apps/android/android/app/build.gradle` → variante `admin` : `versionCode` + 1 et `versionName` ; `apps/android/android/app/src/admin/assets/capacitor.config.json` → `appendUserAgent` ; `apps/desktop/electron-builder.admin.json` → `extraMetadata.version` et `pratique`), construisez, puis créez sur GitHub un **brouillon** de release (bouton *Save draft*, **jamais** *Publish*) nommé `Admin 1.0.1`, avec `Pratique-toi-Admin-<version>.apk` et `Pratique-toi-Admin-Setup-<version>.exe`. Un brouillon n’est visible qu’avec un droit d’écriture sur le dépôt : les élèves ne le voient pas. L’onglet *Applications* demande le lien de téléchargement au serveur de la classe (`admin.php?a=appli_lien`).
+
+### Les applications iPad (et iPhone)
+
+Sans rien installer, les élèves peuvent déjà ajouter le site à l’écran d’accueil depuis Safari (*Partager › Sur l’écran d’accueil*) : la page d’accueil et l’onglet *Applications* de `/admin/` l’expliquent sur iPad. Les vraies applications iOS servent seulement si une distribution par TestFlight ou par le gestionnaire d’iPad de l’école (MDM) est voulue.
+
+`apps/ios/` contient les deux variantes Capacitor (`config/eleve.json`, `config/admin.json`, mêmes identifiants que sur Android). **Aucun Mac n’est nécessaire** : le projet Xcode n’est pas gardé dans le dépôt, il est refait à chaque fois par `apps/ios/preparer.sh` sur un Mac de GitHub (`.github/workflows/ios.yml`). Les icônes viennent de `apps/android/assets/` et `assets-admin/`.
+
+- **Construction de contrôle** : automatique à chaque push qui touche `apps/ios/`. Elle vérifie que l’application compile, sans signature et sans rien envoyer à Apple.
+- **Envoyer sur TestFlight** : onglet **Actions › Applications iOS › Run workflow**, choisir la variante et cocher *Envoyer sur TestFlight*.
+- **Version** : `version` dans `apps/ios/package.json` (et `appendUserAgent` dans `config/*.json`). Le numéro de build est calculé tout seul.
+
+**Réglage à faire une seule fois** (compte Apple Developer, 99 $ US/an) :
+
+1. Sur https://appstoreconnect.apple.com › *Apps* › **+**, créer les deux applications avec les identifiants `net.classemadameedith.pratiquetoi` et `net.classemadameedith.pratiquetoi.admin` (s’ils ne sont pas proposés, les créer d’abord dans *Certificates, Identifiers & Profiles › Identifiers*).
+2. *Users and Access › Integrations › App Store Connect API* : créer une clé avec l’accès **Admin** (nécessaire pour que GitHub crée lui-même le certificat de distribution). Télécharger le fichier `AuthKey_XXXX.p8` (téléchargeable une seule fois) et noter le *Key ID* et l’*Issuer ID*.
+3. Le *Team ID* est sur https://developer.apple.com/account › *Membership details*.
+4. Sur GitHub, *Settings › Secrets and variables › Actions › New repository secret* : `APPSTORE_KEY_ID`, `APPSTORE_ISSUER_ID`, `APPSTORE_KEY_P8` (tout le contenu du fichier .p8, lignes BEGIN/END comprises) et `APPLE_TEAM_ID`.
+
+L’application enseignante demande un jeton GitHub : la garder en TestFlight (testeurs internes) ou en distribution privée, jamais sur l’App Store public.

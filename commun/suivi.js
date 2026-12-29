@@ -100,12 +100,18 @@ async function viderFile(){
 const choisirProfil=m=>window.PratiqueAcces&&PratiqueAcces.choisirProfil?PratiqueAcces.choisirProfil(m).then(id=>{majPuce();return id}):demanderIdentite();
 /* Activités réussies, séparées par élève (appareils partagés). */
 const cleFaits=id=>'pt_faits:'+(id?(id.apercu?'apercu':'e'+id.eleve):'anonyme');
+const cleDates=id=>cleFaits(id).replace('pt_faits:','pt_faits_quand:');
+/* Jours où l'élève a travaillé (date locale), pour la série de jours de « Mon coin ». Gardé sur l'appareil seulement. */
+const jourLocal=d=>{const t=d||new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+const cleJours=id=>cleFaits(id).replace('pt_faits:','pt_jours:');
+function marquerJour(id){id=id||lire(CLE);if(!id)return;const l=lire(cleJours(id))||[],j=jourLocal();if(!l.includes(j)){l.push(j);ecrire(cleJours(id),l.slice(-120))}}
 async function envoyer(d){
   let id=lire(CLE);
   if(!id)id=await choisirProfil();
   if(!id){toast('Résultat non envoyé (pas de prénom choisi).');return false}
   const activite=d.activite||activiteCourante();
   const faits=lire(cleFaits(id))||{};faits[activite]=Math.round((+d.score||0)/(+d.total||1)*100);ecrire(cleFaits(id),faits);
+  const dates=lire(cleDates(id))||{};dates[activite]=new Date().toISOString();ecrire(cleDates(id),dates);marquerJour(id);
   if(id.apercu){toast('Mode aperçu : résultat non envoyé.');return false}
   const r={code:id.code,eleve:id.eleve,activite,titre:d.titre||document.title,matiere:d.matiere||matiereDe(activite),type:d.type||'quiz',
     score:+d.score||0,total:+d.total||0,duree:Math.round(d.duree||0),reponses:(d.reponses||[]).slice(0,200)};
@@ -122,12 +128,12 @@ function majPuce(){
   styles();const id=lire(CLE);
   if(!puce){puce=document.createElement('div');puce.className='pts-chip';document.body.appendChild(puce)}
   puce.classList.toggle('apercu',!!(id&&id.apercu));
-  puce.innerHTML=id?`<span>${PERSO}${id.apercu?'Aperçu enseignante':esc(id.nom)}</span><button type="button">Changer</button>`:`<span>Pas connecté</span><button type="button">Choisir mon prénom</button>`;
+  puce.innerHTML=id?`<span>${PERSO}${id.apercu?'Aperçu : '+esc(id.nom):esc(id.nom)}</span><button type="button">Changer</button>`:`<span>Pas connecté</span><button type="button">Choisir mon prénom</button>`;
   puce.querySelector('button').onclick=()=>choisirProfil();
 }
 
 window.PratiqueSuivi={API,envoyer,demanderIdentite:choisirProfil,identite:()=>lire(CLE),activiteCourante,
-  faits:()=>lire(cleFaits(lire(CLE)))||{},
+  faits:()=>lire(cleFaits(lire(CLE)))||{},faitsQuand:()=>lire(cleDates(lire(CLE)))||{},jours:()=>lire(cleJours(lire(CLE)))||[],marquerJour,jourLocal,
   deconnecter:()=>{ecrire(CLE,null);majPuce()}};
 const pret=()=>{majPuce();viderFile()};
 document.readyState==='loading'?document.addEventListener('DOMContentLoaded',pret):pret();

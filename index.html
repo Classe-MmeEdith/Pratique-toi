@@ -8,7 +8,15 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#14213d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pratique-toi">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="167x167" href="apple-touch-icon-167x167.png">
+<link rel="apple-touch-icon" sizes="152x152" href="apple-touch-icon-152x152.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -113,6 +121,17 @@ input[type=search]{min-height:48px;width:min(300px,100%);border:2px solid var(--
 .afaire li{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
 .afaire li.fait .btn{background:#2E7D32}
 </style>
+<style>
+#coin{max-width:1180px;margin:22px auto 0;padding:0 max(4vw,16px)}
+.coin{border-radius:18px;padding:16px 18px;background:var(--card);border:2px solid var(--line);display:grid;gap:14px}
+.coin h2{font-size:26px}
+.coin-h{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between}
+.coin-n{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0;padding:0;list-style:none;color:var(--muted);font-weight:700}
+.coin-n b{font:800 24px/1 "Baloo 2",sans-serif;color:var(--ink);margin-right:4px}
+.coin-r{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.coin-r p{margin:0}
+</style>
+<section id="coin" aria-label="Mon coin" hidden></section>
 <section id="classe" aria-label="Messages et devoirs" hidden></section>
 <style>
 #appli{max-width:1180px;margin:18px auto 0;padding:0 max(4vw,16px)}
@@ -145,6 +164,7 @@ dialog.visio::backdrop{background:rgba(10,14,24,.65)}
 </dialog>
 
 <script src="commun/suivi.js"></script>
+<script src="commun/revision.js"></script>
 <script src="commun/application.js" defer></script>
 <script>
 {
@@ -241,7 +261,7 @@ function carte(f,k){
 }
 
 function dessinerPanneau(){
-  const m=data.matieres.find(x=>ID(x)===cle);
+  const m=data.matieres.find(x=>ID(x)===cle);if(!m)return;
   panneau.style.setProperty('--c',m.couleur);panneau.setAttribute('aria-labelledby','t-'+ID(m));
   let h=`<div class="tete"><h2>${esc(m.nom)}</h2>`;
   if(!m.present){
@@ -285,18 +305,27 @@ document.getElementById('vfermer').onclick=()=>visio.close();
 visio.addEventListener('close',()=>{document.getElementById('vcorps').innerHTML=''});
 visio.addEventListener('click',e=>{if(e.target===visio)visio.close()});
 
+/* Seulement les matières du niveau de l'élève (choisi par le mot de passe de sa classe). Rien avant l'entrée du mot de passe. */
+const niveau=()=>window.PratiqueAcces&&PratiqueAcces.niveau?PratiqueAcces.niveau():4;
+function duNiveau(d){
+  const n=niveau();
+  return Object.assign({},d,{niveau:n,matieres:(d.matieres||[]).filter(m=>(+m.niveau||4)===n),
+    classe:!n?'Le site de la classe':n===4?d.classe:'La classe de '+PratiqueAcces.nomsNiveaux[n]});
+}
+let brut=null;
 function demarrer(d){
-  data=d;
+  brut=d;data=d=duNiveau(d);
   document.getElementById('titre').textContent=d.classe||'Le site de la classe';
   if(d.description)document.getElementById('desc').textContent=d.description;
   document.title=d.classe||'Le site de la classe';
   if(d.genere)document.getElementById('maj').textContent='Mis à jour le '+quand(d.genere);
-  if(d.demo){const b=document.createElement('p');b.className='demo';b.textContent='Aperçu avec des exemples : publiez le site avec l’action GitHub pour voir vos vrais fichiers.';panneau.before(b)}
+  if(d.demo&&!document.querySelector('.demo')){const b=document.createElement('p');b.className='demo';b.textContent='Aperçu avec des exemples : publiez le site avec l’action GitHub pour voir vos vrais fichiers.';panneau.before(b)}
   const h=location.hash.slice(1);
+  if(!d.matieres.length){cle='';casiers.innerHTML='';panneau.innerHTML=d.niveau?'<p class="vide">'+ILLU_VIDE+'Il n’y a pas encore de document pour ta classe. Reviens bientôt !</p>':'';return}
   choisir(d.matieres.some(m=>ID(m)===h)?h:ID(d.matieres[0]));
 }
 /* Changement d'élève : badges « Fait » et devoirs de ce profil. */
-addEventListener('pt-identite',()=>{if(data){dessinerPanneau();tableauClasse()}});
+addEventListener('pt-identite',()=>{if(brut){demarrer(brut);monCoin();tableauClasse()}});
 window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(data&&h!==cle&&data.matieres.some(m=>ID(m)===h))choisir(h)});
 
 /* Sans Internet (page gardée en cache, surtout dans l'application) : pas d'exemples trompeurs, un message clair. */
@@ -307,7 +336,8 @@ async function rafraichir(){
   if(document.hidden||!data||data.demo)return;
   let d;try{const r=await fetch('contenu.json',{cache:'no-store'});if(!r.ok)return;d=await r.json()}catch(e){return}
   if(!d||d.genere===data.genere)return;
-  data=d;
+  brut=d;data=d=duNiveau(d);
+  if(!d.matieres.length||!cle){demarrer(brut);return}
   if(d.genere)document.getElementById('maj').textContent='Mis à jour le '+quand(d.genere);
   if(!d.matieres.some(m=>ID(m)===cle))cle=ID(d.matieres[0]);
   const garde=cherche,f=filtre;dessinerCasiers();dessinerPanneau();cherche=garde;filtre=f;
@@ -315,21 +345,51 @@ async function rafraichir(){
 }
 setInterval(rafraichir,6*60*1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)rafraichir()});
-fetch('contenu.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(demarrer).catch(()=>navigator.onLine===false?horsLigne():demarrer(DEMO)).then(tableauClasse);
+fetch('contenu.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(demarrer).catch(()=>navigator.onLine===false?horsLigne():demarrer(DEMO)).then(async()=>{
+  if(window.PratiqueAcces){await PratiqueAcces.pret();if(brut&&data.niveau!==niveau())demarrer(brut)}
+  monCoin();tableauClasse();
+});
+
+/* « Mon coin » : progrès de l'élève et révision du jour (commun/revision.js). Gardé sur l'appareil, rien n'est envoyé. */
+function monCoin(){
+  const zone=document.getElementById('coin');if(!zone||!window.PratiqueRevision||!window.PratiqueSuivi||!data)return;
+  const id=PratiqueSuivi.identite(),fait=faits(),R=PratiqueRevision;
+  const tous=data.matieres.flatMap(m=>m.fichiers.map(f=>Object.assign({m},f))),l=tous.filter(f=>fait[f.chemin]!==undefined);
+  const dues=R.dues().length,m=R.maitrisees(),j=R.serie(PratiqueSuivi.jours());
+  if(!id||(!l.length&&!R.total()&&!m)){zone.hidden=true;return}
+  const reussies=l.filter(f=>fait[f.chemin]>=80).length,refaire=l.filter(f=>fait[f.chemin]<70).sort((a,b)=>fait[a.chemin]-fait[b.chemin]).slice(0,3);
+  const s=(n,un,plus)=>`<li><b>${n}</b>${n>1?plus:un}</li>`;
+  zone.innerHTML=`<div class="coin"><div class="coin-h"><h2>${id.apercu?'Mon coin':'Bonjour '+esc(id.nom.split(' ')[0])+' !'}</h2>
+    <ul class="coin-n">${s(l.length,'activité faite','activités faites')}${s(reussies,'réussie à 80 % ou plus','réussies à 80 % ou plus')}${m?s(m,'question maîtrisée','questions maîtrisées'):''}${j>1?s(j,'','jours de suite'):''}</ul></div>
+    <div class="coin-r">${dues?`<a class="btn" href="revision.html" style="--c:#1F5FBF">Ma révision du jour</a><p>${dues} question${dues>1?'s':''} à revoir, prise${dues>1?'s':''} dans tes fiches.</p>`
+      :`<p>${R.total()?COCHE+' Révision terminée pour aujourd’hui. Bravo !':'Aucune question à revoir pour l’instant.'}</p>`}</div>
+    ${refaire.length?`<div class="coin-r"><p><b>À refaire pour progresser :</b></p>${refaire.map(f=>`<a class="btn alt" href="${esc(f.type==='fiche'?lienFiche(f):urlDe(f.chemin))}">${esc(titreDe(f))} · ${fait[f.chemin]} %</a>`).join('')}</div>`:''}</div>`;
+  zone.hidden=false;
+}
+/* Retour d'un quiz ou d'une fiche (page gardée en mémoire) : mettre les progrès à jour. */
+addEventListener('pageshow',e=>{if(e.persisted&&data){dessinerPanneau();monCoin();tableauClasse()}});
+addEventListener('focus',()=>{if(data)monCoin()});
 
 /* Annonces et devoirs de l'enseignante (API o2switch). Rien ne s'affiche si l'API ne répond pas. */
 async function tableauClasse(){
   const zone=document.getElementById('classe');if(!zone||!window.PratiqueSuivi)return;
-  let d;try{const r=await fetch(PratiqueSuivi.API+'/public.php');if(!r.ok)return;d=await r.json()}catch(e){return}
+  /* Le code choisit la classe ; l'élève permet de recevoir ses devoirs de soutien. */
+  const code=window.PratiqueAcces?PratiqueAcces.code():'',moi=PratiqueSuivi.identite();
+  if(window.PratiqueAcces&&!code)return;
+  const adresse=code?'?'+new URLSearchParams({code,eleve:(moi&&moi.eleve)||0}):'';
+  let d;try{const r=await fetch(PratiqueSuivi.API+'/public.php'+adresse,{cache:'no-store'});if(!r.ok)return;d=await r.json()}catch(e){return}
   const tous=data?data.matieres.flatMap(m=>m.fichiers.map(f=>Object.assign({m},f))):[];
-  const fait=faits(),auj=new Date().toISOString().slice(0,10);
+  /* Un devoir de soutien porte souvent sur une activité déjà faite : il faut la refaire après la date où il est donné. */
+  const deja=faits(),quandFait=PratiqueSuivi.faitsQuand?PratiqueSuivi.faitsQuand():{},fait={};
+  (d.devoirs||[]).forEach(x=>{if(deja[x.activite]!==undefined&&(!x.cible||(quandFait[x.activite]||'')>=x.cree_le))fait[x.activite]=1});
+  const auj=new Date().toISOString().slice(0,10);
   let h='';
   (d.annonces||[]).forEach(a=>{h+=`<div class="annonce" role="note"><b>${MEGAPHONE} Message de ton enseignante</b><p>${esc(a.texte)}</p></div>`});
   const dv=(d.devoirs||[]).filter(x=>x.echeance>=auj);
   if(dv.length)h+=`<div class="afaire"><h3>À faire</h3><ul>${dv.map(x=>{const f=tous.find(t=>t.chemin===x.activite);const href=!f?'#':f.type==='fiche'?lienFiche(f):urlDe(f.chemin);
     const jours=Math.round((new Date(x.echeance+'T12:00')-new Date(auj+'T12:00'))/864e5);
     return `<li class="${fait[x.activite]?'fait':''}"><a class="btn" href="${esc(href)}" style="--c:${esc(f?f.m.couleur:'#14213d')}">${fait[x.activite]?COCHE:''}${esc(x.titre)}</a>
-    <span>${f?esc(f.m.nom)+' · ':''}${jours<=0?'<b>aujourd’hui</b>':jours===1?'<b>demain</b>':'pour le '+quand(x.echeance+'T12:00')}${x.consigne?' — '+esc(x.consigne):''}</span></li>`}).join('')}</ul></div>`;
+    <span>${f?esc(f.m.nom)+' · ':''}${jours<=0?'<b>aujourd’hui</b>':jours===1?'<b>demain</b>':'pour le '+quand(x.echeance+'T12:00')}${x.consigne?' — '+esc(x.consigne):''}${x.cible?' <b>· choisi pour toi</b>':''}</span></li>`}).join('')}</ul></div>`;
   zone.innerHTML=h;zone.hidden=!h;
 }
 }

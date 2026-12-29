@@ -1,0 +1,131 @@
+# Applications iPad / iPhone (Capacitor) : construites sur un Mac de GitHub, aucun Mac nécessaire à la maison.
+# - À chaque push qui touche apps/ios/ (ou les images des applications) : construction de contrôle pour le
+#   simulateur, sans signature. Ça vérifie que le projet compile ; rien n'est envoyé à Apple.
+# - Lancement à la main (onglet Actions › Applications iOS › Run workflow) avec « Envoyer sur TestFlight » coché :
+#   signe l'application avec le compte Apple Developer et l'envoie sur TestFlight.
+#   Il faut d'abord les 4 secrets décrits dans le README (section « Les applications iPad »).
+name: Applications iOS
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/ios/**'
+      - 'apps/android/assets/**'
+      - 'apps/android/assets-admin/**'
+      - 'apps/android/www/**'
+      - '.github/workflows/ios.yml'
+  workflow_dispatch:
+    inputs:
+      variante:
+        description: Quelle application
+        type: choice
+        options: [les deux, eleve, admin]
+        default: les deux
+      testflight:
+        description: Envoyer sur TestFlight (sinon, simple construction de contrôle)
+        type: boolean
+        default: false
+
+concurrency:
+  group: applications-ios-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  construire:
+    name: iOS (${{ matrix.variante }})
+    runs-on: macos-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        variante: ${{ fromJSON(inputs.variante == 'eleve' && '["eleve"]' || inputs.variante == 'admin' && '["admin"]' || '["eleve","admin"]') }}
+    defaults:
+      run:
+        working-directory: apps/ios
+    env:
+      ESPACE: ${{ github.workspace }}/apps/ios/ios/App/App.xcworkspace
+    steps:
+      - uses: actions/checkout@v4
+
+      # Apple exige le SDK iOS le plus récent pour TestFlight et l'App Store.
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: apps/ios/package-lock.json
+
+      - name: Installer Capacitor
+        run: npm ci --no-audit --no-fund
+
+      - name: Préparer le projet Xcode (${{ matrix.variante }})
+        run: bash preparer.sh "${{ matrix.variante }}"
+
+      # Version affichée = « version » de apps/ios/package.json ; numéro de build = toujours plus grand
+      # d'une exécution à l'autre (Apple refuse deux envois avec le même numéro).
+      - name: Numéros de version
+        run: |
+          echo "VERSION=$(node -p "require('./package.json').version")" >> "$GITHUB_ENV"
+          echo "BUILD=$(( ${{ github.run_number }} * 10 + ${{ github.run_attempt }} ))" >> "$GITHUB_ENV"
+
+      - name: Construction de contrôle (simulateur, sans signature)
+        if: ${{ !inputs.testflight }}
+        run: |
+          set -o pipefail
+          xcodebuild -workspace "$ESPACE" -scheme App -configuration Release \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD" \
+            CODE_SIGNING_ALLOWED=NO -quiet build
+          echo "Construction réussie : ${{ matrix.variante }} $VERSION ($BUILD)." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Signer et envoyer sur TestFlight
+        if: ${{ inputs.testflight }}
+        env:
+          CLE_ID: ${{ secrets.APPSTORE_KEY_ID }}
+          CLE_EMETTEUR: ${{ secrets.APPSTORE_ISSUER_ID }}
+          CLE_P8: ${{ secrets.APPSTORE_KEY_P8 }}
+          EQUIPE: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          set -euo pipefail
+          for s in CLE_ID CLE_EMETTEUR CLE_P8 EQUIPE; do
+            if [ -z "${!s}" ]; then
+              echo "::error::Secret manquant. Voir le README, section « Les applications iPad » : APPSTORE_KEY_ID, APPSTORE_ISSUER_ID, APPSTORE_KEY_P8, APPLE_TEAM_ID."
+              exit 1
+            fi
+          done
+          CLE="$RUNNER_TEMP/AuthKey_$CLE_ID.p8"
+          printf '%s\n' "$CLE_P8" > "$CLE"
+          trap 'rm -f "$CLE"' EXIT
+          AUTH=(-allowProvisioningUpdates -authenticationKeyPath "$CLE" -authenticationKeyID "$CLE_ID" -authenticationKeyIssuerID "$CLE_EMETTEUR")
+
+          # Archive signée (signature automatique : Xcode crée lui-même certificat et profil avec la clé API).
+          xcodebuild -workspace "$ESPACE" -scheme App -configuration Release \
+            -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            DEVELOPMENT_TEAM="$EQUIPE" CODE_SIGN_STYLE=Automatic \
+            MARKETING_VERSION="$VERSION" CURRENT_PROJECT_VERSION="$BUILD" \
+            "${AUTH[@]}" -quiet archive
+
+          # Export avec destination « upload » : l'archive part directement sur App Store Connect / TestFlight.
+          cat > "$RUNNER_TEMP/export.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+          <key>method</key><string>app-store-connect</string>
+          <key>destination</key><string>upload</string>
+          <key>teamID</key><string>$EQUIPE</string>
+          <key>signingStyle</key><string>automatic</string>
+          <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          EOF
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/export.plist" -exportPath "$RUNNER_TEMP/export" \
+            "${AUTH[@]}"
+
+          echo "Envoyée sur TestFlight : ${{ matrix.variante }} $VERSION ($BUILD). Apple la traite en 5 à 30 minutes." >> "$GITHUB_STEP_SUMMARY"

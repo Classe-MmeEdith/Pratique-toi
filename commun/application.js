@@ -23,6 +23,19 @@
 
   const ua=navigator.userAgent;
   const dansAppli=(ua.match(/PratiqueToiApp\/([\d.]+)/)||[])[1]||'';
+  /* iPad et iPhone : les iPad récents se présentent comme un Mac avec écran tactile. */
+  const iOS=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  /* Sur iPad, le site s'installe depuis Safari (« Sur l'écran d'accueil ») : jamais de .apk ni de .exe. */
+  if(iOS){
+    const installee=navigator.standalone===true||(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches);
+    if(!dansAppli&&!installee){
+      zone.innerHTML=`<div class="appli-boite"><div><h3>Installer Pratique-toi sur l’iPad</h3>
+        <p>Dans Safari, touche le bouton <b>Partager</b> (le carré avec une flèche vers le haut), puis <b>Sur l’écran d’accueil</b>. L’icône de la classe s’ajoutera à tes applications.</p></div></div>`;
+      zone.hidden=false;
+    }
+    return;
+  }
+
   const android=/Android/i.test(ua), windows=/Windows/i.test(ua);
 
   const lire=()=>{try{return JSON.parse(localStorage.getItem(CLE))||{}}catch(e){return {}}};

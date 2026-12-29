@@ -12,7 +12,7 @@ const tri=(a,b)=>a.localeCompare(b,'fr',{numeric:true,sensitivity:'base'});
 const AFFICHE=/(\.(pdf|html?|png|jpe?g|gif|webp|svg)|\.fiche\.json)$/i;
 /* Ressources copiées sur le site sans être listées (scripts, styles, sons… des quiz) ; fichiers texte modifiables dans l'éditeur. */
 const RESSOURCE=/\.(m?js|css|json|txt|mp3|wav|ogg|m4a|mp4|webm|woff2?|ttf|otf)$/i,TEXTE=/\.(html?|css|m?js|json|md|txt|svg|php)$/i;
-const RACINE=/^(index\.html|matieres\.json|contenu\.json|masques\.json|fiche\.html)$/i;
+const RACINE=/^(index\.html|matieres\.json|contenu\.json|masques\.json|fiche\.html|revision\.html)$/i;
 const b64txt=s=>{const o=new TextEncoder().encode(s);let b='';for(let i=0;i<o.length;i+=8192)b+=String.fromCharCode(...o.subarray(i,i+8192));return btoa(b)};
 const txtb64=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g,'')),c=>c.charCodeAt(0)));
 const b64=f=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.onerror=ko;r.readAsDataURL(f)});
@@ -27,7 +27,13 @@ const ICO={ok:ico('<path d="M4 12.5l5 5L20 6.5"/>'),
 
 const A=window.ADM={O,R,API,esc,enc,taille,tri,b64txt,txtb64,slug,aujourdhui,AFFICHE,RESSOURCE,TEXTE,ICO,b64,
   jeton:sessionStorage.jeton||localStorage.jeton||'',cfg:null,defaut:'main',masques:{masques:[],programmes:[]},contenu:null,
-  onglets:{},ordre:[],courant:'',attente:0};
+  onglets:{},ordre:[],courant:'',attente:0,
+  /* Niveau (classe) ouvert dans l'espace enseignant ; une matière sans « niveau » est de la 4e année. */
+  NIVEAUX:{1:'1re année',2:'2e année',3:'3e année',4:'4e année',5:'5e année',6:'6e année'},niveau:4,niveauxOk:false};
+A.niveauDe=m=>+m.niveau||4;
+A.mats=()=>A.cfg.matieres.filter(m=>A.niveauDe(m)===A.niveau);
+A.changerNiveau=(n,onglet)=>{A.niveau=A.niveauxOk&&A.NIVEAUX[n]?+n:4;try{localStorage.pt_admin_niveau=A.niveau}catch(e){}
+  const s=document.querySelector('#niv');if(s)s.value=A.niveau;br=null;dos='';recherche='';A.ouvrirOnglet(onglet||A.courant)};
 
 /* ---------- API GitHub ---------- */
 async function gh(p,o={}){
@@ -58,7 +64,7 @@ A.sauverCfg=msg=>A.valider(msg,[{path:'matieres.json',b64:b64txt(JSON.stringify(
 
 /* ---------- API de la classe (o2switch) ---------- */
 A.api=async(a,corps,params={})=>{
-  const q=new URLSearchParams(Object.assign({a},params));
+  const q=new URLSearchParams(Object.assign({a,niveau:A.niveau},params));
   const r=await fetch(API+'/admin.php?'+q,{method:corps?'POST':'GET',headers:{'X-Jeton':A.jeton,...(corps?{'Content-Type':'application/json'}:{})},body:corps?JSON.stringify(corps):undefined});
   if(a==='export'&&r.ok)return r.blob();
   const j=await r.json().catch(()=>({erreur:'Réponse illisible du serveur ('+r.status+').'}));
@@ -72,9 +78,11 @@ A.installer=async()=>{
 };
 A.chargerContenu=async()=>{try{A.contenu=await (await fetch('../contenu.json',{cache:'no-store'})).json()}catch(e){A.contenu={matieres:[]}}return A.contenu};
 /* Liste de toutes les activités (fiches et quiz) publiées sur le site, pour les devoirs et les titres du tableau de bord. */
-A.activites=()=>(A.contenu?.matieres||[]).flatMap(m=>(m.fichiers||[]).filter(f=>f.type==='fiche'||f.type==='html')
+A.activites=()=>(A.contenu?.matieres||[]).filter(m=>A.niveauDe(m)===A.niveau).flatMap(m=>(m.fichiers||[]).filter(f=>f.type==='fiche'||f.type==='html')
   .map(f=>({chemin:f.chemin,titre:f.titre||f.nom.replace(/\.(fiche\.json|html?)$/i,'').replace(/[_-]+/g,' '),matiere:m.id,nomMatiere:m.nom,couleur:m.couleur,type:f.type})));
 A.nomMatiere=id=>(A.cfg?.matieres||[]).find(m=>m.id===id)?.nom||id||'—';
+
+A.sansMatiere=()=>`<p class="vide">La ${esc(A.NIVEAUX[A.niveau])} n’a pas encore de matière. Créez-les en un clic dans l’onglet <b>Niveaux</b>, ou une par une dans l’onglet <b>Matières</b>.</p>`;
 
 /* ---------- messages ---------- */
 A.erreur=e=>{const p=document.createElement('p');p.className='err';p.setAttribute('role','alert');p.textContent=e.message||String(e);app.prepend(p);app.classList.remove('occ');scrollTo({top:0,behavior:'smooth'})};
@@ -109,8 +117,12 @@ async function ouvrir(){
   try{A.masques=Object.assign({masques:[],programmes:[]},JSON.parse((await A.lire('masques.json')).texte))}catch(e){if(e.status!==404)throw e}
   await A.chargerContenu();
   A.installer().catch(()=>{});
-  barre.innerHTML='<span class="pill" id="st" hidden></span><a class="btn alt" href="../" target="_blank" rel="noopener">Voir le site</a><button class="btn alt" id="sortir" type="button">Se déconnecter</button>';
+  /* Ancien serveur (sans les niveaux) : rester en 4e année, pour ne pas mélanger les classes. */
+  try{await A.api('niveaux');A.niveauxOk=true}catch(e){A.niveauxOk=false}
+  const garde=+localStorage.pt_admin_niveau;A.niveau=A.niveauxOk&&A.NIVEAUX[garde]?garde:4;
+  barre.innerHTML=(A.niveauxOk?`<label class="niv">Niveau <select id="niv">${Object.entries(A.NIVEAUX).map(([n,t])=>`<option value="${n}" ${+n===A.niveau?'selected':''}>${t}</option>`).join('')}</select></label>`:'')+'<span class="pill" id="st" hidden></span><a class="btn alt" href="../" target="_blank" rel="noopener">Voir le site</a><button class="btn alt" id="sortir" type="button">Se déconnecter</button>';
   $('#sortir').onclick=()=>{delete sessionStorage.jeton;delete localStorage.jeton;delete sessionStorage.ptInstalle;A.jeton='';connexion()};
+  if($('#niv'))$('#niv').onchange=e=>A.changerNiveau(+e.target.value);
   nav.hidden=false;
   nav.innerHTML=A.ordre.map(k=>`<button type="button" role="tab" data-o="${k}">${esc(A.onglets[k].titre)}</button>`).join('');
   nav.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>A.ouvrirOnglet(b.dataset.o));
@@ -150,9 +162,12 @@ const programme=p=>A.masques.programmes.find(x=>x.chemin===cleMasque(p));
 const sansAccent=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const nomValide=n=>n&&!n.split('/').some(x=>!x||x==='..'||x==='.')&&!/[\\:*?"<>|]/.test(n);
 /* Fichiers d'une branche (sans ceux du site lui-même). */
+let fichiersSite=null; /* copie des fichiers de main dans les branches créées à partir de main : à ne pas montrer */
 A.fichiersDe=async branche=>{
+  fichiersSite=fichiersSite||gh('/git/trees/'+encodeURIComponent(A.defaut)+'?recursive=1').then(t=>new Set(t.tree.map(x=>x.path))).catch(()=>{fichiersSite=null;return new Set()});
+  const site=await fichiersSite;
   const t=await gh('/git/trees/'+encodeURIComponent(branche)+'?recursive=1');
-  return t.tree.filter(x=>x.type==='blob'&&!x.path.startsWith('.github/')&&!(!x.path.includes('/')&&RACINE.test(x.path))&&!/^(README\.md|liste-pdf\.yml)$/.test(x.path));
+  return t.tree.filter(x=>x.type==='blob'&&!/^(\.github|\.claude|admin|api|apps|commun)\//.test(x.path)&&!site.has(x.path)&&!(!x.path.includes('/')&&RACINE.test(x.path))&&!/^(README\.md|liste-pdf\.yml)$/.test(x.path));
 };
 /* Petite fenêtre : html du contenu ; renvoie l'élément <dialog> (retiré à la fermeture). */
 A.dialogue=html=>{
@@ -161,13 +176,21 @@ A.dialogue=html=>{
   d.querySelectorAll('[data-fermer]').forEach(b=>b.onclick=()=>d.close());d.showModal();return d;
 };
 
+/* Question avec une réponse écrite. Remplace prompt(), qui n'existe pas dans l'application Windows (Electron). Renvoie null si annulé. */
+A.demander=(titre,valeur='',aide='')=>new Promise(fin=>{
+  const d=A.dialogue(`<h2>${esc(titre)}</h2>${aide?`<p class="info">${esc(aide)}</p>`:''}<input id="dem" value="${esc(valeur)}" aria-label="${esc(titre)}" autocomplete="off">
+    <p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="dem-ok" type="button">Valider</button><button class="btn alt" type="button" data-fermer>Annuler</button></p>`);
+  let r=null;const i=d.querySelector('#dem'),ok=()=>{r=i.value;d.close()};
+  d.querySelector('#dem-ok').onclick=ok;i.onkeydown=e=>{if(e.key==='Enter')ok()};d.addEventListener('close',()=>fin(r));i.select();
+});
+
 async function charger(m,garder){
   br=m;if(!garder){dos='';recherche=''}arbre=null;dessiner();
   try{arbre=await A.fichiersDe(m.branche)}catch(e){if(e.status!==404)throw e;arbre='absente'}
   dessiner();
 }
 function dessiner(){
-  let h=`<nav class="casiers" aria-label="Matières">${A.cfg.matieres.map((m,i)=>`<button class="casier${m.masquee?' masq':''}" type="button" style="--c:${esc(m.couleur)}" aria-pressed="${m===br}" data-m="${i}">${esc(m.nom)}</button>`).join('')}</nav><section class="zone" style="--c:${esc(br.couleur)}">`;
+  let h=`<nav class="casiers" aria-label="Matières">${A.mats().map((m,i)=>`<button class="casier${m.masquee?' masq':''}" type="button" style="--c:${esc(m.couleur)}" aria-pressed="${m===br}" data-m="${i}">${esc(m.nom)}</button>`).join('')}</nav><section class="zone" style="--c:${esc(br.couleur)}">`;
   const pre=recherche?'':dos?dos+'/':'';let sous=[],fich=[];
   if(arbre==='absente')h+=`<p class="vide">La branche <code>${esc(br.branche)}</code> n’existe pas encore. Recréez-la depuis l’onglet <b>Matières</b>.</p>`;
   else if(!arbre)h+='<p class="vide">Chargement…</p>';
@@ -201,7 +224,7 @@ function dessiner(){
   }
   app.innerHTML=h+'</section><p class="info" style="margin-top:18px">Un fichier masqué reste dans GitHub mais n’apparaît plus sur le site après la prochaine mise à jour (1 à 2 minutes). Un fichier programmé apparaît automatiquement le matin de la date choisie. Les ressources (scripts, styles, sons, vidéos, polices…) sont copiées sur le site pour les quiz, sans apparaître dans la liste des élèves.</p>';
   const q=s=>app.querySelectorAll(s);
-  q('[data-m]').forEach(b=>b.onclick=()=>A.sur(charger(A.cfg.matieres[+b.dataset.m])));
+  q('[data-m]').forEach(b=>b.onclick=()=>A.sur(charger(A.mats()[+b.dataset.m])));
   q('[data-d]').forEach(b=>b.onclick=()=>{dos=b.dataset.d;recherche='';dessiner()});
   q('[data-o]').forEach(b=>b.onclick=()=>{dos=pre+sous[+b.dataset.o];dessiner()});
   q('[data-s]').forEach(b=>b.onclick=()=>{const f=fich[+b.dataset.s];if(confirm(`Supprimer « ${f.path.slice(pre.length)} » ?`))A.sur(lot('Suppression de '+f.path,[{path:f.path,del:1}]))});
@@ -271,11 +294,11 @@ function reporterMasques(avant,apres){
   return change;
 }
 function deplacer(f){
-  const autres=A.cfg.matieres.filter(m=>m.branche!==br.branche);
+  const autres=A.cfg.matieres.filter(m=>m.branche!==br.branche).sort((a,b)=>(A.niveauDe(b)===A.niveau)-(A.niveauDe(a)===A.niveau));
   if(!autres.length)return A.erreur(new Error('Il n’y a pas d’autre matière.'));
   const nom=f.path.split('/').pop(),dossier=f.path.split('/').slice(0,-1).join('/');
   const d=A.dialogue(`<h2>Déplacer « ${esc(nom)} »</h2><p class="info">Le fichier est ajouté à l’autre matière, puis retiré de ${esc(br.nom)}.</p>
-    <div class="rang"><label>Vers la matière<select id="dp-m">${autres.map((m,i)=>`<option value="${i}">${esc(m.nom)}</option>`).join('')}</select></label>
+    <div class="rang"><label>Vers la matière<select id="dp-m">${autres.map((m,i)=>`<option value="${i}">${esc(m.nom)}${A.niveauDe(m)===A.niveau?'':' ('+A.NIVEAUX[A.niveauDe(m)]+')'}</option>`).join('')}</select></label>
     <label>Dossier<input id="dp-d" value="${esc(dossier)}" placeholder="(racine de la matière)"></label></div>
     <p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="dp-ok" type="button">Déplacer</button><button class="btn alt" type="button" data-fermer>Annuler</button></p>`);
   d.querySelector('#dp-ok').onclick=()=>{const m=autres[+d.querySelector('#dp-m').value],ds=d.querySelector('#dp-d').value.trim().replace(/^\/+|\/+$/g,'');
@@ -317,7 +340,7 @@ A.ajouterSuivi=t=>{
 function televerserQuiz(){
   let choisis=[];
   const d=A.dialogue(`<h2>Téléverser un quiz</h2><p class="info">Un quiz fait de plusieurs fichiers (page HTML, scripts, styles, images, sons…). Les sous-dossiers sont conservés. Il faut au moins une page .html.</p>
-    <div class="rang"><label>Matière<select id="qz-m">${A.cfg.matieres.map((m,i)=>`<option value="${i}" ${m.branche===br.branche?'selected':''}>${esc(m.nom)}</option>`).join('')}</select></label>
+    <div class="rang"><label>Matière<select id="qz-m">${A.mats().map((m,i)=>`<option value="${i}" ${m.branche===br.branche?'selected':''}>${esc(m.nom)}</option>`).join('')}</select></label>
     <label>Dossier<input id="qz-d" value="Quiz"></label></div>
     <div class="rang"><label class="depot"><input type="file" id="qz-f" multiple>Choisir des fichiers</label><label class="depot"><input type="file" id="qz-r" webkitdirectory>Choisir un dossier entier</label></div>
     <div id="qz-l" class="aide"></div>
@@ -336,7 +359,7 @@ function televerserQuiz(){
   $d('#qz-f').onchange=e=>{choisis=[...e.target.files];montrer()};
   $d('#qz-r').onchange=e=>{choisis=[...e.target.files];montrer()};
   $d('#qz-ok').onclick=()=>{
-    const m=A.cfg.matieres[+$d('#qz-m').value],ds=$d('#qz-d').value.trim().replace(/^\/+|\/+$/g,''),suivi=$d('#qz-s').checked;
+    const m=A.mats()[+$d('#qz-m').value],ds=$d('#qz-d').value.trim().replace(/^\/+|\/+$/g,''),suivi=$d('#qz-s').checked;
     const fs=choisis.filter(f=>QUIZ_OK.test(f.name));
     if(ds&&!nomValide(ds))return A.erreur(new Error('Dossier invalide.'));
     if(fs.some(f=>/\.php$/i.test(f.name))&&!confirm('Les fichiers .php ne s’exécuteront pas sur le site. Continuer quand même ?'))return;
@@ -359,7 +382,8 @@ function televerserQuiz(){
 }
 
 A.ajouterOnglet('fichiers','Fichiers',async(el,arg)=>{
-  const m=(arg&&A.cfg.matieres.find(x=>x.branche===arg.branche))||br&&A.cfg.matieres.find(x=>x.branche===br.branche)||A.cfg.matieres[0];
+  if(!A.mats().length){el.innerHTML=A.sansMatiere();return}
+  const m=(arg&&A.mats().find(x=>x.branche===arg.branche))||br&&A.mats().find(x=>x.branche===br.branche)||A.mats()[0];
   if(arg&&arg.dossier!=null){br=m;dos=arg.dossier;recherche='';await charger(m,true);return}
   await charger(m,!!(br&&m.branche===br.branche));
 });

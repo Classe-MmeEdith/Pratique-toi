@@ -163,7 +163,8 @@ const nettoyer=n=>n.replace(/[\\/:*?"<>|]+/g,'-').trim();
 
 A.ajouterOnglet('fedit','Éditeur de fichiers',async(el,arg)=>{
   arg=arg||{};
-  const m=A.cfg.matieres.find(x=>x.branche===arg.branche)||A.cfg.matieres[0];
+  if(!A.mats().length){el.innerHTML=A.sansMatiere();return}
+  const m=A.mats().find(x=>x.branche===arg.branche)||A.mats()[0];
   etat={branche:m.branche,dossier:arg.dossier||'',nom:arg.nom||'',texte:'',origine:null,sauve:''};
   if(arg.chemin){
     const r=await A.lire(arg.chemin,m.branche);
@@ -289,7 +290,7 @@ function dessiner(el){
   const ext=extDe(etat.nom)||'html';
   el.innerHTML=`<h2>Éditeur de fichiers</h2>
   <div class="panneau form">
-   <div class="rang"><label>Matière<select id="fe-m">${A.cfg.matieres.map(m=>`<option value="${esc(m.branche)}" ${m.branche===etat.branche?'selected':''}>${esc(m.nom)}</option>`).join('')}</select></label>
+   <div class="rang"><label>Matière<select id="fe-m">${A.mats().map(m=>`<option value="${esc(m.branche)}" ${m.branche===etat.branche?'selected':''}>${esc(m.nom)}</option>`).join('')}</select></label>
    <label>Dossier<input id="fe-d" value="${esc(etat.dossier)}" placeholder="(racine de la matière)"></label></div>
    <div class="rang"><label>Nom du fichier<input id="fe-n" value="${esc(sansExt(etat.nom))}" placeholder="Ex. : quiz-multiplication"></label>
    <label>Type<select id="fe-t">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}" ${k===ext?'selected':''}>${esc(v)} (.${k})</option>`).join('')}</select></label>

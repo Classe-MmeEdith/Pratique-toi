@@ -11,6 +11,10 @@
    Mode aperçu : si l'enseignante est connectée à /admin/ dans ce navigateur (jeton GitHub présent),
    un profil « Enseignante (aperçu) » permet de tout tester sans envoyer de résultat.
 
+   Niveaux (1re à 6e année) : chaque classe a son code, et c'est le code qui choisit la classe. L'élève ne voit que les
+   matières de son niveau ; rien ne lui montre que d'autres niveaux existent. Une page d'une autre classe est bloquée
+   (<meta name="pt-niveau">, ajoutée par l'assembleur). Seule l'enseignante connectée voit la liste des niveaux.
+
    Ce fichier est chargé dans la tête de toutes les pages d'élève : index.html,
    fiche.html et les pages HTML des branches (ajoutées par l'assembleur). */
 (()=>{
@@ -19,11 +23,12 @@ const API=(location.protocol==='http:'?'http:':'https:')+'//api.classemadameedit
 const MEM='pt_acces',SESS='pt_acces_session',ELEVES='pt_eleves',VERIF='pt_acces_verifie',IDENT='pt_identite';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-const lire=(stockage,cle)=>{try{const v=JSON.parse(stockage.getItem(cle)||'null');return v&&typeof v.code==='string'&&v.code?{code:v.code}:null}catch(e){return null}};
+const lire=(stockage,cle)=>{try{const v=JSON.parse(stockage.getItem(cle)||'null');return v&&typeof v.code==='string'&&v.code?{code:v.code,niveau:+v.niveau||4}:null}catch(e){return null}};
 const ecrire=(stockage,cle,v)=>{try{v==null?stockage.removeItem(cle):stockage.setItem(cle,JSON.stringify(v))}catch(e){}};
 const identite=()=>{try{const v=JSON.parse(localStorage.getItem(IDENT)||'null');return v&&(v.eleve||v.apercu)?v:null}catch(e){return null}};
 /* L'enseignante est connectée à l'espace enseignant dans ce navigateur. */
 const enseignante=()=>{try{return !!(localStorage.getItem('jeton')||sessionStorage.getItem('jeton'))}catch(e){return false}};
+const NOMS_NIVEAUX={1:'1re année',2:'2e année',3:'3e année',4:'4e année',5:'5e année',6:'6e année'};
 /* Clé qui sépare les données de chaque élève sur un même appareil. */
 const cleEleve=()=>{const id=identite();return id?(id.apercu?'apercu':'e'+id.eleve):'anonyme'};
 
@@ -96,6 +101,7 @@ function inerter(v){
   }else if(!v&&observateur){observateur.disconnect();observateur=null}
 }
 function deverrouiller(){
+  if(autreClasse()){etapeAutreClasse();return}
   document.documentElement.classList.remove('pt-attente');
   if(portail){portail.remove();portail=null}
   inerter(false);
@@ -119,6 +125,47 @@ function afficherErreur(t){
   if(e){e.textContent=t||'';e.hidden=!t}
 }
 
+/* ---------- enseignante : choisir un niveau (le serveur vérifie le jeton avant de donner les codes) ---------- */
+async function entrerNiveau(n){
+  let jeton='';try{jeton=sessionStorage.getItem('jeton')||localStorage.getItem('jeton')||''}catch(e){}
+  const r=await fetch(API+'/admin.php?a=niveaux',{headers:{'X-Jeton':jeton},cache:'no-store'});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||!Array.isArray(j.niveaux))throw new Error(r.status===401?'Reconnectez-vous à l’espace enseignant.':j.erreur||'Le serveur de la classe ne répond pas.');
+  const code=(j.niveaux.find(x=>+x.niveau===n)||{}).code;if(!code)throw new Error('Ce niveau n’a pas encore de code.');
+  /* Garde « Se souvenir » tel qu'il était sur cet appareil. */
+  memoriser(code,!!lire(localStorage,MEM),n);
+  try{sessionStorage.removeItem(ELEVES)}catch(e){}
+  choisir({code,eleve:0,nom:'Enseignante · '+NOMS_NIVEAUX[n],apercu:true});
+}
+function etapeNiveaux(message){
+  if(!document.body)return;
+  ouvrirPortail().innerHTML=`<div class="pt-boite large">${ILLU_HIBOU}
+    <h1 id="pt-titre">Choisir un niveau</h1>
+    <p>Réservé à l’enseignante. Le site s’ouvre comme pour les élèves de ce niveau, sans envoyer de résultats.</p>
+    <div class="pt-noms" role="group" aria-label="Niveaux">${Object.entries(NOMS_NIVEAUX).map(([n,t])=>`<button class="pt-nom" type="button" data-niv="${n}">${t}</button>`).join('')}</div>
+    <p class="pt-err" id="pt-err" role="alert" hidden></p>
+    <button class="pt-lien" type="button" id="pt-eleve">Entrer avec un mot de passe de classe</button></div>`;
+  afficherErreur(message||'');
+  portail.querySelectorAll('[data-niv]').forEach(b=>b.onclick=async()=>{
+    if(occupe)return;occupe=true;b.disabled=true;afficherErreur('');
+    try{await entrerNiveau(+b.dataset.niv)}
+    catch(e){b.disabled=false;afficherErreur(e instanceof TypeError?'Impossible de joindre le serveur de la classe.':e.message)}
+    finally{occupe=false}});
+  portail.querySelector('#pt-eleve').onclick=()=>etapeCode();
+  setTimeout(()=>{const p=portail&&portail.querySelector('[data-niv]');if(p)p.focus()},30);
+}
+
+/* ---------- page d'un autre niveau ---------- */
+function autreClasse(){
+  const m=document.querySelector('meta[name="pt-niveau"]'),n=m?+m.content:0,id=identite();
+  return !!n&&n!==niveau()&&!(id&&id.apercu);
+}
+function etapeAutreClasse(){
+  ouvrirPortail().innerHTML=`<div class="pt-boite">${ILLU_HIBOU}<h1 id="pt-titre">Cette page n’est pas pour ta classe</h1>
+    <p>Retourne à l’accueil pour trouver tes documents.</p><button class="pt-btn" type="button" id="pt-acc">Aller à l’accueil</button></div>`;
+  portail.querySelector('#pt-acc').onclick=()=>{location.href='/'};
+}
+
 /* ---------- étape 1 : le mot de passe ---------- */
 function etapeCode(message){
   if(!document.body)return;
@@ -134,8 +181,10 @@ function etapeCode(message){
       <button class="pt-btn" id="pt-ok" type="submit">Entrer</button>
     </form>
     <p class="pt-aide">Demande le mot de passe à ton enseignante si tu ne le connais pas.</p>
+    ${enseignante()?'<button class="pt-lien" type="button" id="pt-nivs">Enseignante : choisir un niveau</button>':''}
   </div>`;
   portail.querySelector('#pt-form').addEventListener('submit',envoyer);
+  const pn=portail.querySelector('#pt-nivs');if(pn)pn.onclick=()=>etapeNiveaux();
   const i=portail.querySelector('#pt-code');
   i.addEventListener('input',()=>{const p=i.selectionStart;i.value=i.value.toUpperCase();try{i.setSelectionRange(p,p)}catch(e){}});
   afficherErreur(message||'');
@@ -152,7 +201,7 @@ function etapeProfil(code,eleves,message){
     <p>Choisis ton prénom pour entrer. Tes résultats iront à ton enseignante.</p>
     ${eleves.length?`<div class="pt-noms" role="group" aria-label="Prénoms de la classe">${eleves.map((e,k)=>`<button class="pt-nom" type="button" data-k="${k}">${esc(e.prenom)} ${esc(e.initiale||'')}</button>`).join('')}</div>`
       :'<p class="pt-err" style="text-align:center">La liste de la classe est vide. Demande à ton enseignante d’ajouter ton prénom.</p>'}
-    ${prof?`<button class="pt-nom prof" type="button" id="pt-prof">${SVG_PROF}Enseignante (aperçu, sans envoi de résultats)</button>`:''}
+    ${prof?`<button class="pt-nom prof" type="button" id="pt-prof">${SVG_PROF}Enseignante (aperçu, sans envoi de résultats)</button><button class="pt-lien" type="button" id="pt-nivs">Enseignante : choisir un autre niveau</button>`:''}
     <p class="pt-err" id="pt-err" role="alert" hidden></p>
     <button class="pt-lien" type="button" id="pt-autre">Changer de mot de passe de classe</button>
   </div>`;
@@ -162,6 +211,7 @@ function etapeProfil(code,eleves,message){
     choisir({code,eleve:e.id,nom:(e.prenom+' '+(e.initiale||'')).trim()});
   });
   const p=portail.querySelector('#pt-prof');if(p)p.onclick=()=>choisir({code,eleve:0,nom:'Enseignante',apercu:true});
+  const pn=portail.querySelector('#pt-nivs');if(pn)pn.onclick=()=>etapeNiveaux();
   portail.querySelector('#pt-autre').onclick=()=>{oublier();etapeCode()};
   const premier=portail.querySelector('[data-k],#pt-prof');if(premier)setTimeout(()=>premier.focus(),30);
 }
@@ -180,7 +230,7 @@ const profilValide=(id,eleves)=>!!id&&(id.apercu?enseignante():eleves.some(e=>+e
 async function verifier(code){
   const r=await fetch(API+'/public.php?code='+encodeURIComponent(code),{cache:'no-store'});
   let j={};try{j=await r.json()}catch(e){}
-  if(r.ok)return {ok:true,eleves:Array.isArray(j.eleves)?j.eleves:[]};
+  if(r.ok)return {ok:true,niveau:+j.niveau||4,eleves:Array.isArray(j.eleves)?j.eleves:[]};
   if(r.status===403||r.status===404)return {ok:false,definitif:true,message:j.erreur||'Mot de passe incorrect.'};
   if(r.status===429)return {ok:false,definitif:false,message:j.erreur||'Trop de tentatives. Attends une minute, puis réessaie.'};
   return {ok:false,definitif:false,message:j.erreur||'Le serveur de la classe ne répond pas. Réessaie dans un instant.'};
@@ -198,8 +248,8 @@ function harmoniserIdentite(code){
     if(id&&id.code&&id.code!==code){id.code=code;localStorage.setItem(IDENT,JSON.stringify(id))}
   }catch(e){}
 }
-function memoriser(code,souvenir){
-  const v={code};
+function memoriser(code,souvenir,niv){
+  const v={code,niveau:+niv||4};
   if(souvenir){ecrire(localStorage,MEM,v);ecrire(sessionStorage,SESS,null)}
   else{ecrire(sessionStorage,SESS,v);ecrire(localStorage,MEM,null)}
   try{sessionStorage.setItem(VERIF,code)}catch(e){}
@@ -209,6 +259,8 @@ function oublier(){
   try{sessionStorage.removeItem(ELEVES);sessionStorage.removeItem(VERIF)}catch(e){}
 }
 const codeGarde=()=>(lire(sessionStorage,SESS)||lire(localStorage,MEM)||{}).code||'';
+/* Niveau de la classe ouverte sur cet appareil (0 tant qu'aucun code n'est entré). */
+const niveau=()=>(lire(sessionStorage,SESS)||lire(localStorage,MEM)||{}).niveau||0;
 
 /* ---------- envoi du formulaire du mot de passe ---------- */
 let occupe=false;
@@ -222,12 +274,12 @@ async function envoyer(e){
   try{
     const res=await verifier(code);
     if(res.ok){
-      memoriser(code,s.checked);
+      memoriser(code,s.checked,res.niveau);
       garderEleves(code,res.eleves);
       harmoniserIdentite(code);
       const id=identite();
-      if(profilValide(id,res.eleves))deverrouiller();
-      else etapeProfil(code,res.eleves);
+      if(profilValide(id,res.eleves)){deverrouiller();try{dispatchEvent(new CustomEvent('pt-identite',{detail:id}))}catch(e){}}
+      else{ecrire(localStorage,IDENT,null);etapeProfil(code,res.eleves)}
       return;
     }
     afficherErreur(res.message||'Mot de passe incorrect.');
@@ -263,6 +315,12 @@ function etapeErreur(t){
 /* ---------- démarrage ---------- */
 function demarrer(){
   if(!document.body)return;
+  /* Lien « Voir le site » d'un niveau, depuis l'espace enseignant (sans effet pour les élèves). */
+  const nv=+new URLSearchParams(location.search).get('niveau');
+  if(NOMS_NIVEAUX[nv]&&enseignante()){
+    history.replaceState(null,'',location.pathname+location.hash);
+    etapeChargement();entrerNiveau(nv).catch(e=>etapeNiveaux(e instanceof TypeError?'Impossible de joindre le serveur de la classe.':e.message));return;
+  }
   const garde=lire(sessionStorage,SESS)||lire(localStorage,MEM);
   if(!garde){etapeCode();return}
   const id=identite();
@@ -292,7 +350,7 @@ document.documentElement.classList.add('pt-attente');
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',demarrer);
 else demarrer();
 
-window.PratiqueAcces={verifier,oublier,deverrouiller,identite,cleEleve,enseignante,
+window.PratiqueAcces={verifier,oublier,deverrouiller,identite,cleEleve,enseignante,niveau,nomsNiveaux:NOMS_NIVEAUX,
   /* Promesse résolue quand la page est ouverte avec un profil choisi. */
   pret:()=>identite()&&!document.documentElement.classList.contains('pt-attente')?Promise.resolve(identite()):new Promise(f=>attenteProfil.push(f)),
   verrouiller:m=>etapeCode(m),

@@ -30,6 +30,7 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
+        registerPlugin(VoixPlugin.class); // lecture à voix haute (avant super.onCreate : la page se charge ensuite)
         super.onCreate(savedInstanceState);
         WebView vue = getBridge().getWebView();
         // La WebView ne sait pas afficher les PDF ni télécharger : on confie ces fichiers au navigateur du téléphone.

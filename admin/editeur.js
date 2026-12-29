@@ -61,7 +61,8 @@ function problemes(f){
 
 A.ajouterOnglet('editeur','Éditeur de fiches',async(el,arg)=>{
   arg=arg||{};
-  cible={branche:arg.branche||A.cfg.matieres[0].branche,dossier:arg.dossier||'',nom:'',chemin:null};
+  if(!A.mats().length){el.innerHTML=A.sansMatiere();return}
+  cible={branche:arg.branche||A.mats()[0].branche,dossier:arg.dossier||'',nom:'',chemin:null};
   fiche=neuf();
   if(arg.chemin){
     const r=await A.lire(arg.chemin,cible.branche);fiche=JSON.parse(r.texte);
@@ -75,7 +76,7 @@ function dessiner(el){
   <div class="panneau form"><div class="rang">
    <label>Ouvrir une fiche existante<select id="ouvrir"><option value="">— Nouvelle fiche —</option>${fiches.map(a=>`<option value="${esc(a.chemin)}" ${cible.chemin&&a.chemin.endsWith('/'+cible.chemin)?'selected':''}>${esc(a.nomMatiere)} · ${esc(a.titre)}</option>`).join('')}</select></label>
    <label style="flex:0 0 auto"><span>&nbsp;</span><button class="btn alt" id="dupl" type="button">Dupliquer (copie)</button></label></div>
-   <div class="rang"><label>Matière<select id="c-br">${A.cfg.matieres.map(m=>`<option value="${esc(m.branche)}" ${m.branche===cible.branche?'selected':''}>${esc(m.nom)}</option>`).join('')}</select></label>
+   <div class="rang"><label>Matière<select id="c-br">${A.mats().map(m=>`<option value="${esc(m.branche)}" ${m.branche===cible.branche?'selected':''}>${esc(m.nom)}</option>`).join('')}</select></label>
    <label>Dossier<input id="c-dos" value="${esc(cible.dossier)}" placeholder="Ex. : La multiplication/Fiches interactives"></label>
    <label>Nom du fichier<input id="c-nom" value="${esc(cible.nom)}" placeholder="Ex. : Fiche 7 - Révision"></label></div></div>
   <div class="ed"><div>

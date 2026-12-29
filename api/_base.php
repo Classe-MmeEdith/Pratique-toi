@@ -102,10 +102,48 @@ function enseignant(): void {
   } catch (Throwable $e) {}
 }
 
-function code_classe(): string { return reglage('code_classe'); }
-function verifier_code(string $code): void {
-  $ok = code_classe();
-  if ($ok === '' || !hash_equals(mb_strtoupper($ok), mb_strtoupper(trim($code)))) erreur('Code de classe inconnu.', 403);
+/* ---------- Niveaux scolaires (1re à 6e année) ----------
+   Chaque niveau a son code, sa liste d'élèves, ses devoirs et ses annonces. La 4e année est la classe d'origine :
+   elle garde le réglage « code_classe », et tout ce qui existait avant les niveaux lui appartient. */
+const NIVEAUX = [1, 2, 3, 4, 5, 6];
+const NIVEAU_DEFAUT = 4;
+function cle_code(int $n): string { return $n === NIVEAU_DEFAUT ? 'code_classe' : 'code_niveau_' . $n; }
+function code_niveau(int $n): string { return reglage(cle_code($n)); }
+function code_au_hasard(): string {
+  $l = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  $pris = array_map('code_niveau', NIVEAUX);
+  do { $c = ''; for ($i = 0; $i < 5; $i++) $c .= $l[random_int(0, strlen($l) - 1)]; } while (in_array($c, $pris, true));
+  return $c;
+}
+/* Niveau qui correspond au code écrit par l'élève ; erreur 403 si aucun. */
+function verifier_code(string $code): int {
+  $code = mb_strtoupper(trim($code));
+  $trouve = 0;
+  foreach (NIVEAUX as $n) {
+    $ok = mb_strtoupper(code_niveau($n));
+    if ($ok !== '' && hash_equals($ok, $code)) $trouve = $n;
+  }
+  if (!$trouve) erreur('Code de classe inconnu.', 403);
+  return $trouve;
+}
+/* Mise à jour de la base (sans rien effacer). Faite à la première demande après la mise à jour des fichiers :
+   les élèves n'ont pas à attendre que l'enseignante se connecte. */
+function migrer(): void {
+  if ((int)reglage('schema', '1') >= 2) return;
+  try {
+    if (!q("SHOW TABLES LIKE 'annonces'")->fetchColumn()) return; /* pas encore installée */
+    foreach ([
+      'ALTER TABLE eleves ADD COLUMN niveau TINYINT NOT NULL DEFAULT 4',
+      'ALTER TABLE devoirs ADD COLUMN niveau TINYINT NOT NULL DEFAULT 4',
+      "ALTER TABLE devoirs ADD COLUMN eleves VARCHAR(2000) NOT NULL DEFAULT ''",
+      'ALTER TABLE annonces ADD COLUMN niveau TINYINT NOT NULL DEFAULT 4',
+    ] as $sql) {
+      try { db()->exec($sql); } catch (PDOException $e) { if (($e->errorInfo[1] ?? 0) !== 1060) throw $e; } /* 1060 : colonne déjà là */
+    }
+    foreach (NIVEAUX as $n) if (code_niveau($n) === '') q('INSERT IGNORE INTO reglages (cle, valeur) VALUES (?, ?)', [cle_code($n), code_au_hasard()]);
+    regler('schema', '2');
+  } catch (Throwable $e) { error_log('Pratique-toi, mise à jour de la base : ' . $e->getMessage()); }
 }
 
 cors();
+migrer();

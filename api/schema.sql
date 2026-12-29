@@ -1,4 +1,6 @@
 -- Base de données de Pratique-toi (o2switch, MySQL/MariaDB). Exécutée par installer.php ; sans danger si relancée.
+-- niveau : 1 à 6 (4 = la classe d'origine ; 0 dans annonces = toutes les classes). devoirs.eleves : vide = toute la classe, sinon les id séparés par des virgules.
+-- Bases créées avant les niveaux : voir migrer() dans _base.php.
 CREATE TABLE IF NOT EXISTS reglages (
   cle VARCHAR(40) PRIMARY KEY,
   valeur VARCHAR(255) NOT NULL
@@ -9,6 +11,7 @@ CREATE TABLE IF NOT EXISTS eleves (
   prenom VARCHAR(60) NOT NULL,
   initiale VARCHAR(4) NOT NULL DEFAULT '',
   actif TINYINT(1) NOT NULL DEFAULT 1,
+  niveau TINYINT NOT NULL DEFAULT 4,
   cree_le DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -42,6 +45,8 @@ CREATE TABLE IF NOT EXISTS devoirs (
   matiere VARCHAR(60) NOT NULL DEFAULT '',
   consigne VARCHAR(300) NOT NULL DEFAULT '',
   echeance DATE NOT NULL,
+  niveau TINYINT NOT NULL DEFAULT 4,
+  eleves VARCHAR(2000) NOT NULL DEFAULT '',
   cree_le DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -50,6 +55,7 @@ CREATE TABLE IF NOT EXISTS annonces (
   texte VARCHAR(500) NOT NULL,
   debut DATE NOT NULL,
   fin DATE NOT NULL,
+  niveau TINYINT NOT NULL DEFAULT 4,
   cree_le DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 

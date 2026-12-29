@@ -18,6 +18,7 @@ function messageApi(e){
 let filtre={matiere:'',periode:'30'};
 A.ajouterOnglet('tableau','Tableau de bord',async el=>{
   const params={};
+  if(filtre.matiere&&!A.mats().some(m=>m.id===filtre.matiere))filtre.matiere='';
   if(filtre.matiere)params.matiere=filtre.matiere;
   if(filtre.periode!=='tout'){const d=new Date(Date.now()-(+filtre.periode)*864e5);params.depuis=d.toISOString().slice(0,10)}
   let s,etat;
@@ -27,8 +28,8 @@ A.ajouterOnglet('tableau','Tableau de bord',async el=>{
   const tot=s.activites.reduce((a,x)=>a+x.n,0),reu=s.activites.reduce((a,x)=>a+x.reussites,0);
   const moy=tot?Math.round(s.activites.reduce((a,x)=>a+x.moyenne*x.n,0)/tot):0;
   const actifs=new Set(s.matrice.map(x=>x.eleve_id)).size;
-  let h=`<h2>Tableau de bord</h2>
-  <div class="filtres"><label>Matière<select id="f-mat"><option value="">Toutes</option>${A.cfg.matieres.map(m=>`<option value="${esc(m.id)}" ${m.id===filtre.matiere?'selected':''}>${esc(m.nom)}</option>`).join('')}</select></label>
+  let h=`<h2>Tableau de bord · ${esc(A.NIVEAUX[A.niveau])}</h2>
+  <div class="filtres"><label>Matière<select id="f-mat"><option value="">Toutes</option>${A.mats().map(m=>`<option value="${esc(m.id)}" ${m.id===filtre.matiere?'selected':''}>${esc(m.nom)}</option>`).join('')}</select></label>
   <label>Période<select id="f-per">${[['7','7 derniers jours'],['30','30 derniers jours'],['120','4 derniers mois'],['tout','Depuis le début']].map(([v,t])=>`<option value="${v}" ${v===filtre.periode?'selected':''}>${t}</option>`).join('')}</select></label>
   <button class="btn alt" id="csv" type="button">Exporter (CSV)</button><button class="btn alt" id="impr" type="button">Imprimer</button>
   <span class="info">Réussite = au moins ${seuil} % (modifiable dans l’onglet Élèves).</span></div>
@@ -101,7 +102,7 @@ async function detailEleve(e,seuil){
 /* =================== Élèves =================== */
 A.ajouterOnglet('eleves','Élèves',async el=>{
   let etat;try{etat=await A.api('etat')}catch(e){el.innerHTML=`<p class="vide">${esc(messageApi(e))}</p>`;return}
-  el.innerHTML=`<h2>Élèves et réglages</h2><div class="grille2">
+  el.innerHTML=`<h2>Élèves et réglages · ${esc(A.NIVEAUX[A.niveau])}</h2><div class="grille2">
   <div class="panneau"><h3 style="margin-top:0">Mot de passe de la classe</h3><p class="code" id="code">${esc(etat.code_classe)}</p>
    <p class="info">Les élèves l’écrivent pour entrer sur le site. S’ils cochent « Se souvenir sur cet appareil », ils n’auront plus à l’écrire. Il sert aussi à relier leurs résultats à leur prénom. Changez-le si un élève externe l’a obtenu.</p>
    <div class="rang" style="display:flex;flex-wrap:wrap;gap:8px"><button class="btn alt" id="nvcode" type="button">Nouveau mot de passe au hasard</button><button class="btn alt" id="moncode" type="button">Choisir mon mot de passe</button><button class="btn alt" id="affiche" type="button">Imprimer l’affiche pour la classe</button></div></div>
@@ -111,22 +112,31 @@ A.ajouterOnglet('eleves','Élèves',async el=>{
   <div class="panneau"><h3 style="margin-top:0">Ajouter des élèves</h3><p class="info">Un prénom par ligne. Ajoutez l’initiale du nom pour distinguer deux prénoms pareils (ex. : <code>Léa M.</code>). N’écrivez pas le nom de famille complet.</p>
    <textarea id="noms" placeholder="Amina&#10;Léo&#10;Léa M.&#10;Léa T."></textarea><p><button class="btn" id="ajout" type="button">Ajouter</button></p></div>
   <div class="panneau"><h3 style="margin-top:0">Liste de la classe (${etat.eleves.filter(e=>e.actif).length} actifs)</h3>
+  ${A.niveauxOk&&etat.eleves.length?'<p style="margin:0 0 10px"><button class="btn alt petit" id="deplacer" type="button">Changer des élèves de niveau…</button></p>':''}
   ${etat.eleves.length?`<ul class="liste">${etat.eleves.map((e,i)=>`<li class="ligne${e.actif?'':' ign'}"><span class="nom">${esc(nomEleve(e))}${e.actif?'':' <span class="badge">inactif</span>'}</span>
    <span class="acts"><button class="btn alt" type="button" data-ren="${i}">Renommer</button><button class="btn alt" type="button" data-act="${i}">${e.actif?'Désactiver':'Réactiver'}</button><button class="btn danger" type="button" data-sup="${i}">Supprimer</button></span></li>`).join('')}</ul>`:'<p class="vide">Aucun élève pour l’instant.</p>'}</div>
-  <div class="panneau"><h3 style="margin-top:0">Fin d’année</h3><p class="info">Efface tous les résultats (et, si vous le cochez, la liste des élèves). Exportez d’abord le CSV depuis le tableau de bord.</p>
+  <div class="panneau"><h3 style="margin-top:0">Fin d’année</h3><p class="info">Efface tous les résultats de la ${esc(A.NIVEAUX[A.niveau])} (et, si vous le cochez, la liste des élèves). Exportez d’abord le CSV depuis le tableau de bord.</p>
    <label><input type="checkbox" id="purg-el"> Effacer aussi la liste des élèves</label><p><button class="btn danger" id="purger" type="button">Tout effacer…</button></p></div>`;
   const recharger=()=>A.ouvrirOnglet('eleves');
   const $=s=>el.querySelector(s);
   $('#nvcode').onclick=()=>{if(confirm('Créer un nouveau mot de passe ? L’ancien ne fonctionnera plus.'))A.sur(A.api('reglages',{nouveau_code:1}).then(recharger))};
-  $('#moncode').onclick=()=>{const c=prompt('Nouveau mot de passe (4 à 12 lettres ou chiffres) :',etat.code_classe);if(c)A.sur(A.api('reglages',{code_classe:c}).then(recharger))};
+  $('#moncode').onclick=async()=>{const c=await A.demander('Nouveau mot de passe de la classe',etat.code_classe,'De 4 à 12 lettres ou chiffres.');if(c)A.sur(A.api('reglages',{code_classe:c}).then(recharger))};
   $('#okseuil').onclick=()=>A.sur(A.api('reglages',{seuil:+$('#seuil').value}).then(recharger));
   $('#ajout').onclick=()=>{const noms=$('#noms').value.split('\n').map(s=>s.trim()).filter(Boolean);if(noms.length)A.sur(A.api('eleves_ajouter',{noms}).then(recharger))};
-  $('#affiche').onclick=()=>{const w=open('','_blank');if(!w)return;w.document.write(`<meta charset="utf-8"><title>Mot de passe de la classe</title><body style="font-family:sans-serif;text-align:center;padding:40px"><h1 style="font-size:48px">Pratique-toi !</h1><p style="font-size:28px">1. Va sur <b>classemadameedith.net</b><br>2. Écris le mot de passe de la classe :</p><p style="font-size:120px;letter-spacing:.15em;font-weight:900;margin:20px">${esc(etat.code_classe)}</p><p style="font-size:24px">3. Coche « Se souvenir sur cet appareil » si c’est le tien.<br>4. Choisis ton prénom. C’est tout !</p></body>`);w.document.close();w.print()};
+  $('#affiche').onclick=()=>A.affiche(etat.code_classe,A.niveau);
   el.querySelectorAll('[data-ren]').forEach(b=>b.onclick=()=>{const e=etat.eleves[+b.dataset.ren],n=prompt('Prénom (et initiale) :',nomEleve(e));if(!n)return;const m=n.trim().match(/^(.+?)\s+(\p{Lu})\.?$/u);
     A.sur(A.api('eleve_modifier',{id:e.id,prenom:m?m[1]:n.trim(),initiale:m?m[2]+'.':'',actif:e.actif}).then(recharger))});
   el.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{const e=etat.eleves[+b.dataset.act];A.sur(A.api('eleve_modifier',{id:e.id,prenom:e.prenom,initiale:e.initiale,actif:!e.actif}).then(recharger))});
   el.querySelectorAll('[data-sup]').forEach(b=>b.onclick=()=>{const e=etat.eleves[+b.dataset.sup];if(confirm(`Supprimer ${nomEleve(e)} et tous ses résultats ? (Pour garder ses résultats, choisissez plutôt « Désactiver ».)`))A.sur(A.api('eleve_supprimer',{id:e.id}).then(recharger))});
-  $('#purger').onclick=()=>{const t=prompt('Pour tout effacer, écrivez EFFACER :');if(t==='EFFACER')A.sur(A.api('purger',{confirmer:'EFFACER',eleves:$('#purg-el').checked}).then(recharger))};
+  const dp=$('#deplacer');if(dp)dp.onclick=()=>{
+    const autres=Object.entries(A.NIVEAUX).filter(([n])=>+n!==A.niveau),d=A.dialogue(`<h2>Changer des élèves de niveau</h2><p class="info">Leurs résultats les suivent. Ils devront écrire le code de leur nouvelle classe.</p>
+      <div><button class="btn alt petit" id="dn-tous" type="button">Tout cocher</button></div><div style="display:flex;flex-wrap:wrap;gap:6px 18px">${etat.eleves.map(e=>`<label><input type="checkbox" data-dn="${e.id}"> ${esc(nomEleve(e))}</label>`).join('')}</div>
+      <label>Nouveau niveau<select id="dn-v">${autres.map(([n,t])=>`<option value="${n}" ${+n===Math.min(6,A.niveau+1)?'selected':''}>${t}</option>`).join('')}</select></label>
+      <p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="dn-ok" type="button">Changer de niveau</button><button class="btn alt" type="button" data-fermer>Annuler</button></p>`);
+    d.querySelector('#dn-tous').onclick=()=>d.querySelectorAll('[data-dn]').forEach(c=>{c.checked=true});
+    d.querySelector('#dn-ok').onclick=()=>{const ids=[...d.querySelectorAll('[data-dn]:checked')].map(c=>+c.dataset.dn);if(!ids.length)return;const vers=+d.querySelector('#dn-v').value;
+      if(!confirm(`Passer ${ids.length} élève(s) en ${A.NIVEAUX[vers]} ?`))return;d.close();A.sur(A.api('eleves_deplacer',{ids,vers}).then(recharger))}};
+  $('#purger').onclick=async()=>{const effacerEleves=$('#purg-el').checked,t=await A.demander('Tout effacer : '+A.NIVEAUX[A.niveau],'','Pour effacer les résultats de cette classe, écrivez EFFACER.');if(t==='EFFACER')A.sur(A.api('purger',{confirmer:'EFFACER',eleves:effacerEleves}).then(recharger))};
 });
 
 /* =================== Devoirs et annonces =================== */
@@ -134,26 +144,30 @@ A.ajouterOnglet('devoirs','Devoirs et annonces',async(el,arg)=>{
   let etat,s;try{[etat,s]=await Promise.all([A.api('etat'),A.api('stats')])}catch(e){el.innerHTML=`<p class="vide">${esc(messageApi(e))}</p>`;return}
   const acts=A.activites(),auj=A.aujourdhui(),dans7=new Date(Date.now()+7*864e5).toISOString().slice(0,10);
   const actifs=etat.eleves.filter(e=>e.actif);
-  el.innerHTML=`<h2>Devoirs et annonces</h2><div class="grille2">
+  el.innerHTML=`<h2>Devoirs et annonces · ${esc(A.NIVEAUX[A.niveau])}</h2><div class="grille2">
   <div class="panneau form"><h3 style="margin-top:0">Donner un devoir</h3><p class="info">Le devoir s’affiche en haut de la page d’accueil, dans « À faire », jusqu’à la date limite.</p>
-   <label>Activité<select id="d-act">${A.cfg.matieres.map(m=>{const l=acts.filter(a=>a.matiere===m.id);return l.length?`<optgroup label="${esc(m.nom)}">${l.map(a=>`<option value="${esc(a.chemin)}" ${arg&&arg.activite===a.chemin?'selected':''}>${a.type==='fiche'?'Fiche · ':'Quiz · '}${esc(a.titre)}</option>`).join('')}</optgroup>`:''}).join('')}</select></label>
+   <label>Activité<select id="d-act">${A.mats().map(m=>{const l=acts.filter(a=>a.matiere===m.id);return l.length?`<optgroup label="${esc(m.nom)}">${l.map(a=>`<option value="${esc(a.chemin)}" ${arg&&arg.activite===a.chemin?'selected':''}>${a.type==='fiche'?'Fiche · ':'Quiz · '}${esc(a.titre)}</option>`).join('')}</optgroup>`:''}).join('')}</select></label>
    <div class="rang"><label>Pour le<input type="date" id="d-ech" value="${dans7}" min="${auj}"></label></div>
+   ${actifs.length&&A.niveauxOk?`<details><summary style="font-weight:700;cursor:pointer">Pour certains élèves seulement (facultatif)</summary><div style="display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px">${actifs.map(e=>`<label><input type="checkbox" data-pour="${e.id}"> ${esc(nomEleve(e))}</label>`).join('')}</div></details>`:''}
    <label>Consigne (facultatif)<input id="d-cons" maxlength="300" placeholder="Ex. : fais au moins 80 %"></label>
    <p><button class="btn" id="d-ok" type="button">Donner le devoir</button></p></div>
   <div class="panneau form"><h3 style="margin-top:0">Publier une annonce</h3><p class="info">Message affiché sur la page d’accueil entre les deux dates.</p>
    <label>Message<textarea id="a-txt" maxlength="500" placeholder="Ex. : Évaluation sur la multiplication vendredi !"></textarea></label>
    <div class="rang"><label>Du<input type="date" id="a-deb" value="${auj}"></label><label>Au<input type="date" id="a-fin" value="${dans7}"></label></div>
+   ${A.niveauxOk?'<label><input type="checkbox" id="a-toutes"> Afficher à tous les niveaux</label>':''}
    <p><button class="btn" id="a-ok" type="button">Publier</button></p></div></div>
   <div class="panneau"><h3 style="margin-top:0">Devoirs</h3>${etat.devoirs.length?`<ul class="liste">${etat.devoirs.map((d,i)=>{
-    const faits=actifs.filter(e=>s.matrice.some(x=>x.eleve_id===e.id&&x.activite===d.activite)),manque=actifs.filter(e=>!faits.includes(e));
-    return `<li class="ligne${d.echeance<auj?' ign':''}"><span class="nom">${esc(d.titre)}<br><small>${d.echeance<auj?'Terminé le':'Pour le'} ${esc(d.echeance)}${d.consigne?' · '+esc(d.consigne):''}</small></span>
-    <span><b>${faits.length} / ${actifs.length}</b> élèves l’ont fait${manque.length&&manque.length<=12?`<br><small>Manquent : ${manque.map(e=>esc(nomEleve(e))).join(', ')}</small>`:''}</span>
+    /* Devoir de soutien : seulement les élèves choisis, et seulement ce qu'ils ont fait depuis que le devoir est donné. */
+    const cible=(d.eleves||[]).length>0,pour=cible?actifs.filter(e=>d.eleves.includes(e.id)):actifs;
+    const faits=pour.filter(e=>s.matrice.some(x=>x.eleve_id===e.id&&x.activite===d.activite&&(!cible||x.derniere>=d.cree_le))),manque=pour.filter(e=>!faits.includes(e));
+    return `<li class="ligne${d.echeance<auj?' ign':''}"><span class="nom">${esc(d.titre)}<br><small>${d.echeance<auj?'Terminé le':'Pour le'} ${esc(d.echeance)}${d.consigne?' · '+esc(d.consigne):''}${cible?'<br>Pour : '+esc(pour.map(nomEleve).join(', ')||'élèves partis'):''}</small></span>
+    <span><b>${faits.length} / ${pour.length}</b> élèves l’ont fait${manque.length&&manque.length<=12?`<br><small>Manquent : ${manque.map(e=>esc(nomEleve(e))).join(', ')}</small>`:''}</span>
     <span class="acts"><button class="btn danger" type="button" data-dd="${i}">Supprimer</button></span></li>`}).join('')}</ul>`:'<p class="vide">Aucun devoir.</p>'}</div>
-  <div class="panneau"><h3 style="margin-top:0">Annonces</h3>${etat.annonces.length?`<ul class="liste">${etat.annonces.map((a,i)=>`<li class="ligne${a.fin<auj?' ign':''}"><span class="nom" style="font-weight:400">${esc(a.texte)}<br><small>Du ${esc(a.debut)} au ${esc(a.fin)}</small></span><span class="acts"><button class="btn danger" type="button" data-da="${i}">Supprimer</button></span></li>`).join('')}</ul>`:'<p class="vide">Aucune annonce.</p>'}</div>`;
+  <div class="panneau"><h3 style="margin-top:0">Annonces</h3>${etat.annonces.length?`<ul class="liste">${etat.annonces.map((a,i)=>`<li class="ligne${a.fin<auj?' ign':''}"><span class="nom" style="font-weight:400">${esc(a.texte)}<br><small>Du ${esc(a.debut)} au ${esc(a.fin)}${a.niveau===0?' · tous les niveaux':''}</small></span><span class="acts"><button class="btn danger" type="button" data-da="${i}">Supprimer</button></span></li>`).join('')}</ul>`:'<p class="vide">Aucune annonce.</p>'}</div>`;
   const $=x=>el.querySelector(x),recharger=()=>A.ouvrirOnglet('devoirs');
   $('#d-ok').onclick=()=>{const a=acts.find(x=>x.chemin===$('#d-act').value);if(!a)return A.erreur(new Error('Aucune activité publiée : ajoutez d’abord une fiche ou un quiz.'));
-    A.sur(A.api('devoir_ajouter',{activite:a.chemin,titre:a.titre,matiere:a.matiere,consigne:$('#d-cons').value,echeance:$('#d-ech').value}).then(recharger))};
-  $('#a-ok').onclick=()=>A.sur(A.api('annonce_ajouter',{texte:$('#a-txt').value,debut:$('#a-deb').value,fin:$('#a-fin').value}).then(recharger));
+    A.sur(A.api('devoir_ajouter',{activite:a.chemin,titre:a.titre,matiere:a.matiere,consigne:$('#d-cons').value,echeance:$('#d-ech').value,eleves:[...el.querySelectorAll('[data-pour]:checked')].map(c=>+c.dataset.pour)}).then(recharger))};
+  $('#a-ok').onclick=()=>A.sur(A.api('annonce_ajouter',{texte:$('#a-txt').value,debut:$('#a-deb').value,fin:$('#a-fin').value,toutes:!!$('#a-toutes')?.checked}).then(recharger));
   el.querySelectorAll('[data-dd]').forEach(b=>b.onclick=()=>{if(confirm('Supprimer ce devoir ?'))A.sur(A.api('devoir_supprimer',{id:etat.devoirs[+b.dataset.dd].id}).then(recharger))});
   el.querySelectorAll('[data-da]').forEach(b=>b.onclick=()=>{if(confirm('Supprimer cette annonce ?'))A.sur(A.api('annonce_supprimer',{id:etat.annonces[+b.dataset.da].id}).then(recharger))});
 });

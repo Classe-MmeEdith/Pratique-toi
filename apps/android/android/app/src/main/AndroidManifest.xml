@@ -29,6 +29,13 @@
         </provider>
     </application>
 
+    <!-- Lecture à voix haute : depuis Android 11, il faut déclarer qu on utilise la synthèse vocale. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />

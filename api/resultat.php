@@ -3,11 +3,11 @@
    POST JSON {code, eleve, activite, titre, matiere, type, score, total, duree, reponses:[{n, notion, enonce, ok}]} */
 require __DIR__ . '/_base.php';
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') erreur('Méthode non permise.', 405);
-limiter('resultat', 30);
+limiter('resultat', 90); /* plusieurs classes derrière la même adresse IP */
 $b = corps();
-verifier_code((string)($b['code'] ?? ''));
+$niveau = verifier_code((string)($b['code'] ?? ''));
 $eleve = (int)($b['eleve'] ?? 0);
-if (!q('SELECT 1 FROM eleves WHERE id=? AND actif=1', [$eleve])->fetchColumn()) erreur('Élève inconnu.', 404);
+if (!q('SELECT 1 FROM eleves WHERE id=? AND actif=1 AND niveau=?', [$eleve, $niveau])->fetchColumn()) erreur('Élève inconnu.', 404);
 $activite = txt($b['activite'] ?? '', 300);
 if ($activite === '') erreur('Activité manquante.');
 $total = (float)($b['total'] ?? 0); $score = (float)($b['score'] ?? 0);

@@ -19,6 +19,9 @@ h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.08;text-wrap:bala
 .fi-sec{margin-top:26px}
 .fi-sec>h2{font-size:clamp(24px,3vw,30px);color:var(--c)}
 .fi-sec>p{margin:4px 0 0;color:var(--muted)}
+.fi-cons{white-space:pre-line}
+.fi-sec>.fi-say{margin-top:8px}
+.fi-say[data-lit]{background:var(--c);border-color:var(--c);color:#fff}
 .fi-q{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;margin-top:14px;box-shadow:0 4px 0 var(--line)}
 .fi-q.ok{border-color:var(--ok);box-shadow:0 4px 0 var(--ok)}
 .fi-q.ko{border-color:var(--bad);box-shadow:0 4px 0 var(--bad)}

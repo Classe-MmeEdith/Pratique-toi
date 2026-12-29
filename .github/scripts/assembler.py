@@ -24,7 +24,9 @@ RESSOURCES = {'.js', '.mjs', '.css', '.json', '.txt',
               '.mp3', '.wav', '.ogg', '.m4a',
               '.mp4', '.webm',
               '.woff', '.woff2', '.ttf', '.otf'}
-IGNORES_RACINE = {'index.html', 'matieres.json', 'contenu.json', 'masques.json', 'fiche.html'}
+IGNORES_RACINE = {'index.html', 'matieres.json', 'contenu.json', 'masques.json', 'fiche.html', 'revision.html'}
+# Dossiers du site lui-même. Une branche de matière est créée à partir de main : elle en contient une copie, à ne pas publier.
+DOSSIERS_SITE = ('.github/', '.claude/', 'admin/', 'api/', 'apps/', 'commun/')
 
 
 def git(*args, binary=False):
@@ -59,18 +61,29 @@ def type_de(chemin):
 ACCES = b'<script src="/commun/acces.js"></script>'
 
 
-def injecter_acces(donnees):
-    """Ajoute le mot de passe de la classe aux pages HTML des matières.
+VOIX = b'<script src="/commun/voix.js"></script>'
+
+
+def injecter_acces(donnees, niveau):
+    """Ajoute aux pages HTML des matières : leur niveau scolaire, la lecture à voix haute et le mot de passe de la classe.
     Le script est placé dans <head> pour cacher la page avant son affichage."""
-    if b'commun/acces.js' in donnees:
-        return donnees
+    ajout = b'<meta name="pt-niveau" content="%d">' % niveau
+    # Chercher la vraie balise : un simple commentaire « commun/acces.js » laissait des quiz sans mot de passe.
+    if not re.search(rb'<script[^>]*commun/voix\.js', donnees, re.I):
+        ajout += VOIX
+    if not re.search(rb'<script[^>]*commun/acces\.js', donnees, re.I):
+        ajout += ACCES
+    # Au début de <head> : la voix doit être prête avant les scripts de la page.
+    m = re.search(rb'<head(\s[^>]*)?>\s*(<meta\s+charset[^>]*>)?', donnees, re.I)
+    if m:
+        return donnees[:m.end()] + b'\n' + ajout + donnees[m.end():]
     m = re.search(rb'</head\s*>', donnees, re.I)
     if m:
-        return donnees[:m.start()] + ACCES + b'\n' + donnees[m.start():]
+        return donnees[:m.start()] + ajout + b'\n' + donnees[m.start():]
     m = re.search(rb'<body[^>]*>', donnees, re.I)
     if m:
-        return donnees[:m.end()] + ACCES + donnees[m.end():]
-    return ACCES + b'\n' + donnees
+        return donnees[:m.end()] + ajout + donnees[m.end():]
+    return ajout + b'\n' + donnees
 
 
 def lire_masques():
@@ -90,7 +103,7 @@ def est_masque(cle, masques, progs, aujourdhui):
     return bool(des and des > aujourdhui)
 
 
-PAGES_VERSIONNEES = ('index.html', 'fiche.html', 'admin/index.html', 'admin/apercu.html')
+PAGES_VERSIONNEES = ('index.html', 'fiche.html', 'revision.html', 'admin/index.html', 'admin/apercu.html')
 
 
 def versionner_scripts():
@@ -122,6 +135,7 @@ def main():
         'genere': datetime.now(timezone.utc).isoformat(timespec='seconds'),
         'matieres': [],
     }
+    fichiers_site = {c for c, _, _ in arbre('HEAD')}
     for m in cfg['matieres']:
         if m.get('masquee'):
             print(f"Matière masquée : {m['nom']}")
@@ -140,7 +154,7 @@ def main():
         masques_ici = 0
         ressources = 0
         for chemin, sha, taille in fichiers:
-            if chemin.startswith('.github/'):
+            if chemin.startswith(DOSSIERS_SITE) or chemin in fichiers_site:
                 continue
             if '/' not in chemin and chemin.lower() in IGNORES_RACINE:
                 continue
@@ -157,7 +171,7 @@ def main():
             os.makedirs(os.path.dirname(dest), exist_ok=True)
             donnees = git('cat-file', 'blob', sha, binary=True)
             if typ == 'html':
-                donnees = injecter_acces(donnees)
+                donnees = injecter_acces(donnees, int(m.get('niveau') or 4))
             with open(dest, 'wb') as f:
                 f.write(donnees)
             if typ == 'ressource':

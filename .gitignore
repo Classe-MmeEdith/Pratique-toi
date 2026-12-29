@@ -12,3 +12,5 @@ apps/android/android/local.properties
 keystore.properties
 *.jks
 *.keystore
+apps/ios/ios/
+apps/ios/capacitor.config.json

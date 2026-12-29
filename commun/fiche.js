@@ -32,12 +32,30 @@ function egal(rep,attendu){
 const accepte=(rep,liste)=>liste.some(x=>egal(rep,x));
 
 /* ---------- lecture à voix haute ---------- */
-let voix=null;
-function choisirVoix(){try{const v=speechSynthesis.getVoices();voix=v.find(x=>/fr[-_]CA/i.test(x.lang))||v.find(x=>/^fr/i.test(x.lang))||null}catch(e){}}
-if('speechSynthesis' in window){choisirVoix();speechSynthesis.onvoiceschanged=choisirVoix}
-function dire(t){if(!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=voix?voix.lang:'fr-CA';if(voix)u.voice=voix;u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+/* La voix est dans commun/voix.js. Le bouton « Écouter » devient « Arrêter » pendant la lecture. */
+const SAY=SPK+'Écouter',STOP='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></svg>Arrêter';
+function lireAvec(b,texte,langue){
+  if(!window.PratiqueVoix)return;
+  if(b.dataset.lit){PratiqueVoix.arreter();return}
+  PratiqueVoix.dire(texte,{langue,debut:()=>{b.dataset.lit='1';b.innerHTML=STOP},fin:()=>{delete b.dataset.lit;b.innerHTML=SAY}});
+}
 
 const TROU=/\[\[([^\]]*)\]\]/g;
+/* Texte lu à voix haute : l'énoncé et tout ce que l'élève doit lire pour répondre (choix, mots, éléments), puis l'explication
+   une fois la question corrigée. Les retours de ligne font des pauses. */
+function texteALire(q,corrigee,en){
+  const l=[q.q||''];
+  if(q.t==='trous')l.push(String(q.texte||'').replace(TROU,' … '));
+  if(q.t==='clic')l.push((q.w||[]).join(' '));
+  if(q.t==='qcm')(q.o||[]).forEach((o,k)=>l.push((en?'Choice ':'Choix ')+(k+1)+' : '+o));
+  if(q.t==='vf')l.push(en?'True or false ?':'Vrai ou faux ?');
+  if(q.t==='associer'){l.push(...(q.paires||[]).map(p=>p[0]));l.push(en?'Match with:':'À associer avec :',...[...new Set((q.paires||[]).map(p=>p[1]))].sort((a,b)=>String(a).localeCompare(String(b),'fr')))}
+  if(q.t==='ordre')l.push(...(q.items||[]).slice().sort((a,b)=>String(a).localeCompare(String(b),'fr')));
+  if(corrigee&&q.e)l.push(q.e);
+  if(corrigee&&q.t==='libre'&&q.modele)l.push(q.modele);
+  return l.filter(x=>String(x).trim()).join('\n');
+}
+/* Énoncé envoyé au tableau de bord. */
 function texteBrut(q){
   let t=q.q||'';
   if(q.t==='trous')t+=' '+String(q.texte||'').replace(TROU,' … ');
@@ -149,20 +167,23 @@ const TYPES={
 };
 
 function rendre(racine,fiche,opt={}){
-  opt=Object.assign({activite:'',apercu:false,quandFini:null},opt);
+  /* langue : 'en-CA' pour une fiche d'anglais ; suite : boutons (HTML) à la place de « Refaire mes erreurs » (page revision.html) */
+  opt=Object.assign({activite:'',apercu:false,quandFini:null,langue:'fr-CA',suite:null},opt);
+  const langue=fiche.langue||opt.langue;
+  if(window.PratiqueVoix)PratiqueVoix.arreter();
   /* Brouillon séparé par élève : sur un appareil partagé, chacun retrouve ses propres réponses. */
   const cle='pt_fiche:'+(window.PratiqueAcces?PratiqueAcces.cleEleve()+':':'')+opt.activite;
   const debut=Date.now();
   const liste=[];
   let h='';
   (fiche.sections||[]).forEach((s,si)=>{
-    h+=`<section class="fi-sec">${s.titre?`<h2>${esc(s.titre)}</h2>`:''}${s.consigne?`<p>${esc(s.consigne)}</p>`:''}`;
+    h+=`<section class="fi-sec">${s.titre?`<h2>${esc(s.titre)}</h2>`:''}${s.consigne?`<p class="fi-cons">${esc(s.consigne)}</p>`:''}${s.titre||s.consigne?`<button type="button" class="fi-say" data-sec="${si}">${SAY}</button>`:''}`;
     (s.questions||[]).forEach(q=>{
       const T=TYPES[q.t];if(!T)return;
       const n=liste.length,id='q'+n;
-      liste.push({q,T,id,sec:s.titre||''});
+      liste.push({q,T,id,sec:s.titre||'',consigne:s.consigne||'',langue:s.langue||langue});
       h+=`<div class="fi-q" id="${id}" data-n="${n}"><div class="fi-qh"><div class="fi-qt"><span class="fi-num">${n+1}</span>${esc(q.q||'')}${q.t==='libre'?' <small style="color:var(--muted)">(non noté)</small>':''}</div>
-        <button type="button" class="fi-say" data-say="${n}">${SPK}Écouter</button></div>${T.html(q,id)}<div class="fi-res"></div></div>`;
+        <button type="button" class="fi-say" data-say="${n}">${SAY}</button></div>${T.html(q,id)}<div class="fi-res"></div></div>`;
     });
     h+='</section>';
   });
@@ -172,15 +193,17 @@ function rendre(racine,fiche,opt={}){
   liste.forEach(x=>{x.el=racine.querySelector('#'+x.id);x.T.init&&x.T.init(x.el)});
 
   /* brouillon : les réponses restent si l'élève revient plus tard */
-  const brouillon=()=>{if(opt.apercu)return;try{localStorage.setItem(cle,JSON.stringify(liste.map(x=>x.T.lire(x.el))))}catch(e){}};
+  const sansBrouillon=opt.apercu||!!opt.suite;
+  const brouillon=()=>{if(sansBrouillon)return;try{localStorage.setItem(cle,JSON.stringify(liste.map(x=>x.T.lire(x.el))))}catch(e){}};
   const rempli=v=>v!=null&&v!==''&&!(Array.isArray(v)&&(!v.length||v.every(x=>x===''||x==null)));
   const progres=()=>{const f=liste.filter(x=>x.q.t!=='ordre'&&rempli(x.T.lire(x.el))).length,tot=liste.filter(x=>x.q.t!=='ordre').length;
     const c=racine.querySelector('#fi-compte');if(c)c.textContent=`${f} question${f>1?'s':''} sur ${tot} répondue${f>1?'s':''}`;
     const p=document.getElementById('fi-prog');if(p)p.style.width=(tot?f/tot*100:0)+'%'};
-  if(!opt.apercu){try{const v=JSON.parse(localStorage.getItem(cle)||'null');if(Array.isArray(v))liste.forEach((x,k)=>x.T.ecrire(x.el,v[k]))}catch(e){}}
+  if(!sansBrouillon){try{const v=JSON.parse(localStorage.getItem(cle)||'null');if(Array.isArray(v))liste.forEach((x,k)=>x.T.ecrire(x.el,v[k]))}catch(e){}}
   racine.oninput=racine.onchange=()=>{brouillon();progres()};
   progres();
-  racine.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>dire(texteBrut(liste[+b.dataset.say].q)));
+  racine.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>{const x=liste[+b.dataset.say];lireAvec(b,texteALire(x.q,x.corrigee,/^en/i.test(x.langue)),x.langue)});
+  racine.querySelectorAll('[data-sec]').forEach(b=>b.onclick=()=>{const s=fiche.sections[+b.dataset.sec];lireAvec(b,[s.titre,s.consigne].filter(Boolean).join('\n'),s.langue||langue)});
   racine.querySelector('#fi-impr').onclick=()=>print();
 
   let envoye=false;
@@ -189,7 +212,7 @@ function rendre(racine,fiche,opt={}){
     if(vides&&!confirm(`Il reste ${vides} question${vides>1?'s':''} sans réponse. Vérifier quand même ?`))return;
     let score=0,total=0;const reps=[];
     liste.forEach((x,n)=>{
-      const v=x.T.corriger(x.el,x.q,true);
+      const v=x.T.corriger(x.el,x.q,true);x.corrigee=true;
       const res=x.el.querySelector('.fi-res');res.innerHTML='';
       if(v===null){if(x.q.modele)res.innerHTML=`<div class="fi-expl"><b>Exemple de réponse :</b> ${esc(x.q.modele)}</div>`;return}
       total++;score+=v;
@@ -202,11 +225,12 @@ function rendre(racine,fiche,opt={}){
     const msg=pct>=90?'Excellent travail !':pct>=70?'Très bien ! Regarde les corrections en rouge.':pct>=50?'Bon effort ! Relis les explications et réessaie.':'Continue : relis ta leçon, puis refais la fiche.';
     const bilan=racine.querySelector('#fi-bilan');
     bilan.innerHTML=`<div class="fi-score" role="status">${pct>=70?TROPHEE:CRAYON}<div class="big">${String(score).replace('.',',')} / ${total}</div><p><b>${pct} %</b> — ${msg}</p>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><button type="button" class="fi-btn" id="fi-refaire">Refaire mes erreurs</button><button type="button" class="fi-btn alt" id="fi-tout">Tout recommencer</button></div></div>`;
+      <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center">${opt.suite||'<button type="button" class="fi-btn" id="fi-refaire">Refaire mes erreurs</button><button type="button" class="fi-btn alt" id="fi-tout">Tout recommencer</button>'}</div></div>`;
     racine.querySelector('#fi-verif').disabled=true;
     bilan.scrollIntoView({behavior:'smooth',block:'center'});
-    if(!envoye&&!opt.apercu&&opt.quandFini){envoye=true;opt.quandFini({score,total,pct,duree:(Date.now()-debut)/1000,reponses:reps})}
+    if(!envoye&&!opt.apercu&&opt.quandFini){envoye=true;opt.quandFini({score,total,pct,duree:(Date.now()-debut)/1000,reponses:reps,questions:liste.map(x=>({q:x.q,titre:x.sec,consigne:x.consigne}))})}
     if(pct>=80&&!matchMedia('(prefers-reduced-motion: reduce)').matches)confettis();
+    if(opt.suite)return;
     const recommencer=garder=>{
       const v=liste.map(x=>x.T.lire(x.el));
       const gardes=garder?liste.map((x,k)=>x.el.classList.contains('ok')||x.q.t==='libre'?v[k]:null):[];
