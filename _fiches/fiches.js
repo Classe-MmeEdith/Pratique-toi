@@ -122,4 +122,6 @@ cur=JSON.parse(document.getElementById('fiche').textContent);
 $('#ttl').textContent=cur.id+' · '+cur.t;$('#auto').setAttribute('aria-pressed',auto);
 /* Attendre l'entrée (mot de passe, prénom) avant de commencer. */
 intro();window.PratiqueAcces?.pret?.().then?.(qui);
+/* « Fiche suivante » : la prochaine fiche visible (certaines semaines peuvent être masquées). */
+fetch('/contenu.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(c=>{const p=decodeURIComponent(location.pathname).slice(1),l=(c?.matieres||[]).find(m=>m.fichiers.some(f=>f.chemin===p))?.fichiers.map(f=>f.chemin).filter(x=>/\/Semaine \d+\//.test(x)).sort(new Intl.Collator('fr',{numeric:true}).compare);if(!l)return;const n=l[l.indexOf(p)+1];cur.x=n?{id:n.split('/').pop().split(' ')[0].replace(/‑/g,'-'),u:'/'+n}:null}).catch(()=>{});
 }
