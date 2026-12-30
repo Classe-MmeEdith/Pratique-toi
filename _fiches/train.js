@@ -1,0 +1,15 @@
+/* « Le train des fiches » : un wagon par semaine. Les étoiles viennent des fiches déjà faites par l'élève (commun/suivi.js). */
+{const $=s=>document.querySelector(s),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const D=JSON.parse($('#liste').textContent);let openW=0;
+const PER=[['Train de l’automne','Semaines 1 à 13, d’août à novembre',1,13],['Train de l’hiver','Semaines 14 à 23, de novembre à février',14,23],['Train du printemps','Semaines 24 à 40, de février à juin',24,40]];
+const LOCO=`<svg viewBox="0 0 120 112" aria-hidden="true"><path d="M20 24h14l-3 22h-8z" fill="#17204f"/><path d="M10 14q17-12 34 0" fill="none" stroke="var(--line)" stroke-width="8" stroke-linecap="round"/><rect x="8" y="44" width="74" height="42" rx="18" fill="var(--fr)"/><path d="M62 22h52v64H62z" fill="var(--fr)"/><path d="M56 14h64v10H56z" fill="#17204f"/><rect x="74" y="32" width="28" height="24" rx="4" fill="var(--sun)"/><path d="M8 78h106v10H4z" fill="#17204f"/><circle cx="16" cy="62" r="6" fill="var(--sun)"/><g fill="#17204f" stroke="var(--sun)" stroke-width="4"><circle cx="28" cy="94" r="12"/><circle cx="60" cy="94" r="12"/><circle cx="96" cy="94" r="12"/></g></svg>`;
+
+const faits=()=>window.PratiqueSuivi?.faits?.()||{},base=(()=>{const p=decodeURIComponent(location.pathname),i=p.indexOf('matieres/');return p.slice(i<0?0:i,p.lastIndexOf('/')+1)})();
+const card=f=>{const p=faits()[base+f.u];return`<a class="fi ${f.id.includes('FR')?'f':''}" href="${E(encodeURI(f.u))}"><small>${f.id}</small><em>${p===undefined?'':'★ '+p+' %'}</em><span>${E(f.t)}</span></a>`};
+const home=()=>{const d0=faits();$('#trains').innerHTML=PER.map(([t,s,a,b])=>`<section class="train"><h2>${t}</h2><p>${s}</p><div class="cars"><div class="loco">${LOCO}</div>${Array.from({length:b-a+1},(_,i)=>{const n=a+i,k=D.filter(f=>f.n===n),d=k.filter(f=>d0[base+f.u]!==undefined).length;return`<button class="car" data-w="${n}" aria-expanded="${openW===n}">Semaine<b>${n}</b><i><u style="width:${d*100/k.length}%"></u></i></button>`+(openW===n?`<div class="open" id="wk"><h3>Semaine ${n}</h3><div class="list">${k.map(card).join('')}</div></div>`:'')}).join('')}</div></section>`).join('')};
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const find=()=>{const q=norm($('#find').value.trim()),b=$('#found');b.hidden=!q;$('#trains').hidden=!!q;if(!q)return;const r=D.filter(f=>norm(f.id+' semaine '+f.n+' '+f.t+' '+f.w).includes(q));b.innerHTML=`<h3>${r.length} fiche${r.length>1?'s':''}</h3><div class="list">${r.slice(0,40).map(card).join('')}</div>`+(r.length?'':'<p>Essaie un autre mot, ou un code comme S5-MA1.</p>')};
+$('#find').addEventListener('input',find);
+$('#trains').addEventListener('click',e=>{const w=e.target.closest('[data-w]');if(!w)return;openW=openW===+w.dataset.w?0:+w.dataset.w;home();$(`[data-w="${w.dataset.w}"]`).focus({preventScroll:true});$('#wk')?.scrollIntoView({block:'nearest'})});
+addEventListener('pt-identite',home);addEventListener('pageshow',home);home();
+}
