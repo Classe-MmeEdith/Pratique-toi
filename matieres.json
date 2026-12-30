@@ -44,6 +44,22 @@
    "couleur": "#000000",
    "icone": "livre",
    "masquee": true
+  },
+  {
+   "branche": "1re-Français",
+   "id": "1re-francais",
+   "nom": "Français",
+   "couleur": "#1F5FBF",
+   "icone": "livre",
+   "niveau": 1
+  },
+  {
+   "branche": "1re-Math",
+   "id": "1re-math",
+   "nom": "Math",
+   "couleur": "#C62828",
+   "icone": "math",
+   "niveau": 1
   }
  ]
 }
